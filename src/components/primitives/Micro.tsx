@@ -9,7 +9,7 @@ interface MicroProps {
 
 export function Micro({ children, className, as: Tag = 'span' }: MicroProps) {
   return (
-    <Tag className={cn('font-mono text-[0.68rem] uppercase leading-relaxed tracking-micro', className)}>
+    <Tag className={cn('font-mono text-[0.66rem] uppercase leading-relaxed tracking-micro', className)}>
       {children}
     </Tag>
   )

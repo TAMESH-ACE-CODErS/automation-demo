@@ -1,102 +1,118 @@
-import { initialOrders, SELECTED_ORDER_DEFAULT } from '../data/orders'
+import { ledgerRecords } from '../data/relayData'
 import { formatINR } from '../lib/format'
-import type { LogChannel, LogEvent, Order, StageKey, StageState } from '../types/ledger'
+import { matchesFilter } from '../lib/ledger'
+import type {
+  ActivityChannel,
+  ActivityEntry,
+  LedgerFilter,
+  LedgerRecord,
+} from '../types/relay'
 
 export interface LedgerState {
-  orders: Order[]
+  records: LedgerRecord[]
   selectedId: string
+  filter: LedgerFilter
 }
 
 export type LedgerAction =
-  | { type: 'SELECT_ORDER'; id: string }
-  | { type: 'APPROVE_INVOICE'; id: string }
-  | { type: 'SEND_PAYMENT_LINK'; id: string }
-  | { type: 'MARK_SETTLED'; id: string }
+  | { type: 'SET_FILTER'; filter: LedgerFilter }
+  | { type: 'SELECT_RECORD'; id: string }
+  | { type: 'APPROVE_AND_SETTLE'; id: string }
+  | { type: 'SEND_REMINDER'; id: string }
+  | { type: 'RECORD_PAYMENT'; id: string }
 
 export const initialLedgerState: LedgerState = {
-  orders: initialOrders,
-  selectedId: SELECTED_ORDER_DEFAULT,
+  records: ledgerRecords,
+  selectedId: 'ORD-1044',
+  filter: 'all',
 }
 
-let eventCounter = 0
+let activityCounter = 0
 
 function now(): string {
-  return new Date().toLocaleTimeString('en-GB', { hour12: false })
+  return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
-function createEvent(channel: LogChannel, message: string): LogEvent {
-  eventCounter += 1
+function createActivity(channel: ActivityChannel, message: string): ActivityEntry {
+  activityCounter += 1
   return {
-    id: `live-${Date.now()}-${eventCounter}`,
+    id: `live-${Date.now()}-${activityCounter}`,
     at: now(),
     channel,
     message,
   }
 }
 
-function setStage(order: Order, key: StageKey, state: StageState, detail: string): Order {
-  return {
-    ...order,
-    stages: order.stages.map((stage) => (stage.key === key ? { ...stage, state, detail } : stage)),
-  }
-}
-
-function updateOrder(state: LedgerState, id: string, update: (order: Order) => Order): LedgerState {
+function updateRecord(
+  state: LedgerState,
+  id: string,
+  update: (record: LedgerRecord) => LedgerRecord,
+): LedgerState {
   return {
     ...state,
-    orders: state.orders.map((order) => (order.id === id ? update(order) : order)),
+    records: state.records.map((record) => (record.id === id ? update(record) : record)),
   }
 }
 
 export function ledgerReducer(state: LedgerState, action: LedgerAction): LedgerState {
   switch (action.type) {
-    case 'SELECT_ORDER':
+    case 'SET_FILTER': {
+      const visible = state.records.filter((record) => matchesFilter(record, action.filter))
+      const keepSelection = visible.some((record) => record.id === state.selectedId)
+      return {
+        ...state,
+        filter: action.filter,
+        selectedId: keepSelection ? state.selectedId : (visible[0]?.id ?? state.selectedId),
+      }
+    }
+
+    case 'SELECT_RECORD':
       return { ...state, selectedId: action.id }
 
-    case 'APPROVE_INVOICE':
-      return updateOrder(state, action.id, (order) => {
-        if (order.status !== 'REVIEW') return order
-        let next = setStage(order, 'invoice', 'DONE', 'Approved · INV-' + order.id)
-        next = setStage(next, 'dispatch', 'DONE', 'Dispatched · BD-88213')
+    case 'APPROVE_AND_SETTLE':
+      return updateRecord(state, action.id, (record) => {
+        if (record.status !== 'review') return record
         return {
-          ...next,
-          status: 'PAID',
-          events: [
-            createEvent('WHATSAPP', `Payment receipt INV-${order.id} sent · +91 •••• 4412`),
-            createEvent('UPI', `${formatINR(order.amount)} settled · UTR 4426 8812 0044`),
-            createEvent('SYSTEM', 'Dispatch released · AWB BD-88213'),
-            ...next.events,
+          ...record,
+          status: 'settled',
+          paymentState: 'UPI · settled · UTR 4426 8812 0044',
+          attentionReason: undefined,
+          activity: [
+            createActivity('SYSTEM', `Invoice INV-${record.id.slice(4)} approved · amount confirmed`),
+            createActivity('UPI', `${formatINR(record.amount)} received · UTR 4426 8812 0044`),
+            createActivity('WHATSAPP', 'Receipt sent · WhatsApp'),
+            ...record.activity,
           ],
         }
       })
 
-    case 'SEND_PAYMENT_LINK':
-      return updateOrder(state, action.id, (order) => {
-        if (order.status === 'PAID') return order
-        const next = setStage(order, 'invoice', 'ACTIVE', 'Link sent · awaiting UPI')
+    case 'SEND_REMINDER':
+      return updateRecord(state, action.id, (record) => {
+        if (record.status !== 'overdue') return record
         return {
-          ...next,
-          status: 'AWAITING',
-          events: [
-            createEvent('WHATSAPP', `Payment link UPIL-${order.id} sent · ${formatINR(order.amount)}`),
-            createEvent('SYSTEM', 'Reminder scheduled · 24h'),
-            ...next.events,
+          ...record,
+          status: 'awaiting',
+          paymentState: 'UPI link sent · awaiting payment',
+          activity: [
+            createActivity('WHATSAPP', `Payment reminder sent · ${formatINR(record.amount)}`),
+            createActivity('SYSTEM', 'Follow-up scheduled · 24h'),
+            ...record.activity,
           ],
         }
       })
 
-    case 'MARK_SETTLED':
-      return updateOrder(state, action.id, (order) => {
-        if (order.status === 'PAID') return order
-        let next = setStage(order, 'invoice', 'DONE', 'Settled · UPI (demo)')
-        next = setStage(next, 'dispatch', 'DONE', 'Dispatched · BD-88220')
+    case 'RECORD_PAYMENT':
+      return updateRecord(state, action.id, (record) => {
+        if (record.status !== 'awaiting' && record.status !== 'overdue') return record
         return {
-          ...next,
-          status: 'PAID',
-          events: [
-            createEvent('UPI', `${formatINR(order.amount)} settled · demo UTR 4426 9900 0071`),
-            createEvent('WHATSAPP', 'Payment receipt sent · +91 •••• 4412'),
-            ...next.events,
+          ...record,
+          status: 'settled',
+          paymentState: 'UPI · settled · demo UTR 4426 9900 0071',
+          attentionReason: undefined,
+          activity: [
+            createActivity('UPI', `${formatINR(record.amount)} recorded · demo settlement`),
+            createActivity('WHATSAPP', 'Receipt sent · WhatsApp'),
+            ...record.activity,
           ],
         }
       })

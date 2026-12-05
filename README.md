@@ -1,16 +1,16 @@
-# Relay // Operations & Payment Engine
+# Relay — Operations & Payment Ledger
 
-An operations & payment reconciliation layer built around actual cash flow-not another bloated dashboard. This is a standalone, client-facing concept demo by **Tamesh Bhave & Pratham Telang** (Software & Automation Architects).
+One ledger from order to payment. Orders, stock movements, and invoices stay aligned in one place, flagging only the exceptions that need a decision.
 
-Every screen demonstrates how an order, a stock movement, an invoice and a payment stay locked to **one source of truth**, surfacing only the exceptions that need human action.
+A light-mode, client-facing concept demo for **Relay · Systems & Workflow Engineering**.
 
 ## Stack
 
 - React 18 + Vite + TypeScript
-- Tailwind CSS (Swiss-obsidian design tokens)
-- Framer Motion (mechanical transitions only)
-- lucide-react (strict `1.25px` stroke width)
-- Zero backend: interactive ledger state runs entirely in the browser
+- Tailwind CSS with a strict light palette
+- Framer Motion, restrained micro-transitions only
+- lucide-react at `1.5px` stroke width
+- No backend: the interactive ledger runs entirely in the browser
 
 ## Run
 
@@ -24,56 +24,50 @@ npm run assets     # regenerate favicon.png / og.png from source vectors
 
 ## Sections
 
-| # | Section | What it proves |
-|---|---------|----------------|
-| - | Hero | Hard numbers: recovered dues, < 90 sec sync, 99.4% ledger accuracy |
-| 01 | Context | The cost of four disconnected truths |
-| 02 | Approach | Interactive Order → Stock → Invoice → Dispatch pipeline |
-| 03 | Integration Map | Circuit node map with exact webhook/API payload logs |
-| 04 | Artifact | Live workbench: inspect orders, approve invoice exceptions |
-| 05 | Exceptions | Priority triage queue shared with the workbench |
-| 06 | ROI Simulator | Profit recovery / admin hours / conversion lift model |
-| 07 | Builders | Engagement tiers + direct WhatsApp/email + 15-second brief |
+| # | Section | What it shows |
+|---|---------|---------------|
+| - | Hero | Headline, CTA pair, and three hard metrics |
+| 01 | Context | Why disconnected tools leak margin |
+| 02 | Workflow | Interactive Order → Stock → Invoice → Settlement stages |
+| 03 | Integrations | Node schematic with sync status, retry policy, event log |
+| 04 | Live Workbench | Filterable ledger, exception inspector, live summaries, activity log |
+| 05 | Impact Calculator | Cash unlocked, conversion lift, manual hours reclaimed |
+| 06 | Work Together | Two engagement tiers, direct contact, WhatsApp brief form |
 
 ## Architecture
 
 ```
 src/
-├─ App.tsx                  # section composition + LedgerProvider
-├─ styles/index.css         # Tailwind theme, hairline grids, range inputs
-├─ types/ledger.ts          # Order, Stage, IntegrationNode, RoiInputs, LeadBrief
-├─ data/                    # orders, pipeline stages, integration nodes
+├─ App.tsx                     # section composition + LedgerProvider
+├─ styles/index.css            # light design tokens, hairline grids, range inputs
+├─ types/relay.ts              # ledger, workflow, integration and lead types
+├─ data/relayData.ts           # orders, exceptions, integration specs, ROI defaults, tiers
 ├─ state/
-│  ├─ LedgerProvider.tsx    # context over the reducer
-│  └─ ledgerReducer.ts      # pure state transitions (select, approve, send link, settle)
-├─ lib/                     # INR formatting, ROI math, WhatsApp brief builder
-├─ hooks/                   # useAnimatedNumber, useMediaQuery
+│  ├─ LedgerProvider.tsx       # context over the reducer
+│  └─ ledgerReducer.ts         # filter, select, approve & settle, reminder, payment
+├─ lib/                        # INR formatting, ROI math, ledger helpers, contact links
+├─ hooks/useAnimatedNumber.ts
 └─ components/
-   ├─ primitives/           # SectionShell, Micro, StatusPill, Button, Reveal, Icon
-   ├─ layout/               # TopNav, Footer
-   └─ sections/             # Hero, Context, Pipeline, IntegrationMap, Artifact,
-                            # Exceptions, RoiSimulator, Builders
+   ├─ primitives/              # Section, Micro, StatusPill, Button, Icon, Reveal, BrandMark
+   ├─ layout/                  # TopBar, Footer
+   └─ sections/                # Hero, Context, Workflow, Integrations, Workbench,
+                               # ImpactCalculator, Engage
 ```
 
-The workbench (04) and the exception queue (05) read from the same reducer, so approving `#1044` in one place clears it in the other - the demo's core proof.
+`src/data/relayData.ts` is the single source of demo content. The workbench reads and mutates one reducer, so filtering, the inspector, the live summary totals and the activity log always agree.
 
 ## Design tokens
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `obsidian` | `#050505` | Canvas |
-| `hairline` | `#1A1A1A` | Borders, grid, dividers |
-| `ink` | `#FFFFFF` | Headlines, active states |
-| `muted` | `#888888` | Secondary copy |
-| `surface` | `#0A0A0A` | Inset panels |
+| `paper` | `#FFFFFF` | Canvas, panels |
+| `rule` | `#EDEEF3` | 1px borders, grids, dividers |
+| `graphite` | `#44494D` | Primary text and borders |
+| `ink` | `#191B1D` | Headline hierarchy |
+| `accent` | `#475BA1` | Active states, actions, status indicators |
 
-Typography: Archivo (variable grotesque) for display/body, JetBrains Mono for micro-metadata (uppercase, wide tracking).
+Typography: Archivo (variable grotesque) for UI text, JetBrains Mono with `tabular-nums` for currency, percentages, IDs and latency figures.
 
 ## Deployment
 
 Vercel: `vercel.json` rewrites all routes to `index.html` for SPA hosting.
-
-## Contact
-
-- WhatsApp: [+91 70205 36632](https://wa.me/917020536632)
-- Email: [tameshbhave1@gmail.com](mailto:tameshbhave1@gmail.com)

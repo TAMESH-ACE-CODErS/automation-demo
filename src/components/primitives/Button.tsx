@@ -2,15 +2,15 @@ import { ArrowUpRight } from 'lucide-react'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
-type Variant = 'solid' | 'outline' | 'ghost'
+type Variant = 'primary' | 'outline' | 'ghost'
 
 const base =
-  'inline-flex items-center justify-center gap-2 border px-4 py-3 font-mono text-[0.65rem] uppercase leading-none tracking-micro transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40'
+  'inline-flex items-center justify-center gap-2 border px-4 py-3 font-mono text-[0.62rem] uppercase leading-none tracking-micro transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40'
 
 const variants: Record<Variant, string> = {
-  solid: 'border-ink bg-ink text-obsidian hover:bg-obsidian hover:text-ink',
-  outline: 'border-hairline bg-transparent text-ink hover:border-ink',
-  ghost: 'border-transparent bg-transparent text-muted hover:text-ink',
+  primary: 'border-accent bg-accent text-white hover:bg-paper hover:text-accent',
+  outline: 'border-rule bg-paper text-graphite hover:border-graphite',
+  ghost: 'border-transparent bg-transparent text-graphite/70 hover:text-graphite',
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -18,7 +18,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
 }
 
-export function Button({ variant = 'solid', className, children, ...props }: ButtonProps) {
+export function Button({ variant = 'primary', className, children, ...props }: ButtonProps) {
   return (
     <button className={cn(base, variants[variant], className)} {...props}>
       {children}
@@ -32,7 +32,7 @@ interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode
 }
 
-export function LinkButton({ variant = 'solid', external, className, children, ...props }: LinkButtonProps) {
+export function LinkButton({ variant = 'primary', external, className, children, ...props }: LinkButtonProps) {
   return (
     <a
       {...props}
@@ -40,7 +40,7 @@ export function LinkButton({ variant = 'solid', external, className, children, .
       {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
     >
       {children}
-      {external ? <ArrowUpRight size={12} strokeWidth={1.25} aria-hidden="true" /> : null}
+      {external ? <ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" /> : null}
     </a>
   )
 }

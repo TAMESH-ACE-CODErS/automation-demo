@@ -1,52 +1,48 @@
-import { SectionShell } from '../primitives/SectionShell'
+import { Section } from '../primitives/Section'
 import { Micro } from '../primitives/Micro'
-import { cn } from '../../lib/cn'
 
-const disconnected = ['SHOP', 'STOCK', 'LEDGER', 'WHATSAPP']
+const disconnected = ['Chat thread', 'Stock sheet', 'Billing tool', 'Payment memory']
 
 export function Context() {
   return (
-    <SectionShell id="context" index="01" label="Context">
+    <Section id="context" index="01" label="Context">
       <div className="max-w-4xl">
-        <p className="text-2xl leading-[1.15] tracking-tight md:text-4xl">
-          A growing business does not need another dashboard. It needs one place where an order, a
-          stock movement, and a payment agree.
-        </p>
-        <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-          Most of the day—and real profit—is lost in the gaps between three disconnected tools,
-          WhatsApp chats, and registers, each holding a slightly different version of the truth.
+        <p className="text-2xl leading-snug tracking-tight text-ink md:text-3xl">
+          Most teams do not lose money in one dramatic place. They lose it in the handoff.
         </p>
 
-        <div className="mt-12">
-          <div className="mb-3 flex items-center justify-between">
-            <Micro className="text-muted">CURRENT STATE / 04 SEPARATE TRUTHS</Micro>
-            <Micro className="hidden text-muted sm:block">BEFORE RELAY</Micro>
-          </div>
-          <div className="grid grid-cols-2 border border-hairline md:grid-cols-4">
-            {disconnected.map((tool, index) => (
-              <div
-                key={tool}
-                className={cn(
-                  'border-hairline p-4',
-                  index > 0 && 'border-l',
-                  index === 2 && 'border-t md:border-t-0',
-                  index === 3 && 'border-t md:border-t-0',
-                )}
-              >
-                <Micro className="text-ink">{tool}</Micro>
-                <div className="mt-3 font-mono text-[0.56rem] uppercase tracking-micro text-dim line-through">
-                  Separate truth
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-8 grid gap-6 text-sm leading-relaxed text-graphite/80 md:grid-cols-2 md:text-base">
+          <p>
+            An order lives in a chat thread. Stock lives in a spreadsheet. The invoice lives in a
+            billing tool, and the payment follow-up lives in someone&apos;s memory. Each tool is
+            correct on its own; together they disagree.
+          </p>
+          <p>
+            Adding another dashboard does not fix that. It adds a fourth screen that is also
+            slightly behind. Relay starts from the transaction itself: one order object, one stock
+            movement, one invoice, one settlement, updated together.
+          </p>
         </div>
 
-        <div className="mt-6 flex items-center gap-3">
-          <span className="h-px w-10 bg-hairline" />
-          <Micro className="text-ink">THE GAP IS THE COST.</Micro>
+        <div className="mt-10 grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-4">
+          {disconnected.map((tool, index) => (
+            <div key={tool} className="bg-paper p-4">
+              <Micro className="text-graphite/50">
+                DISCONNECTED {String(index + 1).padStart(2, '0')}
+              </Micro>
+              <div className="mt-2 text-sm text-graphite">{tool}</div>
+              <div className="mt-3 font-mono text-[0.52rem] uppercase tracking-micro text-graphite/40">
+                Separate truth
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center gap-3">
+          <span className="h-px w-8 bg-accent" aria-hidden="true" />
+          <Micro className="text-accent">THE GAP IS THE COST.</Micro>
         </div>
       </div>
-    </SectionShell>
+    </Section>
   )
 }

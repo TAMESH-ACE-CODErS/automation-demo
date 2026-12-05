@@ -1,33 +1,38 @@
 import { cn } from '../../lib/cn'
-import type { OrderStatus } from '../../types/ledger'
+import type { LedgerStatus } from '../../types/relay'
 
-const styles: Record<OrderStatus, string> = {
-  PAID: 'border-ink bg-ink text-obsidian',
-  REVIEW: 'border-ink text-ink',
-  OVERDUE: 'border-dashed border-muted text-ink',
-  AWAITING: 'border-hairline text-muted',
-  PENDING: 'border-hairline text-muted',
+const labels: Record<LedgerStatus, string> = {
+  settled: 'SETTLED',
+  review: 'NEEDS REVIEW',
+  overdue: 'OVERDUE',
+  awaiting: 'REMINDER SENT',
 }
 
-const dotStyles: Record<OrderStatus, string> = {
-  PAID: 'bg-obsidian',
-  REVIEW: 'animate-pulse-dot bg-ink',
-  OVERDUE: 'bg-muted',
-  AWAITING: 'bg-muted',
-  PENDING: 'bg-muted',
+const styles: Record<LedgerStatus, string> = {
+  settled: 'border-accent bg-accent text-white',
+  review: 'border-accent bg-accent/5 text-accent',
+  overdue: 'border-graphite/40 bg-paper text-graphite',
+  awaiting: 'border-rule bg-paper text-graphite/70',
 }
 
-export function StatusPill({ status, className }: { status: OrderStatus; className?: string }) {
+const dots: Record<LedgerStatus, string> = {
+  settled: 'bg-white',
+  review: 'bg-accent',
+  overdue: 'bg-accent',
+  awaiting: 'bg-graphite/40',
+}
+
+export function StatusPill({ status, className }: { status: LedgerStatus; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[0.55rem] uppercase leading-none tracking-micro',
+        'inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[0.52rem] uppercase leading-none tracking-micro',
         styles[status],
         className,
       )}
     >
-      <span className={cn('h-1 w-1 rounded-full', dotStyles[status])} />
-      {status}
+      <span className={cn('h-1 w-1', dots[status])} />
+      {labels[status]}
     </span>
   )
 }

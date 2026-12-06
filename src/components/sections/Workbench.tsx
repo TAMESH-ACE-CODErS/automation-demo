@@ -287,7 +287,7 @@ export function Workbench() {
                   className="mt-5 w-full"
                   onClick={() => dispatch({ type: 'SEND_REMINDER', id: selected.id })}
                 >
-                  Queue Reminder
+                  Send Reminder
                   <ArrowRight strokeWidth={1.5} aria-hidden="true" />
                 </Button>
               ) : null}

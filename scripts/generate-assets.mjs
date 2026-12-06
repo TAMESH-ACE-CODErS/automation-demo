@@ -82,7 +82,7 @@ const rowMarkup = ledgerRows
     const chipX = 680 - chipWidth
     const fill = row.kind === 'solid' ? '#44494D' : '#FFFFFF'
     const chipText = row.kind === 'solid' ? '#FFFFFF' : '#44494D'
-    const chipStroke = row.kind === 'solid' ? '#383C40' : '#E1E4EC'
+    const chipStroke = row.kind === 'solid' ? '#363A3E' : '#DCE0EB'
     return `
       ${row.active ? `<rect x="64" y="${y - 22}" width="680" height="62" fill="#EDEEF3" fill-opacity="0.6" />` : ''}
       ${row.active ? `<rect x="64" y="${y - 22}" width="3" height="62" fill="#475BA1" />` : ''}
@@ -146,14 +146,14 @@ const ledgerBoard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height
   <text x="1116" y="492" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#44494D">UPI link staged · not sent</text>
   <line x1="796" y1="508" x2="1116" y2="508" stroke="#EDEEF3" />
 
-  <rect x="796" y="560" width="320" height="38" rx="3" fill="#44494D" stroke="#383C40" />
+  <rect x="796" y="560" width="320" height="38" rx="3" fill="#44494D" stroke="#363A3E" />
   <text x="956" y="584" text-anchor="middle" font-family="Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#FFFFFF">APPROVE &amp; SETTLE →</text>
 
   <text x="64" y="700" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">ONE LEDGER / ORDERS · STOCK · INVOICES · SETTLEMENT</text>
   <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D">RELAY.OPS</text>
 </svg>`
 
-await sharp(Buffer.from(ledgerBoard)).png().toFile('public/images/ledger-board.png')
+await sharp(Buffer.from(ledgerBoard)).png().toFile('public/images/ledger-ui.png')
 
 const nodes = [
   { x: 80, y: 150, label: 'ORDERS', endpoint: 'POST /v1/orders', latency: '38ms', active: false },
@@ -198,6 +198,76 @@ const flowNodes = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="
   <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D">RELAY.OPS</text>
 </svg>`
 
-await sharp(Buffer.from(flowNodes)).png().toFile('public/images/flow-nodes.png')
+await sharp(Buffer.from(flowNodes)).png().toFile('public/images/workflow-flow.png')
 
-console.log('Generated favicon, OG image, ledger board and flow nodes')
+const curveValues = [18, 26, 35, 43, 56, 62, 74, 86]
+const volumeValues = [24, 30, 36, 44, 52, 58, 68, 78]
+const chart = { x: 120, y: 180, w: 960, h: 400 }
+const stepX = chart.w / (curveValues.length - 1)
+const point = (value, index) => [
+  chart.x + index * stepX,
+  chart.y + chart.h - (value / 100) * chart.h,
+]
+
+const curvePoints = curveValues.map((value, index) => point(value, index).join(',')).join(' ')
+const volumeBars = volumeValues
+  .map((value, index) => {
+    const [x] = point(value, index)
+    const height = (value / 100) * chart.h
+    return `<rect x="${x - 26}" y="${chart.y + chart.h - height}" width="52" height="${height}" fill="#EDEEF3" />`
+  })
+  .join('')
+const curveDots = curveValues
+  .map((value, index) => {
+    const [x, y] = point(value, index)
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#FFFFFF" stroke="#475BA1" stroke-width="2" />`
+  })
+  .join('')
+const chartGrid = [0, 25, 50, 75, 100]
+  .map((tick) => {
+    const y = chart.y + chart.h - (tick / 100) * chart.h
+    return `<line x1="${chart.x}" y1="${y}" x2="${chart.x + chart.w}" y2="${y}" stroke="#EDEEF3" />
+      <text x="${chart.x - 16}" y="${y + 4}" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#44494D" opacity="0.45">${tick}</text>`
+  })
+  .join('')
+const monthLabels = curveValues
+  .map((_, index) => {
+    const [x] = point(0, index)
+    return `<text x="${x}" y="${chart.y + chart.h + 24}" text-anchor="middle" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.45">M${index + 1}</text>`
+  })
+  .join('')
+
+const profitCurve = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#FFFFFF" />
+  <g stroke="#EDEEF3" stroke-width="1" opacity="0.7">${boardGrid.join('')}</g>
+  <rect x="32" y="32" width="1136" height="696" fill="none" stroke="#EDEEF3" />
+
+  <text x="64" y="80" font-family="Consolas, monospace" font-size="15" letter-spacing="3" fill="#44494D">PROFIT &amp; CONVERSION / MODEL</text>
+  <text x="1136" y="80" text-anchor="end" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#475BA1">CASH SURFACED / 65% RECOVERY</text>
+  <line x1="64" y1="100" x2="1136" y2="100" stroke="#EDEEF3" />
+
+  <text x="120" y="146" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#44494D" opacity="0.5">MONTHLY CASH SURFACED (₹)</text>
+  <text x="1080" y="146" text-anchor="end" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#475BA1">RECOVERY CURVE</text>
+
+  ${chartGrid}
+  <line x1="${chart.x}" y1="${chart.y + chart.h}" x2="${chart.x + chart.w}" y2="${chart.y + chart.h}" stroke="#44494D" opacity="0.25" />
+  ${volumeBars}
+  <polyline points="${curvePoints}" fill="none" stroke="#475BA1" stroke-width="2.5" />
+  ${curveDots}
+  ${monthLabels}
+
+  <g transform="translate(120, 660)">
+    <rect x="0" y="-9" width="10" height="10" fill="#EDEEF3" />
+    <text x="18" y="0" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.6">ORDER VOLUME</text>
+    <line x1="170" y1="-4" x2="196" y2="-4" stroke="#475BA1" stroke-width="2.5" />
+    <text x="206" y="0" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.6">CASH SURFACED</text>
+    <text x="420" y="0" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.6">LEAK / DELAY INPUT → RECOVERY OUTPUT</text>
+  </g>
+
+  <text x="64" y="700" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">INDICATIVE MODEL / NOT A GUARANTEE</text>
+  <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D">RELAY.OPS</text>
+</svg>`
+
+await sharp(Buffer.from(profitCurve)).png().toFile('public/images/profit-curve.png')
+
+console.log('Generated favicon, OG image, ledger UI, workflow flow and profit curve')

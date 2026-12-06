@@ -59,36 +59,41 @@ export function Engage() {
 
       <div className="mt-9 grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="border-t border-border">
             {engagementTiers.map((tier) => (
-              <Card key={tier.index} className="flex flex-col rounded-md">
-                <CardHeader className="p-5 pb-0">
+              <div
+                key={tier.index}
+                className="grid gap-4 border-b border-border py-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-8"
+              >
+                <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Micro className="text-primary">PHASE {tier.index}</Micro>
+                    <Micro className="text-foreground/50">PHASE {tier.index}</Micro>
                     <Micro className="text-foreground/40">{tier.turnaround}</Micro>
                   </div>
                   <h3 className="mt-3 text-lg leading-tight tracking-tight text-ink">
                     {tier.name}
                   </h3>
-                  <div className="font-mono text-sm text-foreground tabular-nums">{tier.price}</div>
-                </CardHeader>
-                <CardContent className="p-5">
-                  <p className="text-xs leading-relaxed text-foreground/60">{tier.summary}</p>
-                  <ul className="mt-4 space-y-2">
-                    {tier.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-2.5 text-xs leading-relaxed text-foreground/80"
-                      >
-                        <span className="text-primary" aria-hidden="true">
-                          +
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+                  <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
+                    {tier.price}
+                  </div>
+                  <p className="mt-3 max-w-sm text-xs leading-relaxed text-foreground/60">
+                    {tier.summary}
+                  </p>
+                </div>
+                <ul className="space-y-2 md:pt-7">
+                  {tier.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-2.5 text-xs leading-relaxed text-foreground/80"
+                    >
+                      <span className="text-accent" aria-hidden="true">
+                        +
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
 

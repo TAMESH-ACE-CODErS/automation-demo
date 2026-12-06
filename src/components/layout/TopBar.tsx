@@ -29,7 +29,7 @@ export function TopBar() {
               <a
                 key={anchor.href}
                 href={anchor.href}
-                className="font-mono text-[0.58rem] uppercase tracking-micro text-foreground/70 transition-colors duration-150 hover:text-foreground"
+                className="font-mono text-[0.58rem] uppercase tracking-micro text-foreground/70 transition-colors duration-150 hover:text-accent"
               >
                 {anchor.label}
               </a>

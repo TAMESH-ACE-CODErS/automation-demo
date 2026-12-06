@@ -173,7 +173,7 @@ export const roiDefaults: RoiInputs = {
 export const engagementTiers: EngagementTier[] = [
   {
     index: '01',
-    name: 'Starter Workflow Setup',
+    name: 'Starter Workflow & Payment Link Setup',
     price: '₹4,000 – ₹8,000',
     turnaround: '48–72 hours',
     summary: 'A clean front door with instant payment triggers.',

@@ -4,9 +4,9 @@ import { BASE, EASE, staggerDelay } from '@/lib/motion'
 import { Micro } from '../primitives/Micro'
 
 const metrics = [
-  { value: '₹1.45L', suffix: '/ mo', label: 'Surfaced or recovered dues per month' },
-  { value: '2.4x', suffix: '', label: 'Faster settlement turnaround' },
-  { value: '99.4%', suffix: '', label: 'Order, stock & invoice match rate' },
+  { value: '₹1.45L', suffix: '/ mo', label: 'Surfaced or delayed dues per month' },
+  { value: '2.4x', suffix: '', label: 'Faster quote-to-payment cycle' },
+  { value: '99.4%', suffix: '', label: 'Ledger match rate' },
 ]
 
 export function Hero() {
@@ -49,7 +49,7 @@ export function Hero() {
           <motion.figure className="lg:col-span-5" {...rise(1)}>
             <div className="border border-border bg-muted/30 p-2">
               <img
-                src="/images/ledger-board.png"
+                src="/images/ledger-ui.png"
                 width={1200}
                 height={760}
                 alt="Relay operations board showing invoice totals, ledger rows, and an exception inspector"
@@ -57,7 +57,7 @@ export function Hero() {
                 className="block h-auto w-full border border-border bg-background"
               />
               <figcaption className="flex items-center justify-between gap-3 px-1 pt-2">
-                <Micro className="text-foreground/50">OPERATIONS / RECONCILIATION BOARD</Micro>
+                <Micro className="text-foreground/50">LEDGER UI / OPERATIONS BOARD</Micro>
                 <Micro className="flex items-center gap-1.5 text-accent">
                   <span className="h-1 w-1 bg-accent" aria-hidden="true" /> LIVE
                 </Micro>

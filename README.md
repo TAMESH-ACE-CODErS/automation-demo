@@ -8,7 +8,7 @@ A light-mode, client-facing concept demo for **Relay · Systems & Workflow Engin
 
 - React 18 + Vite + TypeScript
 - Tailwind CSS v3 with semantic design tokens
-- shadcn/ui primitives (hand-authored): Button, Badge, Tabs, Card, Table, Slider
+- shadcn/ui primitives (hand-authored): Button, Badge, Tabs, Card, Table, Slider, Separator
 - Radix UI (Tabs, Slider, Slot)
 - Framer Motion, restrained micro-transitions only
 - lucide-react at `1.5px` stroke width
@@ -33,7 +33,7 @@ npm run assets     # regenerate favicon, OG image and diagram PNGs
 | 02 | Flow | Interactive Order → Stock → Invoice → Settlement stages with automated vs. review detail |
 | 03 | Live Ledger | Filterable ledger, exception inspector, live totals, activity log |
 | 04 | Impact | Monthly cash surfaced, conversion lift, manual hours reclaimed |
-| 05 | Engagement | Two scope cards, direct contact actions, WhatsApp brief previewer |
+| 05 | Engagement | Two hairline engagement rows, direct contact actions, WhatsApp brief previewer |
 
 ## Architecture
 
@@ -75,10 +75,10 @@ src/
 |-------|-------|-------|
 | `--background` | `#FFFFFF` | Canvas, panels |
 | `--muted` / `--border` | `#EDEEF3` | Subtle surfaces, 1px rules |
-| `--input` | `#E1E4EC` | Crisper control borders |
+| `--input` | `#DCE0EB` | Crisper control borders |
 | `--foreground` | `#44494D` | Primary text |
 | `--primary` | `#44494D` | Primary actions, graphite buttons |
-| `--primary-hover` / `--primary-border` | `#2F3337` / `#383C40` | Button hover and edge |
+| `--primary-hover` / `--primary-border` | `#2F3337` / `#363A3E` | Button hover and edge |
 | `--accent` | `#475BA1` | Active states, indicators, focus |
 
 Typography: Archivo (variable grotesque) for UI text, JetBrains Mono with `tabular-nums` for currency, percentages, IDs and latency figures.
@@ -89,4 +89,6 @@ The demo uses neutral placeholders only (`hello@relay-ops-demo.example`, `+91 80
 
 ## Deployment
 
-Vercel: `vercel.json` rewrites all routes to `index.html` for SPA hosting.
+Vercel: `vercel.json` pins `npm install --include=dev`, `npx vite build`, `dist` as the output
+directory, and rewrites all routes to `index.html` for SPA hosting. Optional Sheets intake
+variables are documented in `.env.example`.

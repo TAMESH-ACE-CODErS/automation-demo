@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 function Readout({ label, body, accent }: { label: string; body: string; accent?: boolean }) {
   return (
     <div className="grid gap-1 px-4 py-4 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4">
-      <Micro className={accent ? 'text-primary' : 'text-foreground/50'}>{label}</Micro>
+      <Micro className={accent ? 'text-accent' : 'text-foreground/50'}>{label}</Micro>
       <p className="text-sm leading-relaxed text-foreground">{body}</p>
     </div>
   )
@@ -77,7 +77,7 @@ export function Workflow() {
           <figure className="lg:col-span-5">
             <div className="border border-border bg-muted/30 p-2">
               <img
-                src="/images/flow-nodes.png"
+                src="/images/workflow-flow.png"
                 width={1200}
                 height={760}
                 alt="Four-node workflow diagram connecting Order, Stock, Invoice, and Settlement through the Relay sync layer"
@@ -86,7 +86,7 @@ export function Workflow() {
               />
               <figcaption className="flex items-center justify-between gap-3 px-1 pt-2">
                 <Micro className="text-foreground/50">ORDER FLOW / 04 NODES</Micro>
-                <Micro className="text-primary">{activeStage.index} / 04</Micro>
+                <Micro className="text-accent">{activeStage.index} / 04</Micro>
               </figcaption>
             </div>
             <p className="mt-3 font-mono text-[0.54rem] uppercase leading-relaxed tracking-micro text-foreground/40">

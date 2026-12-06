@@ -13,7 +13,7 @@
     --primary: 68 73 77;
     --primary-foreground: 255 255 255;
     --primary-hover: 47 51 55;
-    --primary-border: 56 60 64;
+    --primary-border: 54 58 62;
     --secondary: 255 255 255;
     --secondary-foreground: 68 73 77;
     --muted: 237 238 243;
@@ -23,7 +23,7 @@
     --destructive: 180 35 24;
     --destructive-foreground: 255 255 255;
     --border: 237 238 243;
-    --input: 225 228 236;
+    --input: 220 224 235;
     --ring: 71 91 161;
     --radius: 6px;
     color-scheme: light;

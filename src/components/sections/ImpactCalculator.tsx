@@ -168,7 +168,7 @@ export function ImpactCalculator() {
                   </div>
                 </Card>
                 <Card className="rounded-md bg-muted/30 p-4">
-                  <Micro className="text-foreground/50">MANUAL HOURS RECLAIMED</Micro>
+                  <Micro className="text-foreground/50">HOURS RECLAIMED / MO</Micro>
                   <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
                     {formatHours(hours)} <span className="text-sm text-foreground/50">hrs / mo</span>
                   </div>
@@ -185,6 +185,25 @@ export function ImpactCalculator() {
               </p>
             </div>
           </Card>
+
+          <figure className="mt-6">
+            <div className="border border-border bg-muted/30 p-2">
+              <img
+                src="/images/profit-curve.png"
+                width={1200}
+                height={760}
+                alt="Profit curve chart pairing monthly order volume bars with the cash surfaced curve"
+                decoding="async"
+                className="block h-auto w-full border border-border bg-background"
+              />
+              <figcaption className="flex items-center justify-between gap-3 px-1 pt-2">
+                <Micro className="text-foreground/50">RECOVERY CURVE / 65% MODEL</Micro>
+                <Micro className="flex items-center gap-1.5 text-accent">
+                  <span className="h-1 w-1 bg-accent" aria-hidden="true" /> CASH SURFACED
+                </Micro>
+              </figcaption>
+            </div>
+          </figure>
         </div>
       </div>
     </Section>

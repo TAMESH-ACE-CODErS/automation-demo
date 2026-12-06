@@ -39,17 +39,6 @@ export interface WorkflowStage {
   impact: string
 }
 
-export interface IntegrationNode {
-  id: string
-  label: string
-  endpoint: string
-  status: string
-  latency: number
-  syncStatus: string
-  retry: string
-  eventLog: string[]
-}
-
 export interface RoiInputs {
   monthlyOrders: number
   avgOrderValue: number
@@ -58,7 +47,7 @@ export interface RoiInputs {
 
 export interface RoiResult {
   leakedValue: number
-  cashUnlocked: number
+  cashSurfaced: number
   conversionLift: number
   hoursReclaimed: number
 }

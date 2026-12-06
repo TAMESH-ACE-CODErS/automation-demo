@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { BASE, EASE } from '@/lib/motion'
 
 interface RevealProps {
   children: ReactNode
@@ -16,7 +17,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       initial={reduceMotion ? false : { opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: BASE, delay, ease: EASE }}
     >
       {children}
     </motion.div>

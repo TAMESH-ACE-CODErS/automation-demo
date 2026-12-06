@@ -1,6 +1,5 @@
 import type {
   EngagementTier,
-  IntegrationNode,
   LedgerRecord,
   RoiInputs,
   WorkflowStage,
@@ -54,65 +53,6 @@ export const workflowStages: WorkflowStage[] = [
       'Partial payments, disputed courier charges and overdue follow-ups still need a human.',
     impact:
       'Cash closes itself. Only genuine gaps need chasing, which is where follow-up speed converts.',
-  },
-]
-
-export const integrationNodes: IntegrationNode[] = [
-  {
-    id: 'orders',
-    label: 'Orders',
-    endpoint: 'POST /v1/orders',
-    status: '200 OK',
-    latency: 38,
-    syncStatus: 'Live · last event 12s ago',
-    retry: '3 retries · exponential backoff · idempotent by order id',
-    eventLog: [
-      'order.captured · ORD-1047 · channel=whatsapp',
-      'payload { items: 2, account: "Copperline", amount: 96500 }',
-      'response { id: "ord_1047", state: "received" }',
-    ],
-  },
-  {
-    id: 'inventory',
-    label: 'Inventory',
-    endpoint: 'POST /v1/stock/reserve',
-    status: '200 OK',
-    latency: 24,
-    syncStatus: 'Live · last event 41s ago',
-    retry: '3 retries · reservation released automatically on failure',
-    eventLog: [
-      'stock.reserved · ORD-1047 · sku=CF-90 · qty=50',
-      'payload { warehouse: "WH-01", order: "ORD-1047" }',
-      'response { reserved: 50, available: 210 }',
-    ],
-  },
-  {
-    id: 'ledger',
-    label: 'Invoices & UPI / Bank',
-    endpoint: 'POST /v1/reconcile-invoice',
-    status: '200 OK',
-    latency: 42,
-    syncStatus: 'Live · last event 8s ago',
-    retry: '5 retries · deduplicated by invoice id · webhook fallback',
-    eventLog: [
-      'invoice.generated · INV-1044 · amount=218000',
-      'upi.link_created · upi://pay?pa=relay@bank&am=218000',
-      'whatsapp.dispatch · queued · template=payment_request',
-    ],
-  },
-  {
-    id: 'dispatch',
-    label: 'Dispatch / Receipts',
-    endpoint: 'GET /v1/courier/track',
-    status: '200 OK',
-    latency: 61,
-    syncStatus: 'Live · last event 3m ago',
-    retry: '2 retries · webhook fallback for carrier delays',
-    eventLog: [
-      'courier.poll · AWB BD-88213 · ORD-1044',
-      'response { status: "in_transit", eta: "2026-12-07" }',
-      'receipt.queued · channel=whatsapp · after settlement',
-    ],
   },
 ]
 
@@ -233,7 +173,7 @@ export const roiDefaults: RoiInputs = {
 export const engagementTiers: EngagementTier[] = [
   {
     index: '01',
-    name: 'Starter Workflow & Payment Link Setup',
+    name: 'Starter Workflow Setup',
     price: '₹4,000 – ₹8,000',
     turnaround: '48–72 hours',
     summary: 'A clean front door with instant payment triggers.',

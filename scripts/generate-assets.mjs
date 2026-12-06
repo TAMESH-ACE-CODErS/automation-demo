@@ -1,5 +1,7 @@
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import sharp from 'sharp'
+
+await mkdir('public/images', { recursive: true })
 
 const favicon = await readFile('public/favicon.svg')
 await sharp(favicon, { density: 600 }).resize(512, 512).png().toFile('public/favicon.png')
@@ -18,7 +20,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#EDEEF3" />
 
   <g font-family="Consolas, monospace" font-size="15" letter-spacing="3">
-    <text x="64" y="72" fill="#44494D">RELAY // OPERATIONS &amp; PAYMENT LEDGER</text>
+    <text x="64" y="72" fill="#44494D">RELAY // OPERATIONS &amp; PAYMENTS</text>
     <text x="1136" y="72" text-anchor="end" fill="#475BA1">CONCEPT 2026</text>
   </g>
   <line x1="64" y1="96" x2="1136" y2="96" stroke="#EDEEF3" />
@@ -48,9 +50,154 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <line x1="64" y1="566" x2="1136" y2="566" stroke="#EDEEF3" />
   <g font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="#44494D">
     <text x="64" y="594">RELAY · SYSTEMS &amp; WORKFLOW ENGINEERING</text>
-    <text x="1136" y="594" text-anchor="end">INDIA / CONCEPT</text>
+    <text x="1136" y="594" text-anchor="end">CONCEPT / 2026</text>
   </g>
 </svg>`
 
 await sharp(Buffer.from(og)).png().toFile('public/og.png')
-console.log('Generated public/favicon.png and public/og.png')
+
+const boardGrid = []
+for (let x = 0; x <= 1200; x += 40) {
+  boardGrid.push(`<line x1="${x}" y1="0" x2="${x}" y2="760" />`)
+}
+for (let y = 0; y <= 760; y += 40) {
+  boardGrid.push(`<line x1="0" y1="${y}" x2="1200" y2="${y}" />`)
+}
+
+const ledgerRows = [
+  { id: 'ORD-1042', account: 'Kiln & Co.', amount: '₹1,24,000', status: 'SETTLED', kind: 'solid' },
+  { id: 'ORD-1043', account: 'Atelier North', amount: '₹86,000', status: 'SETTLED', kind: 'solid' },
+  { id: 'ORD-1044', account: 'Field Notes', amount: '₹2,18,000', status: 'NEEDS REVIEW', kind: 'review', active: true },
+  { id: 'ORD-1046', account: 'Studio Nine', amount: '₹74,000', status: 'OVERDUE', kind: 'outline' },
+  { id: 'ORD-1047', account: 'Copperline', amount: '₹96,500', status: 'NEEDS REVIEW', kind: 'review' },
+]
+
+const esc = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const rowMarkup = ledgerRows
+  .map((row, index) => {
+    const y = 306 + index * 62
+    const chipWidth = row.kind === 'solid' ? 82 : 108
+    const chipX = 680 - chipWidth
+    const fill = row.kind === 'solid' ? '#44494D' : '#FFFFFF'
+    const chipText = row.kind === 'solid' ? '#FFFFFF' : '#44494D'
+    const chipStroke = row.kind === 'solid' ? '#383C40' : '#E1E4EC'
+    return `
+      ${row.active ? `<rect x="64" y="${y - 22}" width="680" height="62" fill="#EDEEF3" fill-opacity="0.6" />` : ''}
+      ${row.active ? `<rect x="64" y="${y - 22}" width="3" height="62" fill="#475BA1" />` : ''}
+      <text x="84" y="${y}" font-family="Consolas, monospace" font-size="12" fill="#44494D" opacity="0.55">${esc(row.id)}</text>
+      <text x="210" y="${y}" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#191B1D">${esc(row.account)}</text>
+      <text x="520" y="${y}" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#44494D">${esc(row.amount)}</text>
+      <rect x="${chipX}" y="${y - 13}" width="${chipWidth}" height="20" rx="2" fill="${fill}" stroke="${chipStroke}" />
+      <text x="${chipX + chipWidth / 2}" y="${y + 1}" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1" fill="${chipText}">${esc(row.status)}</text>
+      <line x1="84" y1="${y + 26}" x2="724" y2="${y + 26}" stroke="#EDEEF3" />`
+  })
+  .join('')
+
+const ledgerBoard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#FFFFFF" />
+  <g stroke="#EDEEF3" stroke-width="1" opacity="0.7">${boardGrid.join('')}</g>
+  <rect x="32" y="32" width="1136" height="696" fill="#FFFFFF" stroke="#EDEEF3" />
+
+  <text x="64" y="80" font-family="Consolas, monospace" font-size="15" letter-spacing="3" fill="#44494D">RELAY SYSTEMS</text>
+  <text x="238" y="80" font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="#44494D" opacity="0.45">/ OPERATIONS / WEEK 12</text>
+  <circle cx="1076" cy="75" r="3.5" fill="#475BA1" />
+  <text x="1090" y="80" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#475BA1">LIVE</text>
+  <line x1="64" y1="100" x2="1136" y2="100" stroke="#EDEEF3" />
+
+  <g>
+    <rect x="64" y="124" width="256" height="88" fill="#FFFFFF" stroke="#EDEEF3" />
+    <text x="84" y="152" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#44494D" opacity="0.5">OPEN VALUE</text>
+    <text x="84" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#191B1D">₹3,88,500</text>
+    <rect x="336" y="124" width="256" height="88" fill="#FFFFFF" stroke="#EDEEF3" />
+    <text x="356" y="152" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#44494D" opacity="0.5">NEEDS REVIEW</text>
+    <text x="356" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#191B1D">₹3,14,500</text>
+    <rect x="608" y="124" width="256" height="88" fill="#FFFFFF" stroke="#EDEEF3" />
+    <text x="628" y="152" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#44494D" opacity="0.5">OVERDUE</text>
+    <text x="628" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#191B1D">₹74,000</text>
+    <rect x="880" y="124" width="256" height="88" fill="#FFFFFF" stroke="#EDEEF3" />
+    <text x="900" y="152" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1.5" fill="#44494D" opacity="0.5">SETTLED</text>
+    <text x="900" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="23" fill="#191B1D">₹5,58,000</text>
+  </g>
+
+  <rect x="64" y="244" width="680" height="404" fill="#FFFFFF" stroke="#EDEEF3" />
+  <text x="84" y="274" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#44494D" opacity="0.5">ORDERS &amp; INVOICES</text>
+  <text x="724" y="274" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">05 SHOWN</text>
+  <line x1="84" y1="288" x2="724" y2="288" stroke="#EDEEF3" />
+  ${rowMarkup}
+
+  <rect x="776" y="244" width="360" height="404" fill="#FFFFFF" stroke="#EDEEF3" />
+  <text x="796" y="274" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#44494D" opacity="0.5">EXCEPTION &amp; ACTION</text>
+  <text x="1116" y="274" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">ORD-1044</text>
+  <line x1="796" y1="288" x2="1116" y2="288" stroke="#EDEEF3" />
+
+  <text x="796" y="318" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.45">ORDER 1044</text>
+  <text x="796" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#191B1D">Field Notes</text>
+  <text x="1116" y="348" text-anchor="end" font-family="Consolas, monospace" font-size="14" fill="#44494D">₹2,18,000</text>
+
+  <rect x="796" y="372" width="320" height="86" fill="#EDEEF3" fill-opacity="0.55" />
+  <rect x="796" y="372" width="3" height="86" fill="#44494D" />
+  <text x="814" y="396" font-family="Consolas, monospace" font-size="9.5" letter-spacing="1.5" fill="#44494D">NEEDS ATTENTION</text>
+  <text x="814" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#44494D">Invoice total does not match the</text>
+  <text x="814" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#44494D">revised quantity on the picking sheet.</text>
+
+  <text x="796" y="492" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.45">PAYMENT STATE</text>
+  <text x="1116" y="492" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#44494D">UPI link staged · not sent</text>
+  <line x1="796" y1="508" x2="1116" y2="508" stroke="#EDEEF3" />
+
+  <rect x="796" y="560" width="320" height="38" rx="3" fill="#44494D" stroke="#383C40" />
+  <text x="956" y="584" text-anchor="middle" font-family="Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#FFFFFF">APPROVE &amp; SETTLE →</text>
+
+  <text x="64" y="700" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">ONE LEDGER / ORDERS · STOCK · INVOICES · SETTLEMENT</text>
+  <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D">RELAY.OPS</text>
+</svg>`
+
+await sharp(Buffer.from(ledgerBoard)).png().toFile('public/images/ledger-board.png')
+
+const nodes = [
+  { x: 80, y: 150, label: 'ORDERS', endpoint: 'POST /v1/orders', latency: '38ms', active: false },
+  { x: 860, y: 150, label: 'INVENTORY', endpoint: 'POST /v1/stock/reserve', latency: '24ms', active: false },
+  { x: 80, y: 530, label: 'INVOICES &amp; UPI', endpoint: 'POST /v1/reconcile-invoice', latency: '42ms', active: true },
+  { x: 860, y: 530, label: 'DISPATCH', endpoint: 'GET /v1/courier/track', latency: '61ms', active: false },
+]
+
+const nodeMarkup = nodes
+  .map((node) => {
+    const centerX = node.x + 130
+    const centerY = node.y + 60
+    return `
+      <line x1="600" y1="400" x2="${centerX}" y2="${centerY}" stroke="${node.active ? '#475BA1' : '#EDEEF3'}" stroke-width="${node.active ? 1.5 : 1}" />
+      <rect x="${node.x}" y="${node.y}" width="260" height="120" fill="#FFFFFF" stroke="${node.active ? '#475BA1' : '#EDEEF3'}" />
+      <text x="${node.x + 20}" y="${node.y + 34}" font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="${node.active ? '#475BA1' : '#44494D'}">${node.label}</text>
+      <text x="${node.x + 20}" y="${node.y + 58}" font-family="Consolas, monospace" font-size="10" letter-spacing="1" fill="#44494D" opacity="0.45">${esc(node.endpoint)}</text>
+      <circle cx="${node.x + 24}" cy="${node.y + 86}" r="3" fill="${node.active ? '#475BA1' : '#44494D'}" />
+      <text x="${node.x + 36}" y="${node.y + 90}" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.6">200 OK · ${node.latency}</text>`
+  })
+  .join('')
+
+const flowNodes = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#FFFFFF" />
+  <g stroke="#EDEEF3" stroke-width="1" opacity="0.7">${boardGrid.join('')}</g>
+  <rect x="32" y="32" width="1136" height="696" fill="none" stroke="#EDEEF3" />
+
+  <text x="64" y="80" font-family="Consolas, monospace" font-size="15" letter-spacing="3" fill="#44494D">ORDER FLOW / 04 STAGES</text>
+  <text x="1136" y="80" text-anchor="end" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#44494D">TYPED APIS / RETRIES</text>
+  <line x1="64" y1="100" x2="1136" y2="100" stroke="#EDEEF3" />
+
+  ${nodeMarkup}
+
+  <circle cx="600" cy="400" r="92" fill="#FFFFFF" />
+  <circle cx="600" cy="400" r="88" fill="none" stroke="#EDEEF3" />
+  <circle cx="600" cy="400" r="56" fill="none" stroke="#475BA1" />
+  <circle cx="600" cy="400" r="10" fill="#44494D" />
+  <text x="600" y="520" text-anchor="middle" font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="#44494D">RELAY SYNC</text>
+  <text x="600" y="540" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" letter-spacing="1.5" fill="#44494D" opacity="0.45">ONE SOURCE OF TRUTH</text>
+
+  <text x="64" y="700" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">ORDER → STOCK → INVOICE → SETTLEMENT</text>
+  <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D">RELAY.OPS</text>
+</svg>`
+
+await sharp(Buffer.from(flowNodes)).png().toFile('public/images/flow-nodes.png')
+
+console.log('Generated favicon, OG image, ledger board and flow nodes')

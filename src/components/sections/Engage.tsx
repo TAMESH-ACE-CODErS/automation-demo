@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { engagementTiers } from '../../data/relayData'
+import { ArrowUpRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { engagementTiers } from '@/data/relayData'
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -7,9 +10,8 @@ import {
   DIRECT_WHATSAPP_URL,
   buildBrief,
   whatsappBriefUrl,
-} from '../../lib/contact'
-import type { LeadBrief } from '../../types/relay'
-import { Button, LinkButton } from '../primitives/Button'
+} from '@/lib/contact'
+import type { LeadBrief } from '@/types/relay'
 import { Micro } from '../primitives/Micro'
 import { Section } from '../primitives/Section'
 
@@ -23,7 +25,7 @@ const businessTypes = [
 ]
 
 const fieldClass =
-  'w-full border-b border-rule bg-transparent py-3 text-sm text-graphite placeholder:text-graphite/30 focus:border-accent focus:outline-none'
+  'w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-accent focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
 
 const initialBrief: LeadBrief = {
   name: '',
@@ -46,85 +48,108 @@ export function Engage() {
   }
 
   return (
-    <Section id="contact" index="06" label="Work Together">
+    <Section id="scope" index="05" label="Engagement">
       <div className="max-w-3xl">
         <h2 className="text-3xl tracking-tight text-ink md:text-4xl">Work together.</h2>
-        <p className="mt-4 text-sm leading-relaxed text-graphite/80 md:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
           Two ways in, both scoped plainly. You talk to the engineers who design, build and deploy
           the system.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
+      <div className="mt-9 grid gap-8 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
+          <div className="grid gap-3 md:grid-cols-2">
             {engagementTiers.map((tier) => (
-              <div key={tier.index} className="flex flex-col bg-paper p-5 md:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Micro className="text-accent">PHASE {tier.index}</Micro>
-                  <Micro className="text-graphite/40">{tier.turnaround}</Micro>
-                </div>
-                <h3 className="mt-4 text-lg tracking-tight text-ink md:text-xl">{tier.name}</h3>
-                <div className="mt-3 font-mono text-sm text-graphite tabular-nums">{tier.price}</div>
-                <p className="mt-3 text-xs leading-relaxed text-graphite/60">{tier.summary}</p>
-                <ul className="mt-5 space-y-2">
-                  {tier.items.map((item) => (
-                    <li key={item} className="flex gap-3 text-xs leading-relaxed text-graphite/80">
-                      <span className="text-accent" aria-hidden="true">
-                        +
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Card key={tier.index} className="flex flex-col rounded-md">
+                <CardHeader className="p-5 pb-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Micro className="text-primary">PHASE {tier.index}</Micro>
+                    <Micro className="text-foreground/40">{tier.turnaround}</Micro>
+                  </div>
+                  <h3 className="mt-3 text-lg leading-tight tracking-tight text-ink">
+                    {tier.name}
+                  </h3>
+                  <div className="font-mono text-sm text-foreground tabular-nums">{tier.price}</div>
+                </CardHeader>
+                <CardContent className="p-5">
+                  <p className="text-xs leading-relaxed text-foreground/60">{tier.summary}</p>
+                  <ul className="mt-4 space-y-2">
+                    {tier.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-xs leading-relaxed text-foreground/80"
+                      >
+                        <span className="text-primary" aria-hidden="true">
+                          +
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
             ))}
           </div>
 
-          <div className="mt-6 border border-rule p-5 md:p-6">
-            <Micro className="text-graphite/50">DIRECT</Micro>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <LinkButton href={DIRECT_WHATSAPP_URL} external>
-                CHAT ON WHATSAPP
-              </LinkButton>
-              <LinkButton href={DIRECT_EMAIL_URL} variant="outline" external>
-                EMAIL
-              </LinkButton>
-            </div>
-            <div className="mt-4 space-y-1 font-mono text-[0.58rem] tracking-micro text-graphite/50">
-              <div>{CONTACT_PHONE}</div>
-              <div>{CONTACT_EMAIL}</div>
-            </div>
-          </div>
+          <Card className="rounded-md">
+            <CardHeader className="p-5 pb-0">
+              <Micro className="text-foreground/50">DIRECT</Micro>
+            </CardHeader>
+            <CardContent className="p-5">
+              <div className="flex flex-wrap gap-3">
+                <Button asChild>
+                  <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
+                    Chat on WhatsApp <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button asChild variant="secondary">
+                  <a href={DIRECT_EMAIL_URL}>
+                    Email <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+              <div className="mt-4 space-y-1 font-mono text-[0.58rem] tracking-micro text-foreground/50">
+                <div>{CONTACT_PHONE}</div>
+                <div>{CONTACT_EMAIL}</div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="lg:col-span-5">
-          <div className="border border-rule">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-3">
+          <Card className="rounded-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3">
               <Micro className="text-ink">15-SECOND WORKFLOW REQUEST</Micro>
-              <Micro className="text-graphite/40">WHATSAPP BRIEF</Micro>
+              <Micro className="text-foreground/40">WHATSAPP BRIEF</Micro>
             </div>
-            <form onSubmit={submit} className="p-4 md:p-5">
-              <label htmlFor="brief-name">
-                <Micro className="text-graphite/50">NAME</Micro>
+            <form onSubmit={submit} className="p-5">
+              <label
+                htmlFor="brief-name"
+                className="font-mono text-[0.6rem] uppercase tracking-micro text-foreground/50"
+              >
+                Name
               </label>
               <input
                 id="brief-name"
                 value={brief.name}
                 onChange={(event) => update('name', event.target.value)}
                 placeholder="Your name"
-                autoComplete="name"
-                className={fieldClass}
+                autoComplete="off"
+                className={fieldClass + ' mt-2'}
               />
 
-              <label htmlFor="brief-type" className="mt-5 block">
-                <Micro className="text-graphite/50">BUSINESS TYPE</Micro>
+              <label
+                htmlFor="brief-type"
+                className="mt-4 block font-mono text-[0.6rem] uppercase tracking-micro text-foreground/50"
+              >
+                Business type
               </label>
               <select
                 id="brief-type"
                 value={brief.businessType}
                 onChange={(event) => update('businessType', event.target.value)}
-                className={fieldClass}
+                className={fieldClass + ' mt-2'}
               >
                 {businessTypes.map((type) => (
                   <option key={type} value={type}>
@@ -133,8 +158,11 @@ export function Engage() {
                 ))}
               </select>
 
-              <label htmlFor="brief-bottleneck" className="mt-5 block">
-                <Micro className="text-graphite/50">PRIMARY BOTTLENECK</Micro>
+              <label
+                htmlFor="brief-bottleneck"
+                className="mt-4 block font-mono text-[0.6rem] uppercase tracking-micro text-foreground/50"
+              >
+                Primary bottleneck
               </label>
               <textarea
                 id="brief-bottleneck"
@@ -142,24 +170,24 @@ export function Engage() {
                 onChange={(event) => update('bottleneck', event.target.value)}
                 placeholder="e.g. payments chased manually on WhatsApp, stock counted in a register"
                 rows={3}
-                className={fieldClass + ' resize-none'}
+                className={fieldClass + ' mt-2 resize-none'}
               />
 
-              <div className="mt-6 border border-rule bg-rule/30 p-3">
-                <Micro className="text-graphite/40">BRIEF PREVIEW</Micro>
-                <p className="mt-2 font-mono text-[0.58rem] leading-relaxed text-graphite">
+              <div className="mt-5 border border-border bg-muted/30 p-3">
+                <Micro className="text-foreground/40">BRIEF PREVIEW</Micro>
+                <p className="mt-2 font-mono text-[0.58rem] leading-relaxed text-foreground">
                   {buildBrief(brief)}
                 </p>
               </div>
 
               <Button type="submit" disabled={!canSubmit} className="mt-5 w-full">
-                GENERATE WHATSAPP BRIEF <span aria-hidden="true">→</span>
+                Generate WhatsApp brief <span aria-hidden="true">→</span>
               </Button>
-              <p className="mt-3 text-center font-mono text-[0.5rem] uppercase tracking-micro text-graphite/40">
+              <p className="mt-3 text-center font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                 NO LOGIN. YOUR BRIEF OPENS DIRECTLY IN WHATSAPP.
               </p>
             </form>
-          </div>
+          </Card>
         </div>
       </div>
     </Section>

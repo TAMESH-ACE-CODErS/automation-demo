@@ -1,12 +1,14 @@
-import { useMemo, useState, type CSSProperties } from 'react'
-import { useAnimatedNumber } from '../../hooks/useAnimatedNumber'
-import { formatCompactINR, formatHours, formatINR, formatNumber } from '../../lib/format'
-import { ROI_LIMITS, calculateRoi } from '../../lib/roi'
-import { roiDefaults } from '../../data/relayData'
+import { useMemo, useState } from 'react'
+import { Card } from '@/components/ui/card'
+import { Slider } from '@/components/ui/slider'
+import { roiDefaults } from '@/data/relayData'
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
+import { formatCompactINR, formatHours, formatINR, formatNumber } from '@/lib/format'
+import { ROI_LIMITS, calculateRoi } from '@/lib/roi'
 import { Micro } from '../primitives/Micro'
 import { Section } from '../primitives/Section'
 
-interface SliderControlProps {
+interface ControlProps {
   id: string
   label: string
   display: string
@@ -19,7 +21,7 @@ interface SliderControlProps {
   onChange: (value: number) => void
 }
 
-function SliderControl({
+function Control({
   id,
   label,
   display,
@@ -30,31 +32,31 @@ function SliderControl({
   minLabel,
   maxLabel,
   onChange,
-}: SliderControlProps) {
-  const fill = ((value - min) / (max - min)) * 100
+}: ControlProps) {
+  const labelId = `${id}-label`
 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="font-mono text-[0.6rem] uppercase tracking-micro text-graphite/60">
+        <span
+          id={labelId}
+          className="font-mono text-[0.6rem] uppercase tracking-micro text-foreground/60"
+        >
           {label}
-        </label>
-        <output htmlFor={id} className="font-mono text-sm text-ink tabular-nums">
-          {display}
-        </output>
+        </span>
+        <output className="font-mono text-sm text-ink tabular-nums">{display}</output>
       </div>
-      <input
+      <Slider
         id={id}
-        type="range"
+        aria-labelledby={labelId}
+        className="mt-4"
+        value={[value]}
         min={min}
         max={max}
         step={step}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="range mt-3"
-        style={{ '--fill': `${fill}%` } as CSSProperties}
+        onValueChange={([next]) => onChange(next)}
       />
-      <div className="mt-1 flex justify-between font-mono text-[0.5rem] uppercase tracking-micro text-graphite/40">
+      <div className="mt-2 flex justify-between font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
         <span>{minLabel}</span>
         <span>{maxLabel}</span>
       </div>
@@ -66,7 +68,7 @@ export function ImpactCalculator() {
   const [inputs, setInputs] = useState(roiDefaults)
   const result = useMemo(() => calculateRoi(inputs), [inputs])
 
-  const cash = useAnimatedNumber(result.cashUnlocked)
+  const cash = useAnimatedNumber(result.cashSurfaced)
   const lift = useAnimatedNumber(result.conversionLift)
   const hours = useAnimatedNumber(result.hoursReclaimed)
 
@@ -75,23 +77,25 @@ export function ImpactCalculator() {
   }
 
   return (
-    <Section id="roi" index="05" label="Impact Calculator">
+    <Section id="roi" index="04" label="Impact">
       <div className="max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">Profit and conversion leakage.</h2>
-        <p className="mt-4 text-sm leading-relaxed text-graphite/80 md:text-base">
+        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">
+          Profit and conversion leakage.
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
           Model your own operation. The same exceptions that delay invoices also delay dispatch,
           follow-up and conversion.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+      <div className="mt-9 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-rule pb-3">
-            <Micro className="text-graphite/50">INPUTS / 03</Micro>
-            <Micro className="text-graphite/40">DRAG TO MODEL</Micro>
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <Micro className="text-foreground/50">INPUTS / 03</Micro>
+            <Micro className="text-foreground/40">DRAG TO MODEL</Micro>
           </div>
           <div className="space-y-8 pt-6">
-            <SliderControl
+            <Control
               id="roi-orders"
               label="Monthly orders"
               display={formatNumber(inputs.monthlyOrders)}
@@ -103,9 +107,9 @@ export function ImpactCalculator() {
               maxLabel={formatNumber(ROI_LIMITS.monthlyOrders.max)}
               onChange={(value) => update('monthlyOrders', value)}
             />
-            <SliderControl
+            <Control
               id="roi-aov"
-              label="Average order value"
+              label="Average order value (₹)"
               display={formatINR(inputs.avgOrderValue)}
               value={inputs.avgOrderValue}
               min={ROI_LIMITS.avgOrderValue.min}
@@ -115,9 +119,9 @@ export function ImpactCalculator() {
               maxLabel={formatCompactINR(ROI_LIMITS.avgOrderValue.max)}
               onChange={(value) => update('avgOrderValue', value)}
             />
-            <SliderControl
+            <Control
               id="roi-leak"
-              label="Current leak / delay rate"
+              label="Leak / delay rate"
               display={`${inputs.leakRate}%`}
               value={inputs.leakRate}
               min={ROI_LIMITS.leakRate.min}
@@ -129,8 +133,8 @@ export function ImpactCalculator() {
             />
           </div>
 
-          <div className="mt-8 border border-rule p-4">
-            <Micro className="text-graphite/50">CURRENT LEAK EXPOSURE</Micro>
+          <div className="mt-8 border border-border p-4">
+            <Micro className="text-foreground/50">CURRENT LEAK EXPOSURE</Micro>
             <div className="mt-2 font-mono text-sm text-ink tabular-nums">
               {formatINR(result.leakedValue)} / mo
             </div>
@@ -138,49 +142,49 @@ export function ImpactCalculator() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="border border-rule">
-            <div className="flex items-center justify-between border-b border-rule px-4 py-3">
-              <Micro className="text-graphite/50">PROJECTED RECOVERY / MONTH</Micro>
-              <Micro className="text-accent">INDICATIVE</Micro>
+          <Card className="overflow-hidden rounded-md">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <Micro className="text-foreground/50">PROJECTED RECOVERY / MONTH</Micro>
+              <Micro className="text-primary">INDICATIVE</Micro>
             </div>
 
-            <div className="p-5 md:p-7">
-              <Micro className="text-graphite/50">ESTIMATED MONTHLY CASH UNLOCKED</Micro>
+            <div className="p-5 md:p-6">
+              <Micro className="text-foreground/50">ESTIMATED MONTHLY CASH SURFACED</Micro>
               <div className="mt-2 text-4xl tracking-tight text-ink tabular-nums sm:text-5xl">
                 {formatINR(cash)}
               </div>
-              <div className="mt-2 font-mono text-[0.52rem] uppercase tracking-micro text-graphite/50">
+              <div className="mt-2 font-mono text-[0.52rem] uppercase tracking-micro text-foreground/50">
                 VS {formatINR(result.leakedValue)} LEAKED / MO · 65% RECOVERY MODEL
               </div>
 
-              <div className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-                <div className="bg-paper p-4">
-                  <Micro className="text-graphite/50">PROJECTED CONVERSION LIFT</Micro>
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                <Card className="rounded-md bg-muted/30 p-4">
+                  <Micro className="text-foreground/50">PROJECTED CONVERSION LIFT</Micro>
                   <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
                     +{Math.round(lift)}%
                   </div>
-                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-graphite/40">
+                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                     RANGE +18%–32%
                   </div>
-                </div>
-                <div className="bg-paper p-4">
-                  <Micro className="text-graphite/50">MANUAL HOURS RECLAIMED / MONTH</Micro>
+                </Card>
+                <Card className="rounded-md bg-muted/30 p-4">
+                  <Micro className="text-foreground/50">MANUAL HOURS RECLAIMED</Micro>
                   <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
-                    {formatHours(hours)} <span className="text-sm text-graphite/50">hrs</span>
+                    {formatHours(hours)} <span className="text-sm text-foreground/50">hrs / mo</span>
                   </div>
-                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-graphite/40">
+                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                     RECONCILIATION + FOLLOW-UP
                   </div>
-                </div>
+                </Card>
               </div>
 
-              <p className="mt-6 font-mono text-[0.54rem] uppercase leading-relaxed tracking-micro text-graphite/40">
+              <p className="mt-5 font-mono text-[0.54rem] uppercase leading-relaxed tracking-micro text-foreground/40">
                 MODEL: 65% of leaked value recovered through same-day follow-up and reconciled
                 ledgers · 5 min manual reconciliation per order + 15 min per leaked invoice ·
                 conversion lift mapped across the 5–25% leakage range. Indicative, not a guarantee.
               </p>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </Section>

@@ -2,27 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-}
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 68 73 77;
+    --card: 255 255 255;
+    --card-foreground: 68 73 77;
+    --popover: 255 255 255;
+    --popover-foreground: 68 73 77;
+    --primary: 68 73 77;
+    --primary-foreground: 255 255 255;
+    --primary-hover: 47 51 55;
+    --primary-border: 56 60 64;
+    --secondary: 255 255 255;
+    --secondary-foreground: 68 73 77;
+    --muted: 237 238 243;
+    --muted-foreground: 110 115 120;
+    --accent: 71 91 161;
+    --accent-foreground: 255 255 255;
+    --destructive: 180 35 24;
+    --destructive-foreground: 255 255 255;
+    --border: 237 238 243;
+    --input: 225 228 236;
+    --ring: 71 91 161;
+    --radius: 6px;
+    color-scheme: light;
+  }
 
-html {
-  scroll-behavior: smooth;
-  background: #ffffff;
-}
+  * {
+    @apply border-border;
+  }
 
-body {
-  @apply bg-paper font-sans text-graphite antialiased;
-}
+  html {
+    scroll-behavior: smooth;
+    background: #ffffff;
+  }
 
-::selection {
-  background: #475ba1;
-  color: #ffffff;
-}
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
 
-:focus-visible {
-  outline: 2px solid #475ba1;
-  outline-offset: 3px;
+  ::selection {
+    background: #475ba1;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #475ba1;
+    outline-offset: 3px;
+  }
 }
 
 .micro-grid {
@@ -30,40 +58,6 @@ body {
     linear-gradient(to right, #edeef3 1px, transparent 1px),
     linear-gradient(to bottom, #edeef3 1px, transparent 1px);
   background-size: 24px 24px;
-}
-
-.range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 24px;
-  background: linear-gradient(to right, #475ba1 var(--fill, 50%), #edeef3 var(--fill, 50%)) center / 100% 2px no-repeat;
-  cursor: pointer;
-}
-
-.range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 16px;
-  width: 16px;
-  border-radius: 999px;
-  background: #475ba1;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 1px #475ba1;
-}
-
-.range::-moz-range-thumb {
-  height: 16px;
-  width: 16px;
-  border-radius: 999px;
-  background: #475ba1;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 1px #475ba1;
-}
-
-.range:focus-visible {
-  outline: 2px solid #475ba1;
-  outline-offset: 4px;
 }
 
 .no-scrollbar {

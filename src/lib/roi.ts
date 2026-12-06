@@ -8,11 +8,11 @@ export const ROI_LIMITS = {
 
 export function calculateRoi(input: RoiInputs): RoiResult {
   const leakedValue = input.monthlyOrders * input.avgOrderValue * (input.leakRate / 100)
-  const cashUnlocked = leakedValue * 0.65
+  const cashSurfaced = leakedValue * 0.65
   const conversionLift = Math.min(32, Math.max(18, 18 + ((input.leakRate - 5) / 20) * 14))
   const hoursReclaimed =
     input.monthlyOrders * (5 / 60) +
     input.monthlyOrders * (input.leakRate / 100) * (15 / 60)
 
-  return { leakedValue, cashUnlocked, conversionLift, hoursReclaimed }
+  return { leakedValue, cashSurfaced, conversionLift, hoursReclaimed }
 }

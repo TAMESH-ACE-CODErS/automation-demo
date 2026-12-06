@@ -62,7 +62,7 @@ export function Workflow() {
                 >
                   <div className="flex items-center justify-between border-b border-border px-4 py-3">
                     <Micro className="text-foreground/50">STAGE READOUT</Micro>
-                    <Micro className="text-primary">{stage.sublabel.toUpperCase()}</Micro>
+                    <Micro className="text-accent">{stage.sublabel.toUpperCase()}</Micro>
                   </div>
                   <div className="divide-y divide-border">
                     <Readout label="AUTOMATED" body={stage.automates} />

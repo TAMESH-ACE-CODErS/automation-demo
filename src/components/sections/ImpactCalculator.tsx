@@ -133,7 +133,7 @@ export function ImpactCalculator() {
             />
           </div>
 
-          <div className="mt-8 border border-border p-4">
+          <div className="mt-8 border-t border-border pt-4">
             <Micro className="text-foreground/50">CURRENT LEAK EXPOSURE</Micro>
             <div className="mt-2 font-mono text-sm text-ink tabular-nums">
               {formatINR(result.leakedValue)} / mo
@@ -157,8 +157,8 @@ export function ImpactCalculator() {
                 VS {formatINR(result.leakedValue)} LEAKED / MO · 65% RECOVERY MODEL
               </div>
 
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                <Card className="rounded-md bg-muted/30 p-4">
+              <div className="mt-7 grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div className="py-4 sm:pr-4">
                   <Micro className="text-foreground/50">PROJECTED CONVERSION LIFT</Micro>
                   <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
                     +{Math.round(lift)}%
@@ -166,8 +166,8 @@ export function ImpactCalculator() {
                   <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                     RANGE +18%–32%
                   </div>
-                </Card>
-                <Card className="rounded-md bg-muted/30 p-4">
+                </div>
+                <div className="py-4 sm:pl-4">
                   <Micro className="text-foreground/50">HOURS RECLAIMED / MO</Micro>
                   <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
                     {formatHours(hours)} <span className="text-sm text-foreground/50">hrs / mo</span>
@@ -175,7 +175,7 @@ export function ImpactCalculator() {
                   <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                     RECONCILIATION + FOLLOW-UP
                   </div>
-                </Card>
+                </div>
               </div>
 
               <p className="mt-5 font-mono text-[0.54rem] uppercase leading-relaxed tracking-micro text-foreground/40">

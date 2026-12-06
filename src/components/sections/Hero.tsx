@@ -31,8 +31,8 @@ export function Hero() {
               One ledger from order to payment.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">
-              Orders, stock movements, and invoices stay aligned in one place, flagging only the
-              exceptions that need a decision.
+              Recover delayed dues, speed up conversion, and keep every order, stock movement and
+              invoice reconciled in one place.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button asChild>

@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { engagementTiers } from '@/data/relayData'
 import {
   CONTACT_EMAIL,
@@ -43,7 +42,12 @@ export function Engage() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!canSubmit) return
+    if (!canSubmit) {
+      document
+        .getElementById(brief.name.trim() ? 'brief-bottleneck' : 'brief-name')
+        ?.focus()
+      return
+    }
     window.open(whatsappBriefUrl(brief), '_blank', 'noopener,noreferrer')
   }
 
@@ -80,55 +84,43 @@ export function Engage() {
                     {tier.summary}
                   </p>
                 </div>
-                <ul className="space-y-2 md:pt-7">
-                  {tier.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2.5 text-xs leading-relaxed text-foreground/80"
-                    >
-                      <span className="text-accent" aria-hidden="true">
-                        +
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <div className="md:pt-7">
+                  <p className="max-w-sm text-xs leading-relaxed text-foreground/70">
+                    {tier.items.join(', ')}.
+                  </p>
+                </div>
               </div>
             ))}
           </div>
 
-          <Card className="rounded-md">
-            <CardHeader className="p-5 pb-0">
-              <Micro className="text-foreground/50">DIRECT</Micro>
-            </CardHeader>
-            <CardContent className="p-5">
-              <div className="flex flex-wrap gap-3">
-                <Button asChild>
-                  <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
-                    Chat on WhatsApp <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button asChild variant="secondary">
-                  <a href={DIRECT_EMAIL_URL}>
-                    Email <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                </Button>
-              </div>
-              <div className="mt-4 space-y-1 font-mono text-[0.58rem] tracking-micro text-foreground/50">
-                <div>{CONTACT_PHONE}</div>
-                <div>{CONTACT_EMAIL}</div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="border-t border-border pt-5">
+            <Micro className="text-foreground/50">DIRECT</Micro>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Button asChild>
+                <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noreferrer noopener">
+                  Chat on WhatsApp <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild variant="secondary">
+                <a href={DIRECT_EMAIL_URL}>
+                  Email <ArrowUpRight strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.58rem] tracking-micro text-foreground/50">
+              <span>{CONTACT_PHONE}</span>
+              <span>{CONTACT_EMAIL}</span>
+            </div>
+          </div>
         </div>
 
         <div className="lg:col-span-5">
-          <Card className="rounded-md">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3">
+          <div className="border-t border-border pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
               <Micro className="text-ink">15-SECOND WORKFLOW REQUEST</Micro>
               <Micro className="text-foreground/40">WHATSAPP BRIEF</Micro>
             </div>
-            <form onSubmit={submit} className="p-5">
+            <form onSubmit={submit} className="pt-5">
               <label
                 htmlFor="brief-name"
                 className="font-mono text-[0.6rem] uppercase tracking-micro text-foreground/50"
@@ -178,21 +170,21 @@ export function Engage() {
                 className={fieldClass + ' mt-2 resize-none'}
               />
 
-              <div className="mt-5 border border-border bg-muted/30 p-3">
+              <div className="mt-5 border-l-2 border-accent bg-muted/20 px-3 py-2.5">
                 <Micro className="text-foreground/40">BRIEF PREVIEW</Micro>
                 <p className="mt-2 font-mono text-[0.58rem] leading-relaxed text-foreground">
                   {buildBrief(brief)}
                 </p>
               </div>
 
-              <Button type="submit" disabled={!canSubmit} className="mt-5 w-full">
+              <Button type="submit" className="mt-5 w-full">
                 Generate WhatsApp brief <span aria-hidden="true">→</span>
               </Button>
               <p className="mt-3 text-center font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
                 NO LOGIN. YOUR BRIEF OPENS DIRECTLY IN WHATSAPP.
               </p>
             </form>
-          </Card>
+          </div>
         </div>
       </div>
     </Section>

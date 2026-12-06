@@ -82,7 +82,7 @@ const rowMarkup = ledgerRows
     const chipX = 680 - chipWidth
     const fill = row.kind === 'solid' ? '#44494D' : '#FFFFFF'
     const chipText = row.kind === 'solid' ? '#FFFFFF' : '#44494D'
-    const chipStroke = row.kind === 'solid' ? '#363A3E' : '#DCE0EB'
+    const chipStroke = row.kind === 'solid' ? '#33373B' : '#D8DCE6'
     return `
       ${row.active ? `<rect x="64" y="${y - 22}" width="680" height="62" fill="#EDEEF3" fill-opacity="0.6" />` : ''}
       ${row.active ? `<rect x="64" y="${y - 22}" width="3" height="62" fill="#475BA1" />` : ''}
@@ -146,7 +146,7 @@ const ledgerBoard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height
   <text x="1116" y="492" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#44494D">UPI link staged · not sent</text>
   <line x1="796" y1="508" x2="1116" y2="508" stroke="#EDEEF3" />
 
-  <rect x="796" y="560" width="320" height="38" rx="3" fill="#44494D" stroke="#363A3E" />
+  <rect x="796" y="560" width="320" height="38" rx="3" fill="#44494D" stroke="#33373B" />
   <text x="956" y="584" text-anchor="middle" font-family="Consolas, monospace" font-size="11" letter-spacing="1.5" fill="#FFFFFF">APPROVE &amp; SETTLE →</text>
 
   <text x="64" y="700" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#44494D" opacity="0.4">ONE LEDGER / ORDERS · STOCK · INVOICES · SETTLEMENT</text>

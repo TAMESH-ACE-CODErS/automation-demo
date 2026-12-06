@@ -28,7 +28,7 @@ export function Context() {
           </p>
         </div>
 
-        <div className="mt-9 border border-border">
+        <div className="mt-9 border-y border-border">
           <div className="hidden grid-cols-[140px_minmax(0,1fr)_140px] gap-4 border-b border-border px-4 py-2.5 font-mono text-[0.52rem] uppercase tracking-micro text-foreground/40 md:grid">
             <span>Source</span>
             <span>What drifts</span>

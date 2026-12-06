@@ -75,10 +75,10 @@ src/
 |-------|-------|-------|
 | `--background` | `#FFFFFF` | Canvas, panels |
 | `--muted` / `--border` | `#EDEEF3` | Subtle surfaces, 1px rules |
-| `--input` | `#DCE0EB` | Crisper control borders |
+| `--input` | `#D8DCE6` | Crisper control borders |
 | `--foreground` | `#44494D` | Primary text |
 | `--primary` | `#44494D` | Primary actions, graphite buttons |
-| `--primary-hover` / `--primary-border` | `#2F3337` / `#363A3E` | Button hover and edge |
+| `--primary-hover` / `--primary-border` | `#2B2F33` / `#33373B` | Button hover and edge |
 | `--accent` | `#475BA1` | Active states, indicators, focus |
 
 Typography: Archivo (variable grotesque) for UI text, JetBrains Mono with `tabular-nums` for currency, percentages, IDs and latency figures.

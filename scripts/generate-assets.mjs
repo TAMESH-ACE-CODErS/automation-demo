@@ -198,7 +198,7 @@ const flowNodes = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="
   <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#222426">RELAY.OPS</text>
 </svg>`
 
-await sharp(Buffer.from(flowNodes)).png().toFile('public/images/automation.png')
+// The automation visual was retired in favour of the animated hero flow.
 
 const curveValues = [18, 26, 35, 43, 56, 62, 74, 86]
 const volumeValues = [24, 30, 36, 44, 52, 58, 68, 78]
@@ -326,6 +326,6 @@ const acquisition = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height
   <text x="1136" y="700" text-anchor="end" font-family="Consolas, monospace" font-size="10" letter-spacing="1.5" fill="#222426">RELAY.OPS</text>
 </svg>`
 
-await sharp(Buffer.from(acquisition)).png().toFile('public/images/acquisition.png')
+// The acquisition visual was retired in favour of the interactive workflow runner.
 
 console.log('Generated favicon, OG image, automation and acquisition visuals')

@@ -36,7 +36,7 @@ export function Context() {
           {drift.map((row) => (
             <div
               key={row.source}
-              className="grid gap-1.5 border-b border-border px-4 py-3.5 last:border-b-0 md:grid-cols-[140px_minmax(0,1fr)_140px] md:items-center md:gap-4"
+              className="grid gap-1.5 border-b border-border px-4 py-3.5 transition-colors duration-150 last:border-b-0 hover:bg-muted/50 md:grid-cols-[140px_minmax(0,1fr)_140px] md:items-center md:gap-4"
             >
               <span className="text-sm text-ink">{row.source}</span>
               <span className="text-sm leading-relaxed text-foreground/70">{row.symptom}</span>

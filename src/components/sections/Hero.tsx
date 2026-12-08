@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/router'
 import { BASE, EASE, staggerDelay } from '@/lib/motion'
+import { HeroVisual } from './HeroVisual'
 
 const metrics = [
   { value: '₹1.45L', suffix: '/ mo', label: 'Delayed or leaked dues surfaced' },
@@ -44,16 +45,9 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.figure className="lg:col-span-5" {...rise(1)}>
-            <img
-              src="/images/automation.png"
-              width={1200}
-              height={760}
-              alt="Relay automation hub routing an incoming inquiry to order, invoice and payment nodes"
-              decoding="async"
-              className="block h-auto w-full border border-border bg-background"
-            />
-          </motion.figure>
+          <motion.div className="lg:col-span-5" {...rise(1)}>
+            <HeroVisual />
+          </motion.div>
         </div>
 
         <motion.div

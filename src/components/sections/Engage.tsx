@@ -66,7 +66,7 @@ export function Engage() {
             {engagementTiers.map((tier) => (
               <div
                 key={tier.index}
-                className="grid gap-4 border-b border-border py-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-8"
+                className="grid gap-4 border-b border-border py-6 transition-colors duration-150 hover:bg-muted/40 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-8"
               >
                 <div>
                   <h3 className="text-lg leading-tight tracking-tight text-ink">{tier.name}</h3>

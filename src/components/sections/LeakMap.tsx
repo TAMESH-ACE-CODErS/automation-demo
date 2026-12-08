@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { formatINR } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLedger } from '@/state/LedgerProvider'
@@ -14,6 +15,7 @@ const shareOrder: LedgerStatus[] = ['overdue', 'awaiting', 'review']
 
 export function LeakMap() {
   const { records, selectedId, dispatch } = useLedger()
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   const open = records
     .filter((record) => record.status !== 'settled')
@@ -31,6 +33,8 @@ export function LeakMap() {
     return { status, value, share: openValue > 0 ? (value / openValue) * 100 : 0 }
   })
 
+  const inspected = open.find((record) => record.id === (hoveredId ?? selectedId)) ?? open[0]
+
   function inspect(id: string) {
     dispatch({ type: 'SET_FILTER', filter: 'all' })
     dispatch({ type: 'SELECT_RECORD', id })
@@ -40,7 +44,7 @@ export function LeakMap() {
     <div id="leak-map" className="mt-10 border-t border-border pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-lg tracking-tight text-ink">Where cash is stuck.</h3>
-        <p className="font-mono text-sm text-foreground/70 tabular-nums">
+        <p className="font-mono text-sm text-foreground/60 tabular-nums">
           {formatINR(openValue)} open · {formatINR(overdueValue)} overdue
         </p>
       </div>
@@ -64,7 +68,7 @@ export function LeakMap() {
           ) : null,
         )}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/70">
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/60">
         {shares.map(({ status, value }) => (
           <span key={status} className="flex items-center gap-1.5">
             <span className={cn('h-2 w-2', statusMeta[status].bar)} aria-hidden="true" />
@@ -73,12 +77,25 @@ export function LeakMap() {
         ))}
       </div>
 
-      <div className="mt-5 border-y border-border">
+      <p
+        aria-live="polite"
+        className="mt-2 min-h-[1rem] font-mono text-xs text-foreground/60 tabular-nums"
+      >
+        {inspected
+          ? `${inspected.id} · ${inspected.account} · ${statusMeta[inspected.status].label} · ${formatINR(inspected.amount)}`
+          : 'Nothing open.'}
+      </p>
+
+      <div className="mt-4 border-y border-border">
         {open.map((record) => (
           <button
             key={record.id}
             type="button"
             onClick={() => inspect(record.id)}
+            onMouseEnter={() => setHoveredId(record.id)}
+            onMouseLeave={() => setHoveredId(null)}
+            onFocus={() => setHoveredId(record.id)}
+            onBlur={() => setHoveredId(null)}
             aria-pressed={record.id === selectedId}
             className={cn(
               'grid w-full grid-cols-[86px_minmax(0,1fr)] items-center gap-3 border-b border-border px-4 py-3 text-left transition-colors duration-150 last:border-b-0 sm:grid-cols-[96px_minmax(0,1fr)_120px]',
@@ -107,14 +124,14 @@ export function LeakMap() {
               <span className="block font-mono text-sm text-ink tabular-nums">
                 {formatINR(record.amount)}
               </span>
-              <span className="block text-xs text-foreground/60">
+              <span className="block text-xs text-foreground/50">
                 {statusMeta[record.status].label}
               </span>
             </span>
           </button>
         ))}
         {open.length === 0 ? (
-          <p className="px-4 py-8 text-sm text-foreground/70">
+          <p className="px-4 py-8 text-sm text-foreground/60">
             Nothing open. Every record is settled.
           </p>
         ) : null}

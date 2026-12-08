@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Card } from '@/components/ui/card'
 import { Slider } from '@/components/ui/slider'
 import { roiDefaults } from '@/data/relayData'
 import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
 import { formatCompactINR, formatHours, formatINR, formatNumber } from '@/lib/format'
 import { ROI_LIMITS, calculateRoi } from '@/lib/roi'
-import { Micro } from '../primitives/Micro'
 import { Section } from '../primitives/Section'
+import { LeakChart } from './LeakChart'
 
 interface ControlProps {
   id: string
@@ -38,10 +37,7 @@ function Control({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <span
-          id={labelId}
-          className="font-mono text-[0.6rem] uppercase tracking-micro text-foreground/60"
-        >
+        <span id={labelId} className="text-sm text-foreground/60">
           {label}
         </span>
         <output className="font-mono text-sm text-ink tabular-nums">{display}</output>
@@ -56,13 +52,19 @@ function Control({
         step={step}
         onValueChange={([next]) => onChange(next)}
       />
-      <div className="mt-2 flex justify-between font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
+      <div className="mt-2 flex justify-between text-xs text-foreground/50">
         <span>{minLabel}</span>
         <span>{maxLabel}</span>
       </div>
     </div>
   )
 }
+
+const lossSources = [
+  { label: 'Delayed or overdue payments', share: 0.45 },
+  { label: 'Unbilled work and late invoices', share: 0.3 },
+  { label: 'Order-to-stock mismatches', share: 0.25 },
+]
 
 export function ImpactCalculator() {
   const [inputs, setInputs] = useState(roiDefaults)
@@ -72,32 +74,32 @@ export function ImpactCalculator() {
   const lift = useAnimatedNumber(result.conversionLift)
   const hours = useAnimatedNumber(result.hoursReclaimed)
 
+  const perPointLeak = inputs.monthlyOrders * inputs.avgOrderValue * 0.01
+  const perOrderLeak = inputs.avgOrderValue * (inputs.leakRate / 100)
+
   function update<K extends keyof typeof inputs>(key: K, value: (typeof inputs)[K]) {
     setInputs((previous) => ({ ...previous, [key]: value }))
   }
 
   return (
-    <Section id="roi" index="04" label="Impact">
+    <Section id="roi">
       <div className="max-w-3xl">
         <h2 className="text-3xl tracking-tight text-ink md:text-4xl">
           Profit and conversion leakage.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
-          Model your own operation. The same exceptions that delay invoices also delay dispatch,
-          follow-up and conversion.
+          Model your own operation. Drag a control and every figure, bar and exposure row
+          recalculates. The same exceptions that delay invoices also delay dispatch, follow-up and
+          conversion.
         </p>
       </div>
 
-      <div className="mt-9 grid gap-8 lg:grid-cols-12">
+      <div className="mt-9 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <Micro className="text-foreground/50">INPUTS / 03</Micro>
-            <Micro className="text-foreground/40">DRAG TO MODEL</Micro>
-          </div>
-          <div className="space-y-8 pt-6">
+          <div className="space-y-8 border-t border-border pt-6">
             <Control
               id="roi-orders"
-              label="Monthly orders"
+              label="Monthly inquiries / orders"
               display={formatNumber(inputs.monthlyOrders)}
               value={inputs.monthlyOrders}
               min={ROI_LIMITS.monthlyOrders.min}
@@ -109,7 +111,7 @@ export function ImpactCalculator() {
             />
             <Control
               id="roi-aov"
-              label="Average order value (₹)"
+              label="Average ticket value (₹)"
               display={formatINR(inputs.avgOrderValue)}
               value={inputs.avgOrderValue}
               min={ROI_LIMITS.avgOrderValue.min}
@@ -134,76 +136,88 @@ export function ImpactCalculator() {
           </div>
 
           <div className="mt-8 border-t border-border pt-4">
-            <Micro className="text-foreground/50">CURRENT LEAK EXPOSURE</Micro>
-            <div className="mt-2 font-mono text-sm text-ink tabular-nums">
-              {formatINR(result.leakedValue)} / mo
+            <span className="text-sm text-foreground/60">Current leak exposure</span>
+            <div className="mt-2 font-mono text-2xl text-ink tabular-nums">
+              {formatINR(result.leakedValue)}{' '}
+              <span className="text-sm text-foreground/50">/ mo</span>
             </div>
+            <p className="mt-2 text-sm text-foreground/60">
+              At {inputs.monthlyOrders} orders × {formatINR(inputs.avgOrderValue)} with a{' '}
+              {inputs.leakRate}% leak rate.
+            </p>
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <Card className="overflow-hidden rounded-md">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <Micro className="text-foreground/50">PROJECTED RECOVERY / MONTH</Micro>
-              <Micro className="text-primary">INDICATIVE</Micro>
+          <LeakChart leakedValue={result.leakedValue} cashSurfaced={result.cashSurfaced} />
+
+          <div className="mt-6 grid grid-cols-1 divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="py-4 sm:pr-4">
+              <span className="text-xs text-foreground/60">Cash surfaced</span>
+              <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatINR(cash)}</div>
             </div>
-
-            <div className="p-5 md:p-6">
-              <Micro className="text-foreground/50">ESTIMATED MONTHLY CASH SURFACED</Micro>
-              <div className="mt-2 text-4xl tracking-tight text-ink tabular-nums sm:text-5xl">
-                {formatINR(cash)}
+            <div className="py-4 sm:px-4">
+              <span className="text-xs text-foreground/60">Conversion lift</span>
+              <div className="mt-2 font-mono text-lg text-ink tabular-nums">
+                +{Math.round(lift)}%
               </div>
-              <div className="mt-2 font-mono text-[0.52rem] uppercase tracking-micro text-foreground/50">
-                VS {formatINR(result.leakedValue)} LEAKED / MO · 65% RECOVERY MODEL
-              </div>
-
-              <div className="mt-7 grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                <div className="py-4 sm:pr-4">
-                  <Micro className="text-foreground/50">PROJECTED CONVERSION LIFT</Micro>
-                  <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
-                    +{Math.round(lift)}%
-                  </div>
-                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
-                    RANGE +18%–32%
-                  </div>
-                </div>
-                <div className="py-4 sm:pl-4">
-                  <Micro className="text-foreground/50">HOURS RECLAIMED / MO</Micro>
-                  <div className="mt-3 text-2xl tracking-tight text-ink tabular-nums">
-                    {formatHours(hours)} <span className="text-sm text-foreground/50">hrs / mo</span>
-                  </div>
-                  <div className="mt-1 font-mono text-[0.5rem] uppercase tracking-micro text-foreground/40">
-                    RECONCILIATION + FOLLOW-UP
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-5 font-mono text-[0.54rem] uppercase leading-relaxed tracking-micro text-foreground/40">
-                MODEL: 65% of leaked value recovered through same-day follow-up and reconciled
-                ledgers · 5 min manual reconciliation per order + 15 min per leaked invoice ·
-                conversion lift mapped across the 5–25% leakage range. Indicative, not a guarantee.
-              </p>
             </div>
-          </Card>
-
-          <figure className="mt-6">
-            <div className="border border-border bg-muted/30 p-2">
-              <img
-                src="/images/profit-curve.png"
-                width={1200}
-                height={760}
-                alt="Profit curve chart pairing monthly order volume bars with the cash surfaced curve"
-                decoding="async"
-                className="block h-auto w-full border border-border bg-background"
-              />
-              <figcaption className="flex items-center justify-between gap-3 px-1 pt-2">
-                <Micro className="text-foreground/50">RECOVERY CURVE / 65% MODEL</Micro>
-                <Micro className="flex items-center gap-1.5 text-accent">
-                  <span className="h-1 w-1 bg-accent" aria-hidden="true" /> CASH SURFACED
-                </Micro>
-              </figcaption>
+            <div className="py-4 sm:pl-4">
+              <span className="text-xs text-foreground/60">Hours reclaimed</span>
+              <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatHours(hours)}</div>
             </div>
-          </figure>
+          </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-foreground/60">
+            Model: 65% of leaked value recovered through same-day follow-up and reconciled ledgers
+            · 5 min manual reconciliation per order + 15 min per leaked invoice. Indicative, not a
+            guarantee.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-12 border-t border-border pt-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl">
+            <h3 className="text-lg tracking-tight text-ink">Where the leak sits.</h3>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+              The monthly exposure split across the three places it usually hides. Drag the sliders
+              above and watch which line grows.
+            </p>
+          </div>
+          <p className="font-mono text-sm text-foreground/60 tabular-nums">
+            total {formatINR(result.leakedValue)} / mo
+          </p>
+        </div>
+
+        <div className="mt-6 border-y border-border">
+          {lossSources.map((source) => (
+            <div
+              key={source.label}
+              className="grid gap-2 border-b border-border py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_130px] md:items-center md:gap-6"
+            >
+              <span className="text-sm text-ink">{source.label}</span>
+              <div className="h-1.5 w-full bg-muted">
+                <div className="h-full bg-accent" style={{ width: `${source.share * 100}%` }} />
+              </div>
+              <span className="font-mono text-sm text-foreground tabular-nums md:text-right">
+                {formatINR(result.leakedValue * source.share)}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-3 text-sm text-foreground/70 md:grid-cols-2">
+          <p>
+            Each 1% of leak rate adds{' '}
+            <span className="font-mono text-ink tabular-nums">{formatINR(perPointLeak)}</span> / mo
+            of exposure at your current volume.
+          </p>
+          <p>
+            Each order carries{' '}
+            <span className="font-mono text-ink tabular-nums">{formatINR(perOrderLeak)}</span> of
+            average leak. Same-day follow-up is what closes it.
+          </p>
         </div>
       </div>
     </Section>

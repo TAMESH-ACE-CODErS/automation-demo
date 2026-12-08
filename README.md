@@ -1,8 +1,8 @@
-# Relay — Operations & Payments
+# Relay — Order, Inquiry & Payment Reconciliation
 
-One ledger from order to payment. Orders, stock movements, and invoices stay aligned in one place, flagging only the exceptions that need a decision.
+One ledger from order to payment. Inquiry, order, stock, invoice and settlement stay aligned in one place, flagging only the exceptions that need a decision.
 
-A light-mode, client-facing concept demo for **Relay · Systems & Workflow Engineering**, built in the visual craft tradition of Linear and Vercel.
+A light-mode, multi-page concept demo for **Relay · Systems & Workflow Engineering**, built in the visual craft tradition of Linear and Vercel.
 
 ## Stack
 
@@ -11,6 +11,7 @@ A light-mode, client-facing concept demo for **Relay · Systems & Workflow Engin
 - shadcn/ui primitives (hand-authored): Button, Badge, Tabs, Card, Table, Slider, Separator
 - Radix UI (Tabs, Slider, Slot)
 - Framer Motion, restrained micro-transitions only
+- Archivo (headings) + Inter (content) via Fontsource
 - lucide-react at `1.5px` stroke width
 - No backend: the interactive ledger runs entirely in the browser
 
@@ -21,27 +22,31 @@ npm install
 npm run dev        # local dev server
 npm run build      # typecheck + production build
 npm run preview    # preview the production build
-npm run assets     # regenerate favicon, OG image and diagram PNGs
+npm run assets     # regenerate favicon, OG image and page visuals
 ```
 
-## Sections
+## Pages
 
-| # | Section | What it shows |
-|---|---------|---------------|
-| - | Hero | Headline, CTA pair, operations board preview, three KPIs |
-| 01 | Why Systems Break | Chat / spreadsheet / billing drift, and why exception-driven workflows beat passive dashboards |
-| 02 | Flow | Interactive Order → Stock → Invoice → Settlement stages with automated vs. review detail |
-| 03 | Live Ledger | Filterable ledger, exception inspector, live totals, activity log |
-| 04 | Impact | Monthly cash surfaced, conversion lift, manual hours reclaimed |
-| 05 | Engagement | Two hairline engagement rows, direct contact actions, WhatsApp brief previewer |
+| Route | Page | What it shows |
+|-------|------|---------------|
+| `/` | Home | Hero, three KPIs, the handoff problem, module links |
+| `/workflow` | Workflow | Interactive Order → Stock → Invoice → Settlement stages with automated vs. review detail |
+| `/ledger` | Ledger | Full ledger CRUD (create, edit, delete), exception inspector, live totals, dynamic cash-leak map |
+| `/calculator` | Calculator | Reactive leak chart plus monthly cash surfaced, conversion lift and hours reclaimed |
+| `/contact` | Contact | Two hairline engagement rows, direct contact actions, WhatsApp brief previewer |
+
+Navigation is a small history-API router in `src/lib/router.tsx`; `vercel.json` rewrites every route to `index.html`.
 
 ## Architecture
 
 ```
 src/
-├─ App.tsx                      # section composition + LedgerProvider
-├─ main.tsx                     # MotionConfig (reducedMotion="user")
+├─ App.tsx                      # route table + LedgerProvider
+├─ main.tsx                     # fonts + MotionConfig (reducedMotion="user")
 ├─ styles/index.css             # semantic tokens, base layer
+├─ lib/router.tsx               # tiny history-API router (Link, usePathname)
+├─ pages/                       # HomePage, WorkflowPage, LedgerPage,
+│                               # CalculatorPage, ContactPage
 ├─ types/relay.ts               # ledger, workflow, ROI and lead types
 ├─ data/relayData.ts            # orders, stages, ROI defaults, engagement tiers
 ├─ state/
@@ -73,15 +78,15 @@ src/
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--background` | `#FFFFFF` | Canvas, panels |
-| `--muted` / `--border` | `#EDEEF3` | Subtle surfaces, 1px rules |
-| `--input` | `#D8DCE6` | Crisper control borders |
-| `--foreground` | `#44494D` | Primary text |
-| `--primary` | `#44494D` | Primary actions, graphite buttons |
-| `--primary-hover` / `--primary-border` | `#2B2F33` / `#33373B` | Button hover and edge |
-| `--accent` | `#475BA1` | Active states, indicators, focus |
+| `--background` | `#FAF9F6` | Warm paper canvas |
+| `--muted` / `--border` | `#F0EEE9` / `#E8E5DE` | Subtle surfaces, 1px rules |
+| `--input` | `#D8D4CB` | Crisper control borders |
+| `--foreground` | `#222426` | Primary text |
+| `--primary` | `#17191B` | Primary actions |
+| `--primary-hover` / `--primary-border` | `#2A2D30` / `#0A0B0C` | Button hover and edge |
+| `--accent` | `#1E5A48` | Active states, indicators, focus |
 
-Typography: Archivo (variable grotesque) for UI text, JetBrains Mono with `tabular-nums` for currency, percentages, IDs and latency figures.
+Typography uses exactly two families: Archivo for headings and Inter for content, with `tabular-nums` for currency and percentages.
 
 ## Privacy
 

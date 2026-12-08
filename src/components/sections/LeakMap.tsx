@@ -1,0 +1,124 @@
+import { formatINR } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { useLedger } from '@/state/LedgerProvider'
+import type { LedgerStatus } from '@/types/relay'
+
+const statusMeta: Record<LedgerStatus, { label: string; bar: string }> = {
+  overdue: { label: 'Overdue', bar: 'bg-accent' },
+  review: { label: 'Needs review', bar: 'bg-foreground' },
+  awaiting: { label: 'Awaiting payment', bar: 'bg-foreground/40' },
+  settled: { label: 'Settled', bar: 'bg-muted' },
+}
+
+const shareOrder: LedgerStatus[] = ['overdue', 'awaiting', 'review']
+
+export function LeakMap() {
+  const { records, selectedId, dispatch } = useLedger()
+
+  const open = records
+    .filter((record) => record.status !== 'settled')
+    .sort((a, b) => b.amount - a.amount)
+  const max = Math.max(...open.map((record) => record.amount), 1)
+  const openValue = open.reduce((sum, record) => sum + record.amount, 0)
+  const overdueValue = open
+    .filter((record) => record.status === 'overdue' || record.status === 'awaiting')
+    .reduce((sum, record) => sum + record.amount, 0)
+
+  const shares = shareOrder.map((status) => {
+    const value = open
+      .filter((record) => record.status === status)
+      .reduce((sum, record) => sum + record.amount, 0)
+    return { status, value, share: openValue > 0 ? (value / openValue) * 100 : 0 }
+  })
+
+  function inspect(id: string) {
+    dispatch({ type: 'SET_FILTER', filter: 'all' })
+    dispatch({ type: 'SELECT_RECORD', id })
+  }
+
+  return (
+    <div id="leak-map" className="mt-10 border-t border-border pt-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h3 className="text-lg tracking-tight text-ink">Where cash is stuck.</h3>
+        <p className="font-mono text-sm text-foreground/60 tabular-nums">
+          {formatINR(openValue)} open · {formatINR(overdueValue)} overdue
+        </p>
+      </div>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/70">
+        Every open record as a bar, sized by value. Approve, remind or settle a record and the map
+        updates. Tap a bar to inspect that record.
+      </p>
+
+      <div
+        className="mt-5 flex h-2 w-full overflow-hidden bg-muted"
+        role="img"
+        aria-label="Share of open value by payment status"
+      >
+        {shares.map(({ status, share }) =>
+          share > 0 ? (
+            <span
+              key={status}
+              className={cn(statusMeta[status].bar, 'transition-[width] duration-200')}
+              style={{ width: `${share}%` }}
+            />
+          ) : null,
+        )}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/60">
+        {shares.map(({ status, value }) => (
+          <span key={status} className="flex items-center gap-1.5">
+            <span className={cn('h-2 w-2', statusMeta[status].bar)} aria-hidden="true" />
+            {statusMeta[status].label} {formatINR(value)}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-5 border-y border-border">
+        {open.map((record) => (
+          <button
+            key={record.id}
+            type="button"
+            onClick={() => inspect(record.id)}
+            aria-pressed={record.id === selectedId}
+            className={cn(
+              'grid w-full grid-cols-[86px_minmax(0,1fr)] items-center gap-3 border-b border-border px-4 py-3 text-left transition-colors duration-150 last:border-b-0 sm:grid-cols-[96px_minmax(0,1fr)_120px]',
+              record.id === selectedId ? 'bg-highlight' : 'hover:bg-muted/50',
+            )}
+          >
+            <span className="font-mono text-xs text-foreground/50">{record.id}</span>
+            <span className="min-w-0">
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="truncate text-sm text-ink">{record.account}</span>
+                <span className="font-mono text-xs text-foreground/60 sm:hidden">
+                  {formatINR(record.amount)}
+                </span>
+              </span>
+              <span className="mt-1.5 block h-1.5 w-full bg-muted">
+                <span
+                  className={cn(
+                    'block h-full transition-[width] duration-200',
+                    statusMeta[record.status].bar,
+                  )}
+                  style={{ width: `${(record.amount / max) * 100}%` }}
+                />
+              </span>
+            </span>
+            <span className="hidden text-right sm:block">
+              <span className="block font-mono text-sm text-ink tabular-nums">
+                {formatINR(record.amount)}
+              </span>
+              <span className="block text-xs text-foreground/50">
+                {statusMeta[record.status].label}
+              </span>
+            </span>
+          </button>
+        ))}
+        {open.length === 0 ? (
+          <p className="px-4 py-8 text-sm text-foreground/60">
+            Nothing open. Every record is settled.
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}

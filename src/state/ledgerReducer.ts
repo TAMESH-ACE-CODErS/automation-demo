@@ -1,11 +1,12 @@
 import { ledgerRecords } from '../data/relayData'
 import { formatINR } from '../lib/format'
-import { matchesFilter } from '../lib/ledger'
+import { lineItemTotal, matchesFilter } from '../lib/ledger'
 import type {
   ActivityChannel,
   ActivityEntry,
   LedgerFilter,
   LedgerRecord,
+  LedgerStatus,
 } from '../types/relay'
 
 export interface LedgerState {
@@ -14,12 +15,23 @@ export interface LedgerState {
   filter: LedgerFilter
 }
 
+export interface LedgerRecordDraft {
+  account: string
+  amount: number
+  status: LedgerStatus
+  paymentState: string
+  attentionReason: string
+}
+
 export type LedgerAction =
   | { type: 'SET_FILTER'; filter: LedgerFilter }
   | { type: 'SELECT_RECORD'; id: string }
   | { type: 'APPROVE_AND_SETTLE'; id: string }
   | { type: 'SEND_REMINDER'; id: string }
   | { type: 'RECORD_PAYMENT'; id: string }
+  | { type: 'CREATE_RECORD'; draft: LedgerRecordDraft }
+  | { type: 'UPDATE_RECORD'; id: string; draft: LedgerRecordDraft }
+  | { type: 'DELETE_RECORD'; id: string }
 
 export const initialLedgerState: LedgerState = {
   records: ledgerRecords,
@@ -116,6 +128,58 @@ export function ledgerReducer(state: LedgerState, action: LedgerAction): LedgerS
           ],
         }
       })
+
+    case 'CREATE_RECORD': {
+      const highest = state.records.reduce((max, record) => {
+        const value = Number(record.id.split('-')[1])
+        return Number.isFinite(value) ? Math.max(max, value) : max
+      }, 1047)
+      const id = `ORD-${highest + 1}`
+      const { account, amount, status, paymentState, attentionReason } = action.draft
+      const record: LedgerRecord = {
+        id,
+        account,
+        amount,
+        status,
+        paymentState,
+        attentionReason: status === 'settled' ? undefined : attentionReason.trim() || undefined,
+        lineItems: [{ label: 'Order total', qty: 1, unitPrice: amount }],
+        activity: [createActivity('SYSTEM', 'Record created · manual entry')],
+      }
+      return { ...state, records: [record, ...state.records], selectedId: id, filter: 'all' }
+    }
+
+    case 'UPDATE_RECORD':
+      return updateRecord(state, action.id, (record) => {
+        const { account, amount, status, paymentState, attentionReason } = action.draft
+        const lineTotal = lineItemTotal(record)
+        const lineItems =
+          amount !== record.amount && lineTotal > 0
+            ? record.lineItems.map((item) => ({
+                ...item,
+                unitPrice: Math.max(1, Math.round(item.unitPrice * (amount / lineTotal))),
+              }))
+            : record.lineItems
+        return {
+          ...record,
+          account,
+          amount,
+          status,
+          paymentState,
+          attentionReason: status === 'settled' ? undefined : attentionReason.trim() || undefined,
+          lineItems,
+          activity: [createActivity('SYSTEM', 'Record updated · details edited'), ...record.activity],
+        }
+      })
+
+    case 'DELETE_RECORD': {
+      const records = state.records.filter((record) => record.id !== action.id)
+      return {
+        ...state,
+        records,
+        selectedId: state.selectedId === action.id ? (records[0]?.id ?? '') : state.selectedId,
+      }
+    }
 
     default:
       return state

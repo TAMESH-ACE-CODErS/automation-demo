@@ -5,21 +5,25 @@ import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border font-mono text-[0.62rem] uppercase leading-none tracking-micro transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border text-[0.8rem] font-medium leading-none shadow-[0_1px_2px_rgba(25,27,29,0.08)] transition-[color,background-color,border-color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px active:scale-[0.985] active:shadow-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        default: 'border-primary-border bg-primary text-primary-foreground hover:bg-primary-hover',
-        secondary:
-          'border-input bg-secondary text-secondary-foreground hover:border-accent hover:bg-muted',
+        default:
+          'border-primary-border bg-primary text-primary-foreground hover:bg-primary-hover hover:shadow-[0_2px_6px_rgba(25,27,29,0.16)]',
+        secondary: 'border-input bg-muted text-foreground hover:bg-secondary-hover',
         outline:
-          'border-input bg-transparent text-foreground hover:border-accent hover:bg-muted',
-        ghost: 'border-transparent bg-transparent text-foreground hover:bg-muted',
-        link: 'border-transparent bg-transparent text-primary underline-offset-4 hover:underline',
+          'border-input bg-background text-foreground hover:border-accent hover:bg-muted',
+        accent:
+          'border-accent bg-accent text-accent-foreground hover:bg-accent/90 hover:shadow-[0_2px_6px_rgba(71,91,161,0.24)]',
+        destructive:
+          'border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90',
+        ghost: 'border-transparent bg-transparent text-foreground shadow-none hover:bg-muted hover:text-accent',
+        link: 'border-transparent bg-transparent text-primary shadow-none underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2',
-        sm: 'h-8 px-3 text-[0.56rem]',
+        sm: 'h-8 px-3',
         lg: 'h-10 px-5',
         icon: 'h-9 w-9',
       },

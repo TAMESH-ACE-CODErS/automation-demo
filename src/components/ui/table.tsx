@@ -21,7 +21,7 @@ function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElem
   return (
     <tr
       className={cn(
-        'border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
+        'border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-highlight',
         className,
       )}
       {...props}
@@ -33,7 +33,7 @@ function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCell
   return (
     <th
       className={cn(
-        'h-8 px-3 text-left align-middle font-mono text-[0.52rem] font-normal uppercase tracking-micro text-foreground/50',
+        'h-8 px-3 text-left align-middle text-xs font-medium text-foreground/50',
         className,
       )}
       {...props}

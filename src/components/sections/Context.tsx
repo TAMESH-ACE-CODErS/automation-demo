@@ -1,15 +1,14 @@
-import { Micro } from '../primitives/Micro'
 import { Section } from '../primitives/Section'
 
 const drift = [
-  { source: 'Chat thread', symptom: 'Order agreed verbally, status buried in scrollback', cost: 'Manual re-entry' },
-  { source: 'Stock sheet', symptom: 'Quantities updated after the fact', cost: 'Oversell or dead hold' },
-  { source: 'Billing tool', symptom: 'Invoice waits on a copy-paste', cost: 'Delayed cash' },
+  { source: 'Inquiry inbox', symptom: 'First reply waits hours; quote and payment link go out late', cost: 'Lost conversion' },
+  { source: 'Chat + sheet', symptom: 'Order, stock and invoice updated in three places', cost: 'Mismatched orders' },
+  { source: 'Follow-up', symptom: 'Overdue dues chased from memory, not the ledger', cost: 'Delayed cash' },
 ]
 
 export function Context() {
   return (
-    <Section id="context" index="01" label="Why Systems Break">
+    <Section id="context">
       <div className="max-w-4xl">
         <p className="text-2xl leading-snug tracking-tight text-ink md:text-3xl">
           Most teams do not lose money in one dramatic place. They lose it in the handoff.
@@ -29,7 +28,7 @@ export function Context() {
         </div>
 
         <div className="mt-9 border-y border-border">
-          <div className="hidden grid-cols-[140px_minmax(0,1fr)_140px] gap-4 border-b border-border px-4 py-2.5 font-mono text-[0.52rem] uppercase tracking-micro text-foreground/40 md:grid">
+          <div className="hidden grid-cols-[140px_minmax(0,1fr)_140px] gap-4 border-b border-border px-4 py-2.5 text-sm text-foreground/50 md:grid">
             <span>Source</span>
             <span>What drifts</span>
             <span className="text-right">Cost</span>
@@ -39,17 +38,14 @@ export function Context() {
               key={row.source}
               className="grid gap-1.5 border-b border-border px-4 py-3.5 last:border-b-0 md:grid-cols-[140px_minmax(0,1fr)_140px] md:items-center md:gap-4"
             >
-              <Micro className="text-foreground">{row.source}</Micro>
-              <span className="text-xs leading-relaxed text-foreground/70">{row.symptom}</span>
-              <Micro className="text-primary md:text-right">{row.cost}</Micro>
+              <span className="text-sm text-ink">{row.source}</span>
+              <span className="text-sm leading-relaxed text-foreground/70">{row.symptom}</span>
+              <span className="text-sm text-foreground md:text-right">{row.cost}</span>
             </div>
           ))}
         </div>
 
-        <div className="mt-5 flex items-center gap-3">
-          <span className="h-px w-8 bg-primary" aria-hidden="true" />
-          <Micro className="text-primary">THE GAP IS THE COST.</Micro>
-        </div>
+        <p className="mt-6 text-sm font-medium text-ink">The gap is the cost.</p>
       </div>
     </Section>
   )

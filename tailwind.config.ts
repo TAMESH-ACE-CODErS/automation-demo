@@ -19,11 +19,13 @@ export default {
         secondary: {
           DEFAULT: 'rgb(var(--secondary) / <alpha-value>)',
           foreground: 'rgb(var(--secondary-foreground) / <alpha-value>)',
+          hover: 'rgb(var(--secondary-hover) / <alpha-value>)',
         },
         muted: {
           DEFAULT: 'rgb(var(--muted) / <alpha-value>)',
           foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
         },
+        highlight: 'rgb(var(--highlight) / <alpha-value>)',
         accent: {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           foreground: 'rgb(var(--accent-foreground) / <alpha-value>)',
@@ -40,11 +42,11 @@ export default {
           DEFAULT: 'rgb(var(--destructive) / <alpha-value>)',
           foreground: 'rgb(var(--destructive-foreground) / <alpha-value>)',
         },
-        paper: '#FFFFFF',
-        rule: '#EDEEF3',
-        graphite: '#44494D',
-        ink: '#191B1D',
-        brand: '#475BA1',
+        paper: '#FAF9F6',
+        rule: '#E8E5DE',
+        graphite: '#222426',
+        ink: '#17191B',
+        brand: '#1E5A48',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -52,8 +54,9 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       fontFamily: {
-        sans: ['Archivo Variable', 'Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['Inter Variable', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Archivo Variable', 'Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['Inter Variable', 'Inter', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: {
         micro: '0.16em',

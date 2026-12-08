@@ -4,27 +4,29 @@
 
 @layer base {
   :root {
-    --background: 255 255 255;
-    --foreground: 68 73 77;
+    --background: 250 249 246;
+    --foreground: 34 36 38;
     --card: 255 255 255;
-    --card-foreground: 68 73 77;
+    --card-foreground: 34 36 38;
     --popover: 255 255 255;
-    --popover-foreground: 68 73 77;
-    --primary: 68 73 77;
+    --popover-foreground: 34 36 38;
+    --primary: 23 25 27;
     --primary-foreground: 255 255 255;
-    --primary-hover: 43 47 51;
-    --primary-border: 51 55 59;
+    --primary-hover: 42 45 48;
+    --primary-border: 10 11 12;
     --secondary: 255 255 255;
-    --secondary-foreground: 68 73 77;
-    --muted: 237 238 243;
-    --muted-foreground: 110 115 120;
-    --accent: 71 91 161;
+    --secondary-foreground: 34 36 38;
+    --secondary-hover: 240 238 233;
+    --muted: 240 238 233;
+    --muted-foreground: 94 98 104;
+    --highlight: 233 230 222;
+    --accent: 30 90 72;
     --accent-foreground: 255 255 255;
-    --destructive: 180 35 24;
+    --destructive: 164 43 30;
     --destructive-foreground: 255 255 255;
-    --border: 237 238 243;
-    --input: 216 220 230;
-    --ring: 71 91 161;
+    --border: 232 229 222;
+    --input: 216 212 203;
+    --ring: 30 90 72;
     --radius: 6px;
     color-scheme: light;
   }
@@ -35,28 +37,34 @@
 
   html {
     scroll-behavior: smooth;
-    background: #ffffff;
+    background: #faf9f6;
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
 
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
   ::selection {
-    background: #475ba1;
+    background: #1e5a48;
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #475ba1;
+    outline: 2px solid #1e5a48;
     outline-offset: 3px;
   }
 }
 
 .micro-grid {
   background-image:
-    linear-gradient(to right, #edeef3 1px, transparent 1px),
-    linear-gradient(to bottom, #edeef3 1px, transparent 1px);
+    linear-gradient(to right, #e8e5de 1px, transparent 1px),
+    linear-gradient(to bottom, #e8e5de 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -70,7 +78,7 @@
 
 select option {
   background: #ffffff;
-  color: #44494d;
+  color: #222426;
 }
 
 @media (prefers-reduced-motion: reduce) {

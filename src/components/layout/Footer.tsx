@@ -1,39 +1,38 @@
 import { Separator } from '@/components/ui/separator'
+import { Link } from '@/lib/router'
 import { CONTACT_EMAIL, CONTACT_PHONE, DIRECT_EMAIL_URL, DIRECT_WHATSAPP_URL } from '@/lib/contact'
 import { BrandMark } from '../primitives/BrandMark'
-import { Micro } from '../primitives/Micro'
 
 const columns = [
   {
     title: 'Product',
     links: [
-      { label: 'Live ledger', href: '#workbench' },
-      { label: 'Profit simulator', href: '#roi' },
-      { label: 'Workflow', href: '#workflow' },
-      { label: 'Scope', href: '#scope' },
+      { label: 'Live ledger', to: '/ledger' },
+      { label: 'Profit simulator', to: '/calculator' },
+      { label: 'Workflow', to: '/workflow' },
+      { label: 'Scope', to: '/contact' },
     ],
   },
   {
     title: 'Workflows',
     links: [
-      { label: 'Order intake', href: '#workflow' },
-      { label: 'Stock reserve', href: '#workflow' },
-      { label: 'Invoice & UPI', href: '#workflow' },
-      { label: 'Settlement', href: '#workflow' },
+      { label: 'Inquiry & order', to: '/workflow' },
+      { label: 'Stock & slot check', to: '/workflow' },
+      { label: 'Invoice & link', to: '/workflow' },
+      { label: 'Payment & receipt', to: '/workflow' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'Overview', href: '#top' },
-      { label: 'Why systems break', href: '#context' },
-      { label: 'Back to top', href: '#top' },
+      { label: 'Overview', to: '/' },
+      { label: 'Why systems break', to: '/' },
+      { label: 'Contact', to: '/contact' },
     ],
   },
 ]
 
-const linkClass =
-  'text-xs text-foreground/70 transition-colors duration-150 hover:text-accent'
+const linkClass = 'text-sm text-foreground/70 transition-colors duration-150 hover:text-accent'
 
 export function Footer() {
   return (
@@ -43,28 +42,23 @@ export function Footer() {
           <div className="max-w-xs">
             <div className="flex items-center gap-2.5">
               <BrandMark className="h-5 w-5 text-graphite" />
-              <span className="text-lg tracking-tight text-ink">Relay</span>
+              <span className="font-display text-lg tracking-tight text-ink">Relay</span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-foreground/60">
+            <p className="mt-3 text-sm leading-relaxed text-foreground/60">
               One ledger from order to payment. Operations, invoices and settlement reconciled in
               one place.
             </p>
-            <Micro className="mt-4 flex items-center gap-2 text-foreground/60">
-              <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
-              ALL WORKFLOWS OPERATIONAL
-            </Micro>
-            <Micro className="mt-1.5 text-foreground/40">LIGHT MODE ONLY</Micro>
           </div>
 
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <Micro className="text-foreground/40">{column.title}</Micro>
+              <span className="text-sm font-medium text-foreground/50">{column.title}</span>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className={linkClass}>
+                    <Link to={link.to} className={linkClass}>
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -72,7 +66,7 @@ export function Footer() {
           ))}
 
           <div>
-            <Micro className="text-foreground/40">Contact</Micro>
+            <span className="text-sm font-medium text-foreground/50">Contact</span>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a href={DIRECT_EMAIL_URL} className={linkClass}>
@@ -95,9 +89,9 @@ export function Footer() {
 
         <Separator className="mt-10" />
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <Micro className="text-foreground/50">© 2026 RELAY</Micro>
-          <Micro className="text-foreground/50">CONCEPT DEMO / DEPLOYED ON VERCEL</Micro>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-foreground/50">
+          <span>© 2026 Relay</span>
+          <span>Concept demo / deployed on Vercel</span>
         </div>
       </div>
     </footer>

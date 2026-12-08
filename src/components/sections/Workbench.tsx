@@ -1,8 +1,7 @@
+import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -16,9 +15,10 @@ import { filterCounts, lineItemTotal, matchesFilter, summarize } from '@/lib/led
 import { EASE, FAST } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { useLedger } from '@/state/LedgerProvider'
+import type { LedgerRecordDraft } from '@/state/ledgerReducer'
 import type { LedgerFilter, LedgerStatus } from '@/types/relay'
-import { Micro } from '../primitives/Micro'
 import { Section } from '../primitives/Section'
+import { LeakMap } from './LeakMap'
 
 const filters: Array<{ id: LedgerFilter; label: string }> = [
   { id: 'all', label: 'All' },
@@ -27,35 +27,62 @@ const filters: Array<{ id: LedgerFilter; label: string }> = [
   { id: 'settled', label: 'Settled' },
 ]
 
-const statusMeta: Record<
-  LedgerStatus,
-  { label: string; variant: 'default' | 'accent' | 'outline' | 'overdue'; dot: string }
-> = {
-  settled: { label: 'Settled', variant: 'default', dot: 'bg-white' },
-  review: { label: 'Needs review', variant: 'accent', dot: 'bg-accent' },
-  overdue: { label: 'Overdue', variant: 'overdue', dot: 'bg-accent' },
-  awaiting: { label: 'Reminder sent', variant: 'outline', dot: 'bg-foreground/40' },
+const statusMeta: Record<LedgerStatus, { label: string; dot: string }> = {
+  settled: { label: 'Settled', dot: 'bg-foreground/30' },
+  review: { label: 'Needs review', dot: 'bg-accent' },
+  overdue: { label: 'Overdue', dot: 'bg-accent' },
+  awaiting: { label: 'Reminder sent', dot: 'bg-foreground/40' },
 }
+
+const statusOptions: Array<{ value: LedgerStatus; label: string }> = [
+  { value: 'review', label: 'Needs review' },
+  { value: 'overdue', label: 'Overdue' },
+  { value: 'awaiting', label: 'Awaiting payment' },
+  { value: 'settled', label: 'Settled' },
+]
+
+const paymentDefaults: Record<LedgerStatus, string> = {
+  review: 'UPI link staged · not sent',
+  overdue: 'Bank transfer · not received',
+  awaiting: 'UPI link sent · awaiting payment',
+  settled: 'UPI · settled',
+}
+
+const emptyDraft: LedgerRecordDraft = {
+  account: '',
+  amount: 50000,
+  status: 'review',
+  paymentState: paymentDefaults.review,
+  attentionReason: '',
+}
+
+const fieldClass =
+  'w-full rounded-sm border border-input bg-background px-2.5 py-2 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-accent focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
+
+type EditorState = { mode: 'create' } | { mode: 'edit'; id: string } | null
 
 function StatusBadge({ status }: { status: LedgerStatus }) {
   const meta = statusMeta[status]
   return (
-    <Badge variant={meta.variant}>
-      <span className={cn('h-1 w-1', meta.dot)} aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-foreground/70">
+      <span className={cn('h-1.5 w-1.5 rounded-full', meta.dot)} aria-hidden="true" />
       {meta.label}
-    </Badge>
+    </span>
   )
 }
 
 export function Workbench() {
   const { records, selectedId, filter, dispatch } = useLedger()
   const reduceMotion = useReducedMotion()
+  const [editor, setEditor] = useState<EditorState>(null)
+  const [draft, setDraft] = useState<LedgerRecordDraft>(emptyDraft)
 
   const filtered = records.filter((record) => matchesFilter(record, filter))
   const selected = records.find((record) => record.id === selectedId) ?? filtered[0] ?? records[0]
   const summary = summarize(records)
   const counts = filterCounts(records)
-  const total = lineItemTotal(selected)
+  const total = selected ? lineItemTotal(selected) : 0
+  const canSave = draft.account.trim().length > 0 && draft.amount > 0
 
   const summaryCells = [
     { label: 'Open value', value: summary.openValue },
@@ -64,39 +91,66 @@ export function Workbench() {
     { label: 'Settled', value: summary.settledValue },
   ]
 
+  function openCreate() {
+    setDraft(emptyDraft)
+    setEditor({ mode: 'create' })
+  }
+
+  function openEdit() {
+    if (!selected) return
+    setDraft({
+      account: selected.account,
+      amount: selected.amount,
+      status: selected.status,
+      paymentState: selected.paymentState,
+      attentionReason: selected.attentionReason ?? '',
+    })
+    setEditor({ mode: 'edit', id: selected.id })
+  }
+
+  function updateDraft<K extends keyof LedgerRecordDraft>(
+    key: K,
+    value: LedgerRecordDraft[K],
+  ) {
+    setDraft((previous) => ({ ...previous, [key]: value }))
+  }
+
+  function save() {
+    if (!canSave || !editor) return
+    if (editor.mode === 'create') dispatch({ type: 'CREATE_RECORD', draft })
+    else dispatch({ type: 'UPDATE_RECORD', id: editor.id, draft })
+    setEditor(null)
+  }
+
+  function remove() {
+    if (!editor || editor.mode !== 'edit' || records.length <= 1) return
+    dispatch({ type: 'DELETE_RECORD', id: editor.id })
+    setEditor(null)
+  }
+
   return (
-    <Section id="workbench" index="03" label="Live Ledger">
+    <Section id="workbench">
       <div className="mb-8 max-w-3xl">
         <h2 className="text-3xl tracking-tight text-ink md:text-4xl">The exception queue.</h2>
-        <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
           A working slice of the operations ledger. Filter the queue, inspect a record, and resolve
-          what is holding up cash or dispatch.
+          what is holding up cash or dispatch. Create, edit and delete records as the data changes.
         </p>
       </div>
 
-      <Card className="overflow-hidden rounded-md">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Micro className="text-ink">RELAY SYSTEMS</Micro>
-            <Micro className="text-foreground/40">/ OPERATIONS / WEEK 12</Micro>
-          </div>
-          <Micro className="flex items-center gap-2 text-accent">
-            <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" /> LIVE
-          </Micro>
-        </div>
-
-        <div className="grid grid-cols-2 gap-px border-b border-border bg-border md:grid-cols-4">
+      <div className="border-y border-border">
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-border px-4 py-3">
           {summaryCells.map((cell) => (
-            <div key={cell.label} className="bg-card px-4 py-3">
-              <Micro className="text-foreground/50">{cell.label}</Micro>
-              <div className="mt-1.5 font-mono text-sm text-ink tabular-nums">
+            <div key={cell.label} className="flex items-baseline gap-2">
+              <span className="text-xs text-foreground/60">{cell.label}</span>
+              <span className="font-mono text-sm text-ink tabular-nums">
                 {formatINR(cell.value)}
-              </div>
+              </span>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2.5">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
           {filters.map((item) => {
             const isActive = filter === item.id
             return (
@@ -106,16 +160,16 @@ export function Workbench() {
                 aria-pressed={isActive}
                 onClick={() => dispatch({ type: 'SET_FILTER', filter: item.id })}
                 className={cn(
-                  'relative inline-flex items-center gap-2 rounded-md px-3 py-2 font-mono text-[0.56rem] uppercase tracking-micro transition-colors duration-150',
+                  'relative inline-flex items-center gap-2 rounded-md px-3 py-2 text-[0.8rem] transition-colors duration-150',
                   isActive
                     ? 'text-foreground'
-                    : 'text-foreground/70 hover:bg-muted hover:text-foreground',
+                    : 'text-foreground/60 hover:bg-muted hover:text-foreground',
                 )}
               >
                 {isActive ? (
                   <motion.span
                     layoutId="ledger-filter"
-                    className="absolute inset-0 rounded-md bg-muted after:absolute after:inset-x-2 after:bottom-0 after:h-px after:bg-accent after:content-['']"
+                    className="absolute inset-0 rounded-md bg-highlight after:absolute after:inset-x-2 after:bottom-0 after:h-px after:bg-accent after:content-['']"
                     transition={{ duration: FAST, ease: EASE }}
                     aria-hidden="true"
                   />
@@ -123,7 +177,7 @@ export function Workbench() {
                 <span className="relative z-10">{item.label}</span>
                 <span
                   className={cn(
-                    'relative z-10 tabular-nums',
+                    'relative z-10 text-xs tabular-nums',
                     isActive ? 'text-foreground/60' : 'text-foreground/40',
                   )}
                 >
@@ -132,17 +186,13 @@ export function Workbench() {
               </button>
             )
           })}
+          <Button variant="outline" size="sm" className="ml-auto" onClick={openCreate}>
+            New record
+          </Button>
         </div>
 
         <div className="grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
           <div className="min-w-0">
-            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-              <Micro className="text-foreground/50">ORDERS &amp; INVOICES</Micro>
-              <Micro className="text-foreground/40">
-                {String(filtered.length).padStart(2, '0')} SHOWN
-              </Micro>
-            </div>
-
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
@@ -154,7 +204,7 @@ export function Workbench() {
               </TableHeader>
               <TableBody>
                 {filtered.map((record) => {
-                  const isSelected = record.id === selected.id
+                  const isSelected = record.id === selected?.id
                   return (
                     <TableRow
                       key={record.id}
@@ -170,14 +220,14 @@ export function Workbench() {
                       }}
                       className={cn(
                         'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                        isSelected && 'shadow-[inset_2px_0_0_#475BA1]',
+                        isSelected && 'shadow-[inset_2px_0_0_#1E5A48]',
                       )}
                     >
-                      <TableCell className="font-mono text-[0.6rem] tracking-micro text-foreground/50">
+                      <TableCell className="font-mono text-xs text-foreground/50">
                         {record.id}
                       </TableCell>
                       <TableCell className="text-sm text-ink">{record.account}</TableCell>
-                      <TableCell className="text-right font-mono text-[0.66rem] text-foreground tabular-nums">
+                      <TableCell className="text-right font-mono text-sm text-foreground tabular-nums">
                         {formatINR(record.amount)}
                       </TableCell>
                       <TableCell className="text-right">
@@ -191,151 +241,266 @@ export function Workbench() {
 
             {filtered.length === 0 ? (
               <div className="px-4 py-10">
-                <Micro className="text-foreground/50">NO RECORDS IN THIS FILTER</Micro>
-                <p className="mt-2 text-sm text-foreground/60">
-                  The queue is quiet. Switch filters to inspect settled records.
+                <p className="text-sm text-foreground/60">
+                  No records in this filter. Switch filters or create a new record.
                 </p>
               </div>
             ) : null}
           </div>
 
           <div className="min-w-0 border-t border-border lg:border-l lg:border-t-0">
-            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-              <Micro className="text-foreground/50">EXCEPTION &amp; ACTION PANEL</Micro>
-              <Micro className="text-foreground/40">{selected.id}</Micro>
-            </div>
-
-            <div className="p-4 md:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <Micro className="text-foreground/40">{selected.id}</Micro>
-                  <h3 className="mt-2 truncate text-xl tracking-tight text-ink md:text-2xl">
-                    {selected.account}
+            {editor ? (
+              <div className="p-4 md:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg tracking-tight text-ink">
+                    {editor.mode === 'create' ? 'New record' : 'Edit record'}
                   </h3>
+                  <button
+                    type="button"
+                    onClick={() => setEditor(null)}
+                    className="text-sm text-foreground/50 transition-colors duration-150 hover:text-foreground"
+                  >
+                    Cancel
+                  </button>
                 </div>
-                <div className="text-right">
-                  <div className="font-mono text-sm text-ink tabular-nums">
-                    {formatINR(selected.amount)}
+
+                <div className="mt-4 space-y-3">
+                  <div>
+                    <label htmlFor="record-account" className="text-xs text-foreground/60">
+                      Account
+                    </label>
+                    <input
+                      id="record-account"
+                      value={draft.account}
+                      onChange={(event) => updateDraft('account', event.target.value)}
+                      placeholder="Client or business name"
+                      className={fieldClass + ' mt-1.5'}
+                    />
                   </div>
-                  <div className="mt-2">
-                    <StatusBadge status={selected.status} />
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="record-amount" className="text-xs text-foreground/60">
+                        Amount (₹)
+                      </label>
+                      <input
+                        id="record-amount"
+                        type="number"
+                        min={1}
+                        value={draft.amount}
+                        onChange={(event) => updateDraft('amount', Number(event.target.value))}
+                        className={fieldClass + ' mt-1.5'}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="record-status" className="text-xs text-foreground/60">
+                        Status
+                      </label>
+                      <select
+                        id="record-status"
+                        value={draft.status}
+                        onChange={(event) => {
+                          const status = event.target.value as LedgerStatus
+                          setDraft((previous) => ({
+                            ...previous,
+                            status,
+                            paymentState: paymentDefaults[status],
+                          }))
+                        }}
+                        className={fieldClass + ' mt-1.5'}
+                      >
+                        {statusOptions.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
+
+                  <div>
+                    <label htmlFor="record-payment" className="text-xs text-foreground/60">
+                      Payment state
+                    </label>
+                    <input
+                      id="record-payment"
+                      value={draft.paymentState}
+                      onChange={(event) => updateDraft('paymentState', event.target.value)}
+                      className={fieldClass + ' mt-1.5'}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="record-reason" className="text-xs text-foreground/60">
+                      Attention reason
+                    </label>
+                    <textarea
+                      id="record-reason"
+                      rows={2}
+                      value={draft.attentionReason}
+                      onChange={(event) => updateDraft('attentionReason', event.target.value)}
+                      placeholder="What is holding this record up?"
+                      className={fieldClass + ' mt-1.5 resize-none'}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 flex gap-2">
+                  <Button type="button" onClick={save} disabled={!canSave} className="flex-1">
+                    {editor.mode === 'create' ? 'Create record' : 'Save changes'}
+                  </Button>
+                  {editor.mode === 'edit' ? (
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      onClick={remove}
+                      disabled={records.length <= 1}
+                    >
+                      Delete
+                    </Button>
+                  ) : null}
                 </div>
               </div>
-
-              {selected.status !== 'settled' && selected.attentionReason ? (
-                <div className="mt-5 border-l-2 border-accent bg-accent/5 px-4 py-3">
-                  <Micro className="text-accent">NEEDS ATTENTION</Micro>
-                  <p className="mt-1.5 text-sm leading-relaxed text-foreground">
-                    {selected.attentionReason}
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-5 border-l-2 border-border bg-muted/40 px-4 py-3">
-                  <Micro className="text-foreground/50">RECONCILED</Micro>
-                  <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">
-                    Settled and matched against the invoice. No action needed.
-                  </p>
-                </div>
-              )}
-
-              <div className="mt-6">
-                <Micro className="text-foreground/50">LINE ITEMS</Micro>
-                <div className="mt-2 border-t border-border">
-                  {selected.lineItems.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex items-baseline justify-between gap-3 border-b border-border py-2.5 text-xs"
+            ) : selected ? (
+              <div className="p-4 md:p-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs text-foreground/40">{selected.id}</span>
+                    <h3 className="mt-2 truncate text-xl tracking-tight text-ink md:text-2xl">
+                      {selected.account}
+                    </h3>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-mono text-sm text-ink tabular-nums">
+                      {formatINR(selected.amount)}
+                    </div>
+                    <div className="mt-2">
+                      <StatusBadge status={selected.status} />
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="-mr-2 mt-1 h-7 px-2 text-xs"
+                      onClick={openEdit}
                     >
-                      <span className="min-w-0 flex-1 truncate text-foreground">{item.label}</span>
-                      <span className="shrink-0 font-mono text-foreground/50 tabular-nums">
-                        {item.qty} × {formatINR(item.unitPrice)}
-                      </span>
-                      <span className="w-20 shrink-0 text-right font-mono text-ink tabular-nums">
-                        {formatINR(item.qty * item.unitPrice)}
+                      Edit
+                    </Button>
+                  </div>
+                </div>
+
+                {selected.status !== 'settled' && selected.attentionReason ? (
+                  <div className="mt-5 border-l-2 border-accent bg-accent/5 px-4 py-3">
+                    <p className="text-sm leading-relaxed text-foreground">
+                      {selected.attentionReason}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-5 border-l-2 border-border bg-muted/40 px-4 py-3">
+                    <p className="text-sm leading-relaxed text-foreground/70">
+                      Settled and matched against the invoice. No action needed.
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-6">
+                  <h4 className="text-sm font-medium text-ink">Line items</h4>
+                  <div className="mt-2 border-t border-border">
+                    {selected.lineItems.map((item) => (
+                      <div
+                        key={item.label}
+                        className="flex items-baseline justify-between gap-3 border-b border-border py-2.5 text-xs"
+                      >
+                        <span className="min-w-0 flex-1 truncate text-foreground">{item.label}</span>
+                        <span className="shrink-0 font-mono text-foreground/50 tabular-nums">
+                          {item.qty} × {formatINR(item.unitPrice)}
+                        </span>
+                        <span className="w-20 shrink-0 text-right font-mono text-ink tabular-nums">
+                          {formatINR(item.qty * item.unitPrice)}
+                        </span>
+                      </div>
+                    ))}
+                    <div className="flex items-center justify-between py-2.5">
+                      <span className="text-xs text-foreground/50">Total</span>
+                      <span className="font-mono text-xs text-ink tabular-nums">
+                        {formatINR(total)}
                       </span>
                     </div>
-                  ))}
-                  <div className="flex items-center justify-between py-2.5">
-                    <Micro className="text-foreground/50">TOTAL</Micro>
-                    <span className="font-mono text-xs text-ink tabular-nums">
-                      {formatINR(total)}
-                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border border-border px-3 py-2.5">
+                  <span className="text-xs text-foreground/50">Payment state</span>
+                  <span className="font-mono text-xs text-foreground">
+                    {selected.paymentState}
+                  </span>
+                </div>
+
+                {selected.status === 'review' ? (
+                  <Button
+                    className="mt-5 w-full"
+                    onClick={() => dispatch({ type: 'APPROVE_AND_SETTLE', id: selected.id })}
+                  >
+                    Approve &amp; Settle
+                    <ArrowRight strokeWidth={1.5} aria-hidden="true" />
+                  </Button>
+                ) : null}
+
+                {selected.status === 'overdue' ? (
+                  <Button
+                    className="mt-5 w-full"
+                    onClick={() => dispatch({ type: 'SEND_REMINDER', id: selected.id })}
+                  >
+                    Send Reminder
+                    <ArrowRight strokeWidth={1.5} aria-hidden="true" />
+                  </Button>
+                ) : null}
+
+                {selected.status === 'awaiting' ? (
+                  <Button
+                    className="mt-5 w-full"
+                    onClick={() => dispatch({ type: 'RECORD_PAYMENT', id: selected.id })}
+                  >
+                    Record Payment <span className="opacity-60">(DEMO)</span>
+                  </Button>
+                ) : null}
+
+                <div className="mt-6 border-t border-border pt-4">
+                  <h4 className="text-sm font-medium text-ink">Activity</h4>
+                  <div aria-live="polite" className="mt-2 max-h-52 overflow-y-auto">
+                    <AnimatePresence initial={false}>
+                      {selected.activity.map((entry) => (
+                        <motion.div
+                          key={entry.id}
+                          initial={reduceMotion ? false : { opacity: 0, y: -3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: FAST, ease: EASE }}
+                          className="flex flex-wrap gap-x-2 gap-y-0.5 border-b border-border py-2 font-mono text-xs leading-relaxed last:border-b-0"
+                        >
+                          <span className="text-foreground/40">{entry.at}</span>
+                          <span
+                            className={
+                              entry.channel === 'WHATSAPP' || entry.channel === 'UPI'
+                                ? 'text-accent'
+                                : 'text-foreground'
+                            }
+                          >
+                            {entry.channel}
+                          </span>
+                          <span className="min-w-0 flex-1 text-foreground/70">
+                            {entry.message}
+                          </span>
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
                   </div>
                 </div>
               </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border border-border px-3 py-2.5">
-                <Micro className="text-foreground/50">PAYMENT STATE</Micro>
-                <span className="font-mono text-[0.58rem] text-foreground">
-                  {selected.paymentState}
-                </span>
-              </div>
-
-              {selected.status === 'review' ? (
-                <Button
-                  className="mt-5 w-full"
-                  onClick={() => dispatch({ type: 'APPROVE_AND_SETTLE', id: selected.id })}
-                >
-                  Approve &amp; Settle
-                  <ArrowRight strokeWidth={1.5} aria-hidden="true" />
-                </Button>
-              ) : null}
-
-              {selected.status === 'overdue' ? (
-                <Button
-                  className="mt-5 w-full"
-                  onClick={() => dispatch({ type: 'SEND_REMINDER', id: selected.id })}
-                >
-                  Send Reminder
-                  <ArrowRight strokeWidth={1.5} aria-hidden="true" />
-                </Button>
-              ) : null}
-
-              {selected.status === 'awaiting' ? (
-                <Button
-                  className="mt-5 w-full"
-                  onClick={() => dispatch({ type: 'RECORD_PAYMENT', id: selected.id })}
-                >
-                  Record Payment <span className="opacity-60">(DEMO)</span>
-                </Button>
-              ) : null}
-
-              <div className="mt-6 border-t border-border pt-4">
-                <div className="flex items-center justify-between">
-                  <Micro className="text-foreground/50">ACTIVITY</Micro>
-                  <Micro className="text-foreground/40">{selected.activity.length} ENTRIES</Micro>
-                </div>
-                <div aria-live="polite" className="mt-2 max-h-52 overflow-y-auto">
-                  <AnimatePresence initial={false}>
-                    {selected.activity.map((entry) => (
-                      <motion.div
-                        key={entry.id}
-                        initial={reduceMotion ? false : { opacity: 0, y: -3 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: FAST, ease: EASE }}
-                        className="flex flex-wrap gap-x-2 gap-y-0.5 border-b border-border py-2 font-mono text-[0.56rem] leading-relaxed last:border-b-0"
-                      >
-                        <span className="text-foreground/40">{entry.at}</span>
-                        <span
-                          className={
-                            entry.channel === 'WHATSAPP' || entry.channel === 'UPI'
-                              ? 'text-accent'
-                              : 'text-foreground'
-                          }
-                        >
-                          {entry.channel}
-                        </span>
-                        <span className="min-w-0 flex-1 text-foreground/70">{entry.message}</span>
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </div>
-              </div>
-            </div>
+            ) : null}
           </div>
         </div>
-      </Card>
+      </div>
+
+      <LeakMap />
     </Section>
   )
 }

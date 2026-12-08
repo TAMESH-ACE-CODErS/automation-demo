@@ -1,26 +1,52 @@
+import { useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
-import { Context } from './components/sections/Context'
-import { Engage } from './components/sections/Engage'
-import { Hero } from './components/sections/Hero'
-import { ImpactCalculator } from './components/sections/ImpactCalculator'
-import { Workbench } from './components/sections/Workbench'
-import { Workflow } from './components/sections/Workflow'
+import { EASE } from './lib/motion'
+import { usePathname } from './lib/router'
+import { CalculatorPage } from './pages/CalculatorPage'
+import { ContactPage } from './pages/ContactPage'
+import { HomePage } from './pages/HomePage'
+import { LedgerPage } from './pages/LedgerPage'
+import { WorkflowPage } from './pages/WorkflowPage'
 import { LedgerProvider } from './state/LedgerProvider'
 
+const routes = {
+  '/': HomePage,
+  '/workflow': WorkflowPage,
+  '/ledger': LedgerPage,
+  '/calculator': CalculatorPage,
+  '/contact': ContactPage,
+} as const
+
+const titles: Record<string, string> = {
+  '/': 'Relay — Order, Inquiry & Payment Reconciliation',
+  '/workflow': 'Workflow — Relay',
+  '/ledger': 'Ledger — Relay',
+  '/calculator': 'Calculator — Relay',
+  '/contact': 'Contact — Relay',
+}
+
 export default function App() {
+  const pathname = usePathname()
+  const Page = routes[pathname as keyof typeof routes] ?? HomePage
+
+  useEffect(() => {
+    document.title = titles[pathname] ?? titles['/']
+  }, [pathname])
+
   return (
     <LedgerProvider>
       <div id="top">
         <TopBar />
-        <main>
-          <Hero />
-          <Context />
-          <Workflow />
-          <Workbench />
-          <ImpactCalculator />
-          <Engage />
-        </main>
+        <motion.main
+          key={pathname}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: EASE }}
+        >
+          <Page />
+        </motion.main>
         <Footer />
       </div>
     </LedgerProvider>

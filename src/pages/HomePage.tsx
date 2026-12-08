@@ -27,12 +27,12 @@ export function HomePage() {
       <Context />
       <section className="border-t border-rule">
         <div className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-16">
-          <div className="grid gap-px border-y border-border bg-border md:grid-cols-3">
+          <div className="grid divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
             {modules.map((module) => (
               <Link
                 key={module.to}
                 to={module.to}
-                className="group bg-background p-6 transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-muted/60"
+                className="group py-6 transition-colors duration-150 hover:bg-muted/40 md:px-6 md:first:pl-0 md:last:pr-0"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-lg text-ink">{module.title}</span>

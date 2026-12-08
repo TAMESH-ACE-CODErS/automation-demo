@@ -25,7 +25,7 @@ export function TopBar() {
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="flex min-w-0 items-center gap-2.5"
+          className="group flex min-w-0 items-center gap-2.5"
         >
           <BrandMark className="h-5 w-5 shrink-0 text-graphite" />
           <span className="shrink-0 font-display text-[0.95rem] tracking-tight text-ink">Relay</span>

@@ -39,7 +39,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1280px] px-5 pt-12 md:px-8 md:pt-14">
         <div className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
           <div className="max-w-xs">
-            <Link to="/" className="flex items-center gap-2.5">
+            <Link to="/" className="group flex items-center gap-2.5">
               <BrandMark className="h-5 w-5 text-graphite" />
               <span className="font-display text-lg tracking-tight text-ink">Relay</span>
             </Link>

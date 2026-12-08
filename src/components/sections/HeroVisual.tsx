@@ -50,7 +50,7 @@ export function HeroVisual() {
   const activeNode = nodes.find((node) => node.id === active) ?? nodes[0]
 
   return (
-    <div className="border border-border bg-card">
+    <div>
       <svg
         viewBox="0 0 520 360"
         role="img"
@@ -123,7 +123,7 @@ export function HeroVisual() {
                 width={box.w}
                 height={box.h}
                 rx="4"
-                fill="#FFFFFF"
+                fill="#FAF9F6"
                 stroke={isActive ? '#1E5A48' : '#E8E5DE'}
                 strokeWidth={isActive ? 1.5 : 1}
                 className="transition-colors duration-150"

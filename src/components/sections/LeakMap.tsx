@@ -40,7 +40,7 @@ export function LeakMap() {
     <div id="leak-map" className="mt-10 border-t border-border pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-lg tracking-tight text-ink">Where cash is stuck.</h3>
-        <p className="font-mono text-sm text-foreground/60 tabular-nums">
+        <p className="font-mono text-sm text-foreground/70 tabular-nums">
           {formatINR(openValue)} open · {formatINR(overdueValue)} overdue
         </p>
       </div>
@@ -64,7 +64,7 @@ export function LeakMap() {
           ) : null,
         )}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/60">
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/70">
         {shares.map(({ status, value }) => (
           <span key={status} className="flex items-center gap-1.5">
             <span className={cn('h-2 w-2', statusMeta[status].bar)} aria-hidden="true" />
@@ -85,11 +85,11 @@ export function LeakMap() {
               record.id === selectedId ? 'bg-highlight' : 'hover:bg-muted/50',
             )}
           >
-            <span className="font-mono text-xs text-foreground/50">{record.id}</span>
+            <span className="font-mono text-xs text-foreground/60">{record.id}</span>
             <span className="min-w-0">
               <span className="flex items-baseline justify-between gap-3">
                 <span className="truncate text-sm text-ink">{record.account}</span>
-                <span className="font-mono text-xs text-foreground/60 sm:hidden">
+                <span className="font-mono text-xs text-foreground/70 sm:hidden">
                   {formatINR(record.amount)}
                 </span>
               </span>
@@ -107,14 +107,14 @@ export function LeakMap() {
               <span className="block font-mono text-sm text-ink tabular-nums">
                 {formatINR(record.amount)}
               </span>
-              <span className="block text-xs text-foreground/50">
+              <span className="block text-xs text-foreground/60">
                 {statusMeta[record.status].label}
               </span>
             </span>
           </button>
         ))}
         {open.length === 0 ? (
-          <p className="px-4 py-8 text-sm text-foreground/60">
+          <p className="px-4 py-8 text-sm text-foreground/70">
             Nothing open. Every record is settled.
           </p>
         ) : null}

@@ -67,7 +67,7 @@ export function Hero() {
                   {metric.value}
                 </span>
                 {metric.suffix ? (
-                  <span className="text-sm text-foreground/60">{metric.suffix}</span>
+                  <span className="text-sm text-foreground/70">{metric.suffix}</span>
                 ) : null}
               </div>
               <div className="mt-2 text-sm text-foreground/70">{metric.label}</div>

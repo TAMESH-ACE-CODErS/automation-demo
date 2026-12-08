@@ -73,8 +73,8 @@ export function Engage() {
                   <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
                     {tier.price}
                   </div>
-                  <p className="mt-1 text-xs text-foreground/60">{tier.turnaround}</p>
-                  <p className="mt-3 max-w-sm text-xs leading-relaxed text-foreground/60">
+                  <p className="mt-1 text-xs text-foreground/70">{tier.turnaround}</p>
+                  <p className="mt-3 max-w-sm text-xs leading-relaxed text-foreground/70">
                     {tier.summary}
                   </p>
                 </div>
@@ -100,7 +100,7 @@ export function Engage() {
                 </a>
               </Button>
             </div>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-foreground/60">
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-xs text-foreground/70">
               <span>{CONTACT_PHONE}</span>
               <span>{CONTACT_EMAIL}</span>
             </div>

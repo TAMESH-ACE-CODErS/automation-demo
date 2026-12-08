@@ -34,7 +34,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
-        <span className="text-sm text-foreground/60">Month {activeIndex + 1} exposure</span>
+        <span className="text-sm text-foreground/70">Month {activeIndex + 1} exposure</span>
         <span className="font-mono text-sm text-ink tabular-nums">
           {formatINR(active.leaked)} leaked · {formatINR(active.recovered)} recovered
         </span>
@@ -163,7 +163,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
         />
       </svg>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-foreground/60">
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-foreground/70">
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 bg-accent" aria-hidden="true" /> Recovered
         </span>

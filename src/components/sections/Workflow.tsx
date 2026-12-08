@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 function Readout({ label, body, accent }: { label: string; body: string; accent?: boolean }) {
   return (
     <div className="grid gap-1 px-4 py-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
-      <span className={accent ? 'text-sm text-accent' : 'text-sm text-foreground/60'}>{label}</span>
+      <span className={accent ? 'text-sm text-accent' : 'text-sm text-foreground/70'}>{label}</span>
       <p className="max-w-2xl text-sm leading-relaxed text-foreground">{body}</p>
     </div>
   )

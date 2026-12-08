@@ -1,4 +1,3 @@
-import { Separator } from '@/components/ui/separator'
 import { Link } from '@/lib/router'
 import { CONTACT_EMAIL, CONTACT_PHONE, DIRECT_EMAIL_URL, DIRECT_WHATSAPP_URL } from '@/lib/contact'
 import { BrandMark } from '../primitives/BrandMark'
@@ -36,14 +35,14 @@ const linkClass = 'text-sm text-foreground/70 transition-colors duration-150 hov
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-[1280px] px-5 pt-12 md:px-8 md:pt-14">
+        <div className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
           <div className="max-w-xs">
-            <div className="flex items-center gap-2.5">
+            <Link to="/" className="flex items-center gap-2.5">
               <BrandMark className="h-5 w-5 text-graphite" />
               <span className="font-display text-lg tracking-tight text-ink">Relay</span>
-            </div>
+            </Link>
             <p className="mt-3 text-sm leading-relaxed text-foreground/60">
               One ledger from order to payment. Operations, invoices and settlement reconciled in
               one place.
@@ -87,11 +86,18 @@ export function Footer() {
           </div>
         </div>
 
-        <Separator className="mt-10" />
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-foreground/50">
-          <span>© 2026 Relay</span>
-          <span>Concept demo / deployed on Vercel</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-5 text-sm text-foreground/60">
+          <div className="flex items-center gap-2">
+            <BrandMark className="h-4 w-4 text-graphite" />
+            <span>© 2026 Relay</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span>All systems operational</span>
+          </div>
+          <Link to="/" className="transition-colors duration-150 hover:text-accent">
+            Back to top ↑
+          </Link>
         </div>
       </div>
     </footer>

@@ -37,7 +37,7 @@ function Control({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <span id={labelId} className="text-sm text-foreground/60">
+        <span id={labelId} className="text-sm text-foreground/70">
           {label}
         </span>
         <output className="font-mono text-sm text-ink tabular-nums">{display}</output>
@@ -52,7 +52,7 @@ function Control({
         step={step}
         onValueChange={([next]) => onChange(next)}
       />
-      <div className="mt-2 flex justify-between text-xs text-foreground/50">
+      <div className="mt-2 flex justify-between text-xs text-foreground/60">
         <span>{minLabel}</span>
         <span>{maxLabel}</span>
       </div>
@@ -136,12 +136,12 @@ export function ImpactCalculator() {
           </div>
 
           <div className="mt-8 border-t border-border pt-4">
-            <span className="text-sm text-foreground/60">Current leak exposure</span>
+            <span className="text-sm text-foreground/70">Current leak exposure</span>
             <div className="mt-2 font-mono text-2xl text-ink tabular-nums">
               {formatINR(result.leakedValue)}{' '}
-              <span className="text-sm text-foreground/50">/ mo</span>
+              <span className="text-sm text-foreground/60">/ mo</span>
             </div>
-            <p className="mt-2 text-sm text-foreground/60">
+            <p className="mt-2 text-sm text-foreground/70">
               At {inputs.monthlyOrders} orders × {formatINR(inputs.avgOrderValue)} with a{' '}
               {inputs.leakRate}% leak rate.
             </p>
@@ -153,22 +153,22 @@ export function ImpactCalculator() {
 
           <div className="mt-6 grid grid-cols-1 divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="py-4 sm:pr-4">
-              <span className="text-xs text-foreground/60">Cash surfaced</span>
+              <span className="text-xs text-foreground/70">Cash surfaced</span>
               <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatINR(cash)}</div>
             </div>
             <div className="py-4 sm:px-4">
-              <span className="text-xs text-foreground/60">Conversion lift</span>
+              <span className="text-xs text-foreground/70">Conversion lift</span>
               <div className="mt-2 font-mono text-lg text-ink tabular-nums">
                 +{Math.round(lift)}%
               </div>
             </div>
             <div className="py-4 sm:pl-4">
-              <span className="text-xs text-foreground/60">Hours reclaimed</span>
+              <span className="text-xs text-foreground/70">Hours reclaimed</span>
               <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatHours(hours)}</div>
             </div>
           </div>
 
-          <p className="mt-3 text-xs leading-relaxed text-foreground/60">
+          <p className="mt-3 text-xs leading-relaxed text-foreground/70">
             Model: 65% of leaked value recovered through same-day follow-up and reconciled ledgers
             · 5 min manual reconciliation per order + 15 min per leaked invoice. Indicative, not a
             guarantee.
@@ -185,7 +185,7 @@ export function ImpactCalculator() {
               above and watch which line grows.
             </p>
           </div>
-          <p className="font-mono text-sm text-foreground/60 tabular-nums">
+          <p className="font-mono text-sm text-foreground/70 tabular-nums">
             total {formatINR(result.leakedValue)} / mo
           </p>
         </div>

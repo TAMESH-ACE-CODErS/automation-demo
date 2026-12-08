@@ -142,7 +142,7 @@ export function Workbench() {
         <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-border px-4 py-3">
           {summaryCells.map((cell) => (
             <div key={cell.label} className="flex items-baseline gap-2">
-              <span className="text-xs text-foreground/60">{cell.label}</span>
+              <span className="text-xs text-foreground/70">{cell.label}</span>
               <span className="font-mono text-sm text-ink tabular-nums">
                 {formatINR(cell.value)}
               </span>
@@ -163,7 +163,7 @@ export function Workbench() {
                   'relative inline-flex items-center gap-2 rounded-md px-3 py-2 text-[0.8rem] transition-colors duration-150',
                   isActive
                     ? 'text-foreground'
-                    : 'text-foreground/60 hover:bg-muted hover:text-foreground',
+                    : 'text-foreground/70 hover:bg-muted hover:text-foreground',
                 )}
               >
                 {isActive ? (
@@ -178,7 +178,7 @@ export function Workbench() {
                 <span
                   className={cn(
                     'relative z-10 text-xs tabular-nums',
-                    isActive ? 'text-foreground/60' : 'text-foreground/40',
+                    isActive ? 'text-foreground/70' : 'text-foreground/40',
                   )}
                 >
                   {String(counts[item.id]).padStart(2, '0')}
@@ -223,7 +223,7 @@ export function Workbench() {
                         isSelected && 'shadow-[inset_2px_0_0_#1E5A48]',
                       )}
                     >
-                      <TableCell className="font-mono text-xs text-foreground/50">
+                      <TableCell className="font-mono text-xs text-foreground/60">
                         {record.id}
                       </TableCell>
                       <TableCell className="text-sm text-ink">{record.account}</TableCell>
@@ -241,7 +241,7 @@ export function Workbench() {
 
             {filtered.length === 0 ? (
               <div className="px-4 py-10">
-                <p className="text-sm text-foreground/60">
+                <p className="text-sm text-foreground/70">
                   No records in this filter. Switch filters or create a new record.
                 </p>
               </div>
@@ -258,7 +258,7 @@ export function Workbench() {
                   <button
                     type="button"
                     onClick={() => setEditor(null)}
-                    className="text-sm text-foreground/50 transition-colors duration-150 hover:text-foreground"
+                    className="text-sm text-foreground/60 transition-colors duration-150 hover:text-foreground"
                   >
                     Cancel
                   </button>
@@ -266,7 +266,7 @@ export function Workbench() {
 
                 <div className="mt-4 space-y-3">
                   <div>
-                    <label htmlFor="record-account" className="text-xs text-foreground/60">
+                    <label htmlFor="record-account" className="text-xs text-foreground/70">
                       Account
                     </label>
                     <input
@@ -280,7 +280,7 @@ export function Workbench() {
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="record-amount" className="text-xs text-foreground/60">
+                      <label htmlFor="record-amount" className="text-xs text-foreground/70">
                         Amount (₹)
                       </label>
                       <input
@@ -293,7 +293,7 @@ export function Workbench() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="record-status" className="text-xs text-foreground/60">
+                      <label htmlFor="record-status" className="text-xs text-foreground/70">
                         Status
                       </label>
                       <select
@@ -319,7 +319,7 @@ export function Workbench() {
                   </div>
 
                   <div>
-                    <label htmlFor="record-payment" className="text-xs text-foreground/60">
+                    <label htmlFor="record-payment" className="text-xs text-foreground/70">
                       Payment state
                     </label>
                     <input
@@ -331,7 +331,7 @@ export function Workbench() {
                   </div>
 
                   <div>
-                    <label htmlFor="record-reason" className="text-xs text-foreground/60">
+                    <label htmlFor="record-reason" className="text-xs text-foreground/70">
                       Attention reason
                     </label>
                     <textarea
@@ -411,7 +411,7 @@ export function Workbench() {
                         className="flex items-baseline justify-between gap-3 border-b border-border py-2.5 text-xs"
                       >
                         <span className="min-w-0 flex-1 truncate text-foreground">{item.label}</span>
-                        <span className="shrink-0 font-mono text-foreground/50 tabular-nums">
+                        <span className="shrink-0 font-mono text-foreground/60 tabular-nums">
                           {item.qty} × {formatINR(item.unitPrice)}
                         </span>
                         <span className="w-20 shrink-0 text-right font-mono text-ink tabular-nums">
@@ -420,7 +420,7 @@ export function Workbench() {
                       </div>
                     ))}
                     <div className="flex items-center justify-between py-2.5">
-                      <span className="text-xs text-foreground/50">Total</span>
+                      <span className="text-xs text-foreground/60">Total</span>
                       <span className="font-mono text-xs text-ink tabular-nums">
                         {formatINR(total)}
                       </span>
@@ -429,7 +429,7 @@ export function Workbench() {
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border border-border px-3 py-2.5">
-                  <span className="text-xs text-foreground/50">Payment state</span>
+                  <span className="text-xs text-foreground/60">Payment state</span>
                   <span className="font-mono text-xs text-foreground">
                     {selected.paymentState}
                   </span>

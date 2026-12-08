@@ -33,7 +33,7 @@ function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCell
   return (
     <th
       className={cn(
-        'h-8 px-3 text-left align-middle text-xs font-medium text-foreground/50',
+        'h-8 px-3 text-left align-middle text-xs font-medium text-foreground/60',
         className,
       )}
       {...props}

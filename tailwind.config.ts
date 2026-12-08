@@ -53,6 +53,12 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      boxShadow: {
+        hairline: 'var(--shadow-hairline)',
+        panel: 'var(--shadow-panel)',
+        float: 'var(--shadow-float)',
+        image: 'var(--shadow-image)',
+      },
       fontFamily: {
         sans: ['Inter Variable', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['Archivo Variable', 'Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],

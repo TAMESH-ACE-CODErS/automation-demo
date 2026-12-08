@@ -10,31 +10,35 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const stageMeta: Record<
   string,
-  { runtime: string; action: string; metric: string; metricLabel: string }
+  { runtime: string; action: string; metric: string; metricLabel: string; load: number }
 > = {
   order: {
     runtime: '21ms',
     action: 'Capture the inquiry and open the order',
     metric: '14',
     metricLabel: 'inquiries waiting',
+    load: 62,
   },
   stock: {
     runtime: '24ms',
     action: 'Reserve units against the order',
     metric: '38',
     metricLabel: 'units held',
+    load: 38,
   },
   invoice: {
     runtime: '42ms',
     action: 'Generate the invoice and UPI link',
     metric: '6',
     metricLabel: 'invoices queued',
+    load: 46,
   },
   settlement: {
     runtime: '18ms',
     action: 'Match the payment and send the receipt',
     metric: '₹74,000',
     metricLabel: 'awaiting settlement',
+    load: 88,
   },
 }
 
@@ -108,14 +112,6 @@ export function Workflow() {
               className="flex-1 justify-start md:justify-center"
             >
               {stage.name}
-              {active === stage.id ? (
-                <motion.span
-                  layoutId="workflow-underline"
-                  className="absolute inset-x-0 -bottom-px h-px bg-accent"
-                  transition={{ duration: FAST, ease: EASE }}
-                  aria-hidden="true"
-                />
-              ) : null}
             </TabsTrigger>
           ))}
         </TabsList>
@@ -131,6 +127,22 @@ export function Workflow() {
                   transition={{ duration: FAST, ease: EASE }}
                   className="border border-border"
                 >
+                  <div className="border-b border-border px-4 py-3">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm text-foreground/60">Stage load</span>
+                      <span className="font-mono text-xs text-ink tabular-nums">
+                        {stageMeta[stage.id].load}%
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1 w-full overflow-hidden bg-muted">
+                      <motion.div
+                        className="h-full bg-accent"
+                        initial={reduceMotion ? false : { width: 0 }}
+                        animate={{ width: `${stageMeta[stage.id].load}%` }}
+                        transition={{ duration: 0.45, ease: EASE }}
+                      />
+                    </div>
+                  </div>
                   <div className="divide-y divide-border">
                     <Readout label="Automated" body={stage.automates} />
                     <Readout label="Needs review" body={stage.humanReview} accent />
@@ -143,11 +155,21 @@ export function Workflow() {
 
           <div className="lg:col-span-5">
             <div className="border border-border">
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <span className="text-sm text-foreground/70">Automation runner</span>
-                <span className="font-mono text-xs text-foreground/50 tabular-nums">
-                  {doneCount} / 4 done
-                </span>
+              <div className="border-b border-border px-4 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-foreground/70">Automation runner</span>
+                  <span className="font-mono text-xs text-foreground/50 tabular-nums">
+                    {doneCount} / 4 done
+                  </span>
+                </div>
+                <div className="mt-2 h-1 w-full overflow-hidden bg-muted">
+                  <motion.div
+                    className="h-full bg-accent"
+                    initial={false}
+                    animate={{ width: `${(doneCount / 4) * 100}%` }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                  />
+                </div>
               </div>
 
               <ol className="px-4 py-4">

@@ -123,7 +123,7 @@ export function HeroVisual() {
                 width={box.w}
                 height={box.h}
                 rx="4"
-                fill="#FAF9F6"
+                fill="#FFFFFF"
                 stroke={isActive ? '#1E5A48' : '#E8E5DE'}
                 strokeWidth={isActive ? 1.5 : 1}
                 className="transition-colors duration-150"

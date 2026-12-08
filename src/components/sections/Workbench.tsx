@@ -150,42 +150,42 @@ export function Workbench() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-3 py-2">
-          {filters.map((item) => {
-            const isActive = filter === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => dispatch({ type: 'SET_FILTER', filter: item.id })}
-                className={cn(
-                  'relative inline-flex items-center gap-2 rounded-md px-3 py-2 text-[0.8rem] transition-colors duration-150',
-                  isActive
-                    ? 'text-foreground'
-                    : 'text-foreground/70 hover:bg-muted hover:text-foreground',
-                )}
-              >
-                {isActive ? (
-                  <motion.span
-                    layoutId="ledger-filter"
-                    className="absolute inset-0 rounded-md bg-highlight after:absolute after:inset-x-2 after:bottom-0 after:h-px after:bg-accent after:content-['']"
-                    transition={{ duration: FAST, ease: EASE }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className="relative z-10">{item.label}</span>
-                <span
+        <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
+          <div className="flex flex-wrap items-center gap-0.5 rounded-lg bg-muted p-1">
+            {filters.map((item) => {
+              const isActive = filter === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => dispatch({ type: 'SET_FILTER', filter: item.id })}
                   className={cn(
-                    'relative z-10 text-xs tabular-nums',
-                    isActive ? 'text-foreground/70' : 'text-foreground/40',
+                    'relative inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[0.8rem] transition-colors duration-150',
+                    isActive ? 'text-ink' : 'text-foreground/70 hover:text-foreground',
                   )}
                 >
-                  {String(counts[item.id]).padStart(2, '0')}
-                </span>
-              </button>
-            )
-          })}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="ledger-filter"
+                      className="absolute inset-0 rounded-md bg-background shadow-hairline"
+                      transition={{ duration: FAST, ease: EASE }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
+                  <span
+                    className={cn(
+                      'relative z-10 text-xs tabular-nums',
+                      isActive ? 'text-foreground/70' : 'text-foreground/40',
+                    )}
+                  >
+                    {String(counts[item.id]).padStart(2, '0')}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
           <Button variant="outline" size="sm" className="ml-auto" onClick={openCreate}>
             New record
           </Button>

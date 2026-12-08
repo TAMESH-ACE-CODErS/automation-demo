@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { EASE } from '@/lib/motion'
 import { formatINR } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLedger } from '@/state/LedgerProvider'
@@ -53,10 +55,13 @@ export function LeakMap() {
         updates. Tap a bar to inspect that record.
       </p>
 
-      <div
-        className="mt-5 flex h-2 w-full overflow-hidden bg-muted"
+      <motion.div
+        className="mt-5 flex h-2 w-full origin-left overflow-hidden bg-muted"
         role="img"
         aria-label="Share of open value by payment status"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.5, ease: EASE }}
       >
         {shares.map(({ status, share }) =>
           share > 0 ? (
@@ -67,7 +72,7 @@ export function LeakMap() {
             />
           ) : null,
         )}
-      </div>
+      </motion.div>
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-foreground/60">
         {shares.map(({ status, value }) => (
           <span key={status} className="flex items-center gap-1.5">
@@ -111,12 +116,11 @@ export function LeakMap() {
                 </span>
               </span>
               <span className="mt-1.5 block h-1.5 w-full bg-muted">
-                <span
-                  className={cn(
-                    'block h-full transition-[width] duration-200',
-                    statusMeta[record.status].bar,
-                  )}
-                  style={{ width: `${(record.amount / max) * 100}%` }}
+                <motion.span
+                  className={cn('block h-full', statusMeta[record.status].bar)}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${(record.amount / max) * 100}%` }}
+                  transition={{ duration: 0.4, ease: EASE }}
                 />
               </span>
             </span>

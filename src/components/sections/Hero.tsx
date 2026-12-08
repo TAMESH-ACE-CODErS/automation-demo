@@ -45,8 +45,14 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.div className="lg:col-span-5" {...rise(1)}>
-            <HeroVisual />
+          <motion.div className="relative lg:col-span-5" {...rise(1)}>
+            <div
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(30,90,72,0.10),transparent_70%)]"
+              aria-hidden="true"
+            />
+            <div className="overflow-hidden rounded-lg border border-border bg-card shadow-image">
+              <HeroVisual />
+            </div>
           </motion.div>
         </div>
 

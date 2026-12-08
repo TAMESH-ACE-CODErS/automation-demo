@@ -100,7 +100,7 @@ export function TopBar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.18, ease: EASE }}
-            className="overflow-hidden border-t border-border lg:hidden"
+            className="overflow-hidden border-t border-border bg-background shadow-float lg:hidden"
           >
             <div className="mx-auto max-w-[1280px] px-5 py-2 md:px-8">
               {anchors.map((anchor) => (

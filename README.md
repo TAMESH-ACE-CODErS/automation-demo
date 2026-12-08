@@ -31,6 +31,7 @@ npm run assets     # regenerate favicon, OG image and page visuals
 |-------|------|---------------|
 | `/` | Home | Hero, three KPIs, the handoff problem, module links |
 | `/workflow` | Workflow | Interactive Order → Stock → Invoice → Settlement stages with automated vs. review detail |
+| `/automations` | Automations | Four toggleable rules with animated run bars and live queue/hours totals |
 | `/ledger` | Ledger | Full ledger CRUD (create, edit, delete), exception inspector, live totals, dynamic cash-leak map |
 | `/calculator` | Calculator | Reactive leak chart plus monthly cash surfaced, conversion lift and hours reclaimed |
 | `/contact` | Contact | Two hairline engagement rows, direct contact actions, WhatsApp brief previewer |

@@ -40,7 +40,33 @@ function Control({
         <span id={labelId} className="text-sm text-foreground/70">
           {label}
         </span>
-        <output className="font-mono text-sm text-ink tabular-nums">{display}</output>
+        <div className="flex items-baseline gap-1">
+          {display.startsWith('₹') ? (
+            <span className="text-sm text-foreground/60">₹</span>
+          ) : null}
+          <input
+            key={value}
+            type="number"
+            defaultValue={value}
+            min={min}
+            max={max}
+            step={step}
+            aria-label={display}
+            onBlur={(event) => {
+              const next = Number(event.target.value)
+              if (Number.isFinite(next)) {
+                onChange(Math.min(max, Math.max(min, Math.round(next))))
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') event.currentTarget.blur()
+            }}
+            className="w-20 border-b border-input bg-transparent py-0.5 text-right font-mono text-sm text-ink tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
+          {display.endsWith('%') ? (
+            <span className="text-sm text-foreground/60">%</span>
+          ) : null}
+        </div>
       </div>
       <Slider
         id={id}

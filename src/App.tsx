@@ -4,6 +4,7 @@ import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
 import { EASE } from './lib/motion'
 import { usePathname } from './lib/router'
+import { AutomationsPage } from './pages/AutomationsPage'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
@@ -14,6 +15,7 @@ import { LedgerProvider } from './state/LedgerProvider'
 const routes = {
   '/': HomePage,
   '/workflow': WorkflowPage,
+  '/automations': AutomationsPage,
   '/ledger': LedgerPage,
   '/calculator': CalculatorPage,
   '/contact': ContactPage,
@@ -22,6 +24,7 @@ const routes = {
 const titles: Record<string, string> = {
   '/': 'Relay — Order, Inquiry & Payment Reconciliation',
   '/workflow': 'Workflow — Relay',
+  '/automations': 'Automations — Relay',
   '/ledger': 'Ledger — Relay',
   '/calculator': 'Calculator — Relay',
   '/contact': 'Contact — Relay',

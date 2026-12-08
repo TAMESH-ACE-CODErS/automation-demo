@@ -2,13 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/router'
 import { BASE, EASE, staggerDelay } from '@/lib/motion'
+import { CountUp } from '../primitives/CountUp'
 import { HeroVisual } from './HeroVisual'
-
-const metrics = [
-  { value: '₹1.45L', suffix: '/ mo', label: 'Delayed or leaked dues surfaced' },
-  { value: '2.4x', suffix: '', label: 'Faster settlement cycle' },
-  { value: '99.4%', suffix: '', label: 'Ledger match rate' },
-]
 
 export function Hero() {
   const reduceMotion = useReducedMotion()
@@ -56,24 +51,15 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="mt-12 grid grid-cols-1 divide-y divide-border border-y border-border md:mt-16 md:grid-cols-3 md:divide-x md:divide-y-0"
+        <motion.p
+          className="mt-10 max-w-3xl border-t border-border pt-6 text-base leading-relaxed text-foreground/70 md:text-lg"
           {...rise(2)}
         >
-          {metrics.map((metric) => (
-            <div key={metric.label} className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
-              <div className="flex items-baseline gap-2">
-                <span className="text-2xl tracking-tight text-ink tabular-nums md:text-3xl">
-                  {metric.value}
-                </span>
-                {metric.suffix ? (
-                  <span className="text-sm text-foreground/70">{metric.suffix}</span>
-                ) : null}
-              </div>
-              <div className="mt-2 text-sm text-foreground/70">{metric.label}</div>
-            </div>
-          ))}
-        </motion.div>
+          Teams surface <CountUp to={1.45} format={(value) => `₹${value.toFixed(2)}L`} /> a month in
+          delayed dues, settle <CountUp to={2.4} format={(value) => `${value.toFixed(1)}x`} />{' '}
+          faster, and keep <CountUp to={99.4} format={(value) => `${value.toFixed(1)}%`} /> of orders
+          matched to their invoices.
+        </motion.p>
       </div>
     </section>
   )

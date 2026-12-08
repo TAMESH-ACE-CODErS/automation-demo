@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 
 const anchors = [
   { label: 'Workflow', to: '/workflow' },
+  { label: 'Automations', to: '/automations' },
   { label: 'Ledger', to: '/ledger' },
   { label: 'Calculator', to: '/calculator' },
   { label: 'Contact', to: '/contact' },

@@ -9,6 +9,7 @@ const columns = [
       { label: 'Live ledger', to: '/ledger' },
       { label: 'Profit simulator', to: '/calculator' },
       { label: 'Workflow', to: '/workflow' },
+      { label: 'Automations', to: '/automations' },
       { label: 'Scope', to: '/contact' },
     ],
   },

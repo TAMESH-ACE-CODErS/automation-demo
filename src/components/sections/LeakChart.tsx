@@ -58,7 +58,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 y1={y}
                 x2={plot.x + plot.w}
                 y2={y}
-                stroke="#E8E5DE"
+                stroke="#E5DFD3"
                 strokeWidth="1"
               />
               <text
@@ -66,7 +66,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 y={y - 6}
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="10"
-                fill="#222426"
+                fill="#1E1B18"
                 opacity="0.45"
               >
                 {formatCompactINR(max * tick)}
@@ -107,7 +107,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
               <motion.rect
                 x={x}
                 width={barWidth}
-                fill="#1E5A48"
+                fill="#8A6A2F"
                 initial={false}
                 animate={{
                   y: baseY - recoveredHeight,
@@ -119,7 +119,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
               <motion.rect
                 x={x}
                 width={barWidth}
-                fill="#222426"
+                fill="#1E1B18"
                 initial={false}
                 animate={{
                   y: baseY - recoveredHeight - atRiskHeight,
@@ -134,7 +134,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                   y1={baseY}
                   x2={x + barWidth + 4}
                   y2={baseY}
-                  stroke="#1E5A48"
+                  stroke="#8A6A2F"
                   strokeWidth="1.5"
                 />
               ) : null}
@@ -144,7 +144,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 textAnchor="middle"
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="10"
-                fill="#222426"
+                fill="#1E1B18"
                 opacity={isActive ? 1 : 0.4}
               >
                 M{month.index + 1}
@@ -158,7 +158,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
           y1={baseY}
           x2={plot.x + plot.w}
           y2={baseY}
-          stroke="#222426"
+          stroke="#1E1B18"
           opacity="0.25"
         />
       </svg>

@@ -220,7 +220,7 @@ export function Workbench() {
                       }}
                       className={cn(
                         'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                        isSelected && 'shadow-[inset_2px_0_0_#1E5A48]',
+                        isSelected && 'shadow-[inset_2px_0_0_#8A6A2F]',
                       )}
                     >
                       <TableCell className="font-mono text-xs text-foreground/60">

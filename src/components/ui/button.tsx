@@ -10,12 +10,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'border-primary-border bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(25,27,29,0.16)] hover:bg-primary-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_rgba(25,27,29,0.16)]',
+          'border-primary-border bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(20,18,16,0.16)] hover:bg-primary-hover hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_6px_rgba(20,18,16,0.16)]',
         secondary: 'border-input bg-muted text-foreground hover:bg-secondary-hover',
         outline:
           'border-input bg-background text-foreground hover:border-accent hover:bg-muted',
         accent:
-          'border-accent bg-accent text-accent-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_2px_rgba(30,90,72,0.2)] hover:bg-accent/90 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_6px_rgba(30,90,72,0.24)]',
+          'border-accent bg-accent text-accent-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_2px_rgba(138,106,47,0.2)] hover:bg-accent/90 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_6px_rgba(138,106,47,0.24)]',
         destructive:
           'border-destructive bg-destructive text-destructive-foreground hover:bg-destructive/90',
         ghost: 'border-transparent bg-transparent text-foreground shadow-none hover:bg-muted hover:text-accent',

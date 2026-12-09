@@ -79,13 +79,13 @@ src/
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--background` | `#FAF9F6` | Warm paper canvas |
-| `--muted` / `--border` | `#F0EEE9` / `#E8E5DE` | Subtle surfaces, 1px rules |
-| `--input` | `#D8D4CB` | Crisper control borders |
-| `--foreground` | `#222426` | Primary text |
-| `--primary` | `#17191B` | Primary actions |
+| `--background` | `#FAF8F3` | Warm paper canvas |
+| `--muted` / `--border` | `#F0EEE9` / `#E5DFD3` | Subtle surfaces, 1px rules |
+| `--input` | `#D6CFC0` | Crisper control borders |
+| `--foreground` | `#1E1B18` | Primary text |
+| `--primary` | `#141210` | Primary actions |
 | `--primary-hover` / `--primary-border` | `#2A2D30` / `#0A0B0C` | Button hover and edge |
-| `--accent` | `#1E5A48` | Active states, indicators, focus |
+| `--accent` | `#8A6A2F` | Active states, indicators, focus |
 
 Typography uses exactly two families: Archivo for headings and Inter for content, with `tabular-nums` for currency and percentages.
 

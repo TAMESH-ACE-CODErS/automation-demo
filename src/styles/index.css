@@ -94,8 +94,13 @@ select option {
 @media (prefers-reduced-motion: no-preference) {
   .relay-sweep {
     animation: relay-sweep 9s linear infinite;
+    animation-play-state: paused;
     transform-box: fill-box;
     transform-origin: center;
+  }
+
+  .group:hover .relay-sweep {
+    animation-play-state: running;
   }
 }
 

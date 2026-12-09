@@ -40,19 +40,13 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.div className="relative lg:col-span-5" {...rise(1)}>
-            <div
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(30,90,72,0.10),transparent_70%)]"
-              aria-hidden="true"
-            />
-            <div className="overflow-hidden rounded-lg border border-border bg-card shadow-image">
-              <HeroVisual />
-            </div>
+          <motion.div className="lg:col-span-5" {...rise(1)}>
+            <HeroVisual />
           </motion.div>
         </div>
 
         <motion.p
-          className="mt-10 max-w-3xl border-t border-border pt-6 text-base leading-relaxed text-foreground/70 md:text-lg"
+          className="mt-12 max-w-3xl text-base leading-relaxed text-foreground/70 md:text-lg"
           {...rise(2)}
         >
           Teams surface <CountUp to={1.45} format={(value) => `₹${value.toFixed(2)}L`} /> a month in

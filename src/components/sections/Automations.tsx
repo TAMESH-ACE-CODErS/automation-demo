@@ -37,18 +37,44 @@ const rules = [
   },
 ]
 
+interface RuleConfig {
+  enabled: boolean
+  runs: number
+}
+
+const defaultConfig = (): Record<string, RuleConfig> =>
+  Object.fromEntries(rules.map((rule) => [rule.id, { enabled: true, runs: rule.runs }]))
+
 export function Automations() {
-  const [enabled, setEnabled] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(rules.map((rule) => [rule.id, true])),
+  const [config, setConfig] = useState<Record<string, RuleConfig>>(defaultConfig)
+
+  const activeRules = rules.filter((rule) => config[rule.id].enabled)
+  const runs = useAnimatedNumber(
+    activeRules.reduce((sum, rule) => sum + config[rule.id].runs, 0),
+  )
+  const hours = useAnimatedNumber(
+    activeRules.reduce(
+      (sum, rule) => sum + rule.hours * (config[rule.id].runs / rule.runs),
+      0,
+    ),
+  )
+  const maxRuns = Math.max(...rules.map((rule) => config[rule.id].runs), 1)
+  const isDefault = rules.every(
+    (rule) => config[rule.id].enabled && config[rule.id].runs === rule.runs,
   )
 
-  const activeRules = rules.filter((rule) => enabled[rule.id])
-  const runs = useAnimatedNumber(activeRules.reduce((sum, rule) => sum + rule.runs, 0))
-  const hours = useAnimatedNumber(activeRules.reduce((sum, rule) => sum + rule.hours, 0))
-  const maxRuns = Math.max(...rules.map((rule) => rule.runs))
-
   function toggle(id: string) {
-    setEnabled((previous) => ({ ...previous, [id]: !previous[id] }))
+    setConfig((previous) => ({
+      ...previous,
+      [id]: { ...previous[id], enabled: !previous[id].enabled },
+    }))
+  }
+
+  function setRuns(id: string, value: number) {
+    setConfig((previous) => ({
+      ...previous,
+      [id]: { ...previous[id], runs: Math.max(0, Math.round(value)) },
+    }))
   }
 
   return (
@@ -58,8 +84,8 @@ export function Automations() {
           Automations that keep cash moving.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
-          Four rules run the order-to-payment path. Pause one and the queue, the run volume and the
-          hours change immediately.
+          Four rules run the order-to-payment path. Pause one, or type a new monthly run count,
+          and the queue, the bars and the hours change immediately.
         </p>
       </div>
 
@@ -67,7 +93,8 @@ export function Automations() {
         <div className="lg:col-span-7">
           <div className="border-t border-border">
             {rules.map((rule) => {
-              const isOn = enabled[rule.id]
+              const ruleConfig = config[rule.id]
+              const isOn = ruleConfig.enabled
               return (
                 <div key={rule.id} className="border-b border-border py-4">
                   <div className="flex items-start justify-between gap-4">
@@ -103,13 +130,26 @@ export function Automations() {
                       <motion.div
                         className={cn('h-full', isOn ? 'bg-accent' : 'bg-foreground/30')}
                         initial={false}
-                        animate={{ width: `${isOn ? (rule.runs / maxRuns) * 100 : 0}%` }}
+                        animate={{ width: `${isOn ? (ruleConfig.runs / maxRuns) * 100 : 0}%` }}
                         transition={{ duration: 0.25, ease: EASE }}
                       />
                     </div>
-                    <span className="w-24 text-right font-mono text-xs text-foreground/60 tabular-nums">
-                      {rule.runs} runs / mo
-                    </span>
+                    <input
+                      key={ruleConfig.runs}
+                      type="number"
+                      min={0}
+                      defaultValue={ruleConfig.runs}
+                      aria-label={`Runs per month for ${rule.name}`}
+                      onBlur={(event) => {
+                        const next = Number(event.target.value)
+                        if (Number.isFinite(next)) setRuns(rule.id, next)
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') event.currentTarget.blur()
+                      }}
+                      className="w-16 border-b border-input bg-transparent py-0.5 text-right font-mono text-xs text-ink tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    />
+                    <span className="w-16 text-right text-xs text-foreground/60">runs / mo</span>
                   </div>
                 </div>
               )
@@ -142,9 +182,19 @@ export function Automations() {
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-foreground/60">
-            Indicative volume from the demo ledger. Toggling a rule updates the queue and the hours
-            immediately.
+            Indicative volume from the demo ledger. Toggling a rule or editing its run count
+            updates the queue and the hours immediately.
           </p>
+
+          {!isDefault ? (
+            <button
+              type="button"
+              onClick={() => setConfig(defaultConfig())}
+              className="mt-3 text-xs text-foreground/60 transition-colors duration-150 hover:text-accent"
+            >
+              Reset to defaults
+            </button>
+          ) : null}
         </div>
       </div>
     </Section>

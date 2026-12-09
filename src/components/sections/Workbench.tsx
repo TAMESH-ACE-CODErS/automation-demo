@@ -27,11 +27,11 @@ const filters: Array<{ id: LedgerFilter; label: string }> = [
   { id: 'settled', label: 'Settled' },
 ]
 
-const statusMeta: Record<LedgerStatus, { label: string; dot: string }> = {
-  settled: { label: 'Settled', dot: 'bg-foreground/30' },
-  review: { label: 'Needs review', dot: 'bg-accent' },
-  overdue: { label: 'Overdue', dot: 'bg-accent' },
-  awaiting: { label: 'Reminder sent', dot: 'bg-foreground/40' },
+const statusMeta: Record<LedgerStatus, { label: string; dot: string; text: string }> = {
+  settled: { label: 'Settled', dot: 'bg-success', text: 'text-success' },
+  review: { label: 'Needs review', dot: 'bg-warning', text: 'text-warning' },
+  overdue: { label: 'Overdue', dot: 'bg-destructive', text: 'text-destructive' },
+  awaiting: { label: 'Reminder sent', dot: 'bg-warning', text: 'text-warning' },
 }
 
 const statusOptions: Array<{ value: LedgerStatus; label: string }> = [
@@ -64,7 +64,7 @@ type EditorState = { mode: 'create' } | { mode: 'edit'; id: string } | null
 function StatusBadge({ status }: { status: LedgerStatus }) {
   const meta = statusMeta[status]
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-foreground/70">
+    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap text-xs', meta.text)}>
       <span className={cn('h-1.5 w-1.5 rounded-full', meta.dot)} aria-hidden="true" />
       {meta.label}
     </span>
@@ -169,7 +169,7 @@ export function Workbench() {
                     <motion.span
                       layoutId="ledger-filter"
                       className="absolute inset-0 rounded-md bg-background shadow-hairline"
-                      transition={{ duration: FAST, ease: EASE }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                       aria-hidden="true"
                     />
                   ) : null}

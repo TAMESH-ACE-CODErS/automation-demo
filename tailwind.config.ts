@@ -26,6 +26,8 @@ export default {
           foreground: 'rgb(var(--muted-foreground) / <alpha-value>)',
         },
         highlight: 'rgb(var(--highlight) / <alpha-value>)',
+        success: 'rgb(var(--success) / <alpha-value>)',
+        warning: 'rgb(var(--warning) / <alpha-value>)',
         accent: {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           foreground: 'rgb(var(--accent-foreground) / <alpha-value>)',

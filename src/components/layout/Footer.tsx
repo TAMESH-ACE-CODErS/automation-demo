@@ -93,12 +93,9 @@ export function Footer() {
             <span>© 2026 Relay</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
             <span>All systems operational</span>
           </div>
-          <Link to="/" className="transition-colors duration-150 hover:text-accent">
-            Back to top ↑
-          </Link>
         </div>
       </div>
     </footer>

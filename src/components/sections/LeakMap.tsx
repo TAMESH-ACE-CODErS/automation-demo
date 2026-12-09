@@ -7,21 +7,35 @@ import { useLedger } from '@/state/LedgerProvider'
 import type { LedgerStatus } from '@/types/relay'
 
 const statusMeta: Record<LedgerStatus, { label: string; bar: string }> = {
-  overdue: { label: 'Overdue', bar: 'bg-accent' },
-  review: { label: 'Needs review', bar: 'bg-foreground' },
-  awaiting: { label: 'Awaiting payment', bar: 'bg-foreground/40' },
-  settled: { label: 'Settled', bar: 'bg-muted' },
+  overdue: { label: 'Overdue', bar: 'bg-destructive' },
+  review: { label: 'Needs review', bar: 'bg-warning' },
+  awaiting: { label: 'Awaiting payment', bar: 'bg-warning/50' },
+  settled: { label: 'Settled', bar: 'bg-success' },
 }
 
 const shareOrder: LedgerStatus[] = ['overdue', 'awaiting', 'review']
 
+const statusRank: Record<LedgerStatus, number> = {
+  overdue: 0,
+  awaiting: 1,
+  review: 2,
+  settled: 3,
+}
+
+type SortMode = 'value' | 'status'
+
 export function LeakMap() {
   const { records, selectedId, dispatch } = useLedger()
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [sort, setSort] = useState<SortMode>('value')
 
   const open = records
     .filter((record) => record.status !== 'settled')
-    .sort((a, b) => b.amount - a.amount)
+    .sort((a, b) =>
+      sort === 'value'
+        ? b.amount - a.amount
+        : statusRank[a.status] - statusRank[b.status] || b.amount - a.amount,
+    )
   const max = Math.max(...open.map((record) => record.amount), 1)
   const openValue = open.reduce((sum, record) => sum + record.amount, 0)
   const overdueValue = open
@@ -46,9 +60,35 @@ export function LeakMap() {
     <div id="leak-map" className="mt-10 border-t border-border pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-lg tracking-tight text-ink">Where cash is stuck.</h3>
-        <p className="font-mono text-sm text-foreground/60 tabular-nums">
-          {formatINR(openValue)} open · {formatINR(overdueValue)} overdue
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-0.5 rounded-md bg-muted p-0.5 text-xs">
+            {(['value', 'status'] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={sort === option}
+                onClick={() => setSort(option)}
+                className={cn(
+                  'relative rounded px-2 py-1 capitalize transition-colors duration-150',
+                  sort === option ? 'text-ink' : 'text-foreground/60 hover:text-foreground',
+                )}
+              >
+                {sort === option ? (
+                  <motion.span
+                    layoutId="leak-sort"
+                    className="absolute inset-0 rounded bg-background shadow-hairline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className="relative z-10">{option}</span>
+              </button>
+            ))}
+          </div>
+          <p className="font-mono text-sm text-foreground/60 tabular-nums">
+            {formatINR(openValue)} open · {formatINR(overdueValue)} overdue
+          </p>
+        </div>
       </div>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/70">
         Every open record as a bar, sized by value. Approve, remind or settle a record and the map
@@ -93,8 +133,10 @@ export function LeakMap() {
 
       <div className="mt-4 border-y border-border">
         {open.map((record) => (
-          <button
+          <motion.button
             key={record.id}
+            layout
+            transition={{ layout: { duration: 0.25, ease: EASE } }}
             type="button"
             onClick={() => inspect(record.id)}
             onMouseEnter={() => setHoveredId(record.id)}
@@ -132,7 +174,7 @@ export function LeakMap() {
                 {statusMeta[record.status].label}
               </span>
             </span>
-          </button>
+          </motion.button>
         ))}
         {open.length === 0 ? (
           <p className="px-4 py-8 text-sm text-foreground/60">

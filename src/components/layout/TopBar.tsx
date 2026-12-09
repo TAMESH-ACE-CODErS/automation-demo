@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import { Link, usePathname } from '@/lib/router'
-import { EASE, FAST } from '@/lib/motion'
+import { EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { BrandMark } from '../primitives/BrandMark'
 import { Button } from '@/components/ui/button'
@@ -14,6 +14,8 @@ const anchors = [
   { label: 'Calculator', to: '/calculator' },
   { label: 'Contact', to: '/contact' },
 ]
+
+const spring = { type: 'spring', stiffness: 420, damping: 32 } as const
 
 export function TopBar() {
   const pathname = usePathname()
@@ -54,27 +56,24 @@ export function TopBar() {
                   <motion.span
                     layoutId="nav-hover"
                     className="absolute inset-0 rounded-md bg-highlight"
-                    transition={{ duration: FAST, ease: EASE }}
+                    transition={spring}
                     aria-hidden="true"
                   />
                 ) : null}
                 <span className="relative z-10">{anchor.label}</span>
-                {active ? (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-x-2.5 -bottom-px h-px bg-accent"
-                    transition={{ duration: FAST, ease: EASE }}
-                    aria-hidden="true"
-                  />
-                ) : null}
               </Link>
             )
           })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
-            <Link to="/ledger">Open ledger</Link>
+          <Button asChild variant="ghost" size="sm" className="group hidden md:inline-flex">
+            <Link to="/ledger" aria-label="Open ledger">
+              <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity] duration-200 group-hover:max-w-[90px] group-hover:opacity-100 group-focus-visible:max-w-[90px] group-focus-visible:opacity-100">
+                Open ledger
+              </span>
+            </Link>
           </Button>
           <Button asChild size="sm">
             <Link to="/contact">Request Walkthrough</Link>
@@ -87,7 +86,23 @@ export function TopBar() {
             aria-expanded={menuOpen}
             aria-label="Toggle navigation"
           >
-            {menuOpen ? <X strokeWidth={1.5} /> : <Menu strokeWidth={1.5} />}
+            <span className="relative block h-3 w-4" aria-hidden="true">
+              <motion.span
+                className="absolute left-0 top-0 block h-px w-4 bg-current"
+                animate={{ y: menuOpen ? 5.5 : 0, rotate: menuOpen ? 45 : 0 }}
+                transition={spring}
+              />
+              <motion.span
+                className="absolute left-0 top-[5.5px] block h-px w-4 bg-current"
+                animate={{ opacity: menuOpen ? 0 : 1 }}
+                transition={{ duration: 0.12 }}
+              />
+              <motion.span
+                className="absolute left-0 top-[11px] block h-px w-4 bg-current"
+                animate={{ y: menuOpen ? -5.5 : 0, rotate: menuOpen ? -45 : 0 }}
+                transition={spring}
+              />
+            </span>
           </Button>
         </div>
       </div>

@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
-import { EASE } from './lib/motion'
 import { usePathname } from './lib/router'
 import { AutomationsPage } from './pages/AutomationsPage'
 import { CalculatorPage } from './pages/CalculatorPage'
@@ -30,11 +29,17 @@ const titles: Record<string, string> = {
   '/contact': 'Contact — Relay',
 }
 
+const routeOrder = ['/', '/workflow', '/automations', '/ledger', '/calculator', '/contact']
+
 export default function App() {
   const pathname = usePathname()
   const Page = routes[pathname as keyof typeof routes] ?? HomePage
+  const previousPath = useRef(pathname)
+  const direction =
+    routeOrder.indexOf(pathname) >= routeOrder.indexOf(previousPath.current) ? 1 : -1
 
   useEffect(() => {
+    previousPath.current = pathname
     document.title = titles[pathname] ?? titles['/']
   }, [pathname])
 
@@ -44,9 +49,9 @@ export default function App() {
         <TopBar />
         <motion.main
           key={pathname}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: EASE }}
+          initial={{ opacity: 0, x: direction * 14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 34 }}
         >
           <Page />
         </motion.main>

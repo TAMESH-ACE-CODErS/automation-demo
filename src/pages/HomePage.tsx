@@ -32,25 +32,23 @@ export function HomePage() {
       <Context />
       <section className="border-t border-rule">
         <div className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-16">
-          <div className="grid divide-y divide-border border-y border-border lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="divide-y divide-border">
             {modules.map((module) => (
               <Link
                 key={module.to}
                 to={module.to}
-                className="group py-6 transition-colors duration-150 hover:bg-muted/40 lg:px-6 lg:first:pl-0 lg:last:pr-0"
+                className="group grid gap-1 py-4 transition-colors duration-150 hover:bg-muted/40 sm:grid-cols-[160px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 sm:px-2"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-lg text-ink">{module.title}</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-foreground/40 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-accent"
-                  >
-                    →
-                  </span>
-                </div>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-foreground/70">
+                <span className="text-base text-ink">{module.title}</span>
+                <span className="max-w-xl text-sm leading-relaxed text-foreground/70">
                   {module.body}
-                </p>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="hidden text-foreground/40 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-accent sm:block"
+                >
+                  →
+                </span>
               </Link>
             ))}
           </div>

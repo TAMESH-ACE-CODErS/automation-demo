@@ -38,7 +38,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
         <span className="font-mono text-sm text-foreground tabular-nums">
           {formatINR(active.leaked)} leaked · {formatINR(active.recovered)} recovered
         </span>
-        <span className="font-mono text-sm text-accent tabular-nums">
+        <span className="font-mono text-sm text-primary tabular-nums">
           {formatINR(active.atRisk)} at risk
         </span>
       </div>

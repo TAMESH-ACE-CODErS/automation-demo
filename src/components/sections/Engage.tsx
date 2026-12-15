@@ -23,7 +23,7 @@ const businessTypes = [
 ]
 
 const fieldClass =
-  'w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-accent focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
+  'w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-primary focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
 
 const initialBrief: LeadBrief = {
   name: '',
@@ -156,7 +156,7 @@ export function Engage() {
                 className={fieldClass + ' mt-2 resize-none'}
               />
 
-              <div className="mt-5 border-l-2 border-accent bg-muted/20 px-3 py-2.5">
+              <div className="mt-5 border-l-2 border-primary bg-muted/20 px-3 py-2.5">
                 <p className="font-mono text-xs leading-relaxed text-foreground">
                   {buildBrief(brief)}
                 </p>

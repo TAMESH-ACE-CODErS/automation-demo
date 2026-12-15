@@ -51,7 +51,7 @@ interface LogEntry {
 function Readout({ label, body, accent }: { label: string; body: string; accent?: boolean }) {
   return (
     <div className="grid gap-1 py-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4">
-      <span className={accent ? 'text-sm text-accent' : 'text-sm text-foreground/60'}>{label}</span>
+      <span className={accent ? 'text-sm text-primary' : 'text-sm text-foreground/60'}>{label}</span>
       <p className="max-w-2xl text-sm leading-relaxed text-foreground">{body}</p>
     </div>
   )
@@ -137,7 +137,7 @@ export function Workflow() {
                   <div className="mt-5 flex items-center gap-3">
                     <div className="h-1 flex-1 bg-muted">
                       <motion.div
-                        className="h-full bg-accent"
+                        className="h-full bg-primary"
                         initial={reduceMotion ? false : { width: 0 }}
                         animate={{ width: `${stageMeta[stage.id].load}%` }}
                         transition={{ duration: 0.45, ease: EASE }}
@@ -167,7 +167,7 @@ export function Workflow() {
             </div>
             <div className="mt-2 h-1 w-full overflow-hidden bg-muted">
               <motion.div
-                className="h-full bg-accent"
+                className="h-full bg-primary"
                 initial={false}
                 animate={{ width: `${(doneCount / 4) * 100}%` }}
                 transition={{ duration: 0.3, ease: EASE }}
@@ -190,9 +190,9 @@ export function Workflow() {
                       className={cn(
                         'relative z-10 mt-0.5 flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tabular-nums transition-colors duration-150',
                         stageDone
-                          ? 'border-accent bg-accent text-accent-foreground'
+                          ? 'border-primary bg-primary text-primary-foreground'
                           : stageActive
-                            ? 'border-accent bg-background text-accent'
+                            ? 'border-primary bg-background text-primary'
                             : 'border-input bg-background text-foreground/40',
                       )}
                       aria-hidden="true"
@@ -267,7 +267,7 @@ export function Workflow() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="mt-2 text-xs text-foreground/60 transition-colors duration-150 hover:text-accent"
+                  className="mt-2 text-xs text-foreground/60 transition-colors duration-150 hover:text-primary"
                 >
                   Reset runner
                 </button>

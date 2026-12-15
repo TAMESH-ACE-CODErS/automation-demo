@@ -32,7 +32,7 @@ const columns = [
   },
 ]
 
-const linkClass = 'text-sm text-foreground/70 transition-colors duration-150 hover:text-accent'
+const linkClass = 'text-sm text-foreground/70 transition-colors duration-150 hover:text-primary'
 
 export function Footer() {
   return (

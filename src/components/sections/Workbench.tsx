@@ -57,7 +57,7 @@ const emptyDraft: LedgerRecordDraft = {
 }
 
 const fieldClass =
-  'w-full rounded-sm border border-input bg-background px-2.5 py-2 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-accent focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
+  'w-full rounded-sm border border-input bg-background px-2.5 py-2 text-sm text-foreground transition-colors duration-150 placeholder:text-foreground/30 hover:border-primary focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30'
 
 type EditorState = { mode: 'create' } | { mode: 'edit'; id: string } | null
 
@@ -389,7 +389,7 @@ export function Workbench() {
                 </div>
 
                 {selected.status !== 'settled' && selected.attentionReason ? (
-                  <div className="mt-5 border-l-2 border-accent bg-accent/5 px-4 py-3">
+                  <div className="mt-5 border-l-2 border-primary bg-primary/5 px-4 py-3">
                     <p className="text-sm leading-relaxed text-foreground">
                       {selected.attentionReason}
                     </p>
@@ -480,7 +480,7 @@ export function Workbench() {
                           <span
                             className={
                               entry.channel === 'WHATSAPP' || entry.channel === 'UPI'
-                                ? 'text-accent'
+                                ? 'text-primary'
                                 : 'text-foreground'
                             }
                           >

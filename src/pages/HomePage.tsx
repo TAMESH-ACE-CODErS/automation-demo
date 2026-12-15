@@ -45,7 +45,7 @@ export function HomePage() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="hidden text-foreground/40 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-accent sm:block"
+                  className="hidden text-foreground/40 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-primary sm:block"
                 >
                   →
                 </span>

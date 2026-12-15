@@ -121,7 +121,7 @@ function RuleRow({
           onClick={onToggle}
           className={cn(
             'relative mt-0.5 flex h-[18px] w-8 shrink-0 items-center rounded-full p-0.5 transition-colors duration-150',
-            isOn ? 'bg-accent' : 'bg-input',
+            isOn ? 'bg-primary' : 'bg-input',
           )}
         >
           <motion.span
@@ -135,7 +135,7 @@ function RuleRow({
       <div className="mt-3 flex items-center gap-3 pl-6">
         <div className="h-1.5 flex-1 bg-muted">
           <motion.div
-            className={cn('h-full', isOn ? 'bg-accent' : 'bg-foreground/30')}
+            className={cn('h-full', isOn ? 'bg-primary' : 'bg-foreground/30')}
             initial={false}
             animate={{ width: `${isOn ? (config.runs / Math.max(maxRuns, 1)) * 100 : 0}%` }}
             transition={{ duration: 0.25, ease: EASE }}
@@ -154,7 +154,7 @@ function RuleRow({
           onKeyDown={(event) => {
             if (event.key === 'Enter') event.currentTarget.blur()
           }}
-          className="w-16 border-b border-input bg-transparent py-0.5 text-right font-mono text-xs text-foreground tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="w-16 border-b border-input bg-transparent py-0.5 text-right font-mono text-xs text-foreground tabular-nums transition-colors duration-150 hover:border-primary focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <span className="w-16 text-right text-xs text-foreground/60">runs / mo</span>
       </div>
@@ -330,7 +330,7 @@ export function Automations() {
             <button
               type="button"
               onClick={reset}
-              className="mt-3 text-xs text-foreground/60 transition-colors duration-150 hover:text-accent"
+              className="mt-3 text-xs text-foreground/60 transition-colors duration-150 hover:text-primary"
             >
               Reset to defaults
             </button>
@@ -357,7 +357,7 @@ export function Automations() {
               Undo
             </button>
             <motion.span
-              className="absolute bottom-0 left-0 h-px bg-accent"
+              className="absolute bottom-0 left-0 h-px bg-primary"
               initial={{ width: '100%' }}
               animate={{ width: 0 }}
               transition={{ duration: 6, ease: 'linear' }}

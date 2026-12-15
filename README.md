@@ -7,11 +7,11 @@ A light-mode, multi-page concept demo for **Relay · Systems & Workflow Engineer
 ## Stack
 
 - React 18 + Vite + TypeScript
-- Tailwind CSS v3 with semantic design tokens
+- Tailwind CSS v4 (`@tailwindcss/vite`) with OKLCH semantic tokens
 - shadcn/ui primitives (hand-authored): Button, Badge, Tabs, Card, Table, Slider, Separator
 - Radix UI (Tabs, Slider, Slot)
 - Framer Motion, restrained micro-transitions only
-- Archivo (headings) + Inter (content) via Fontsource
+- Geist + Geist Mono via Fontsource
 - lucide-react at `1.5px` stroke width
 - No backend: the interactive ledger runs entirely in the browser
 
@@ -79,15 +79,16 @@ src/
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--background` | `#FAF8F3` | Warm paper canvas |
-| `--muted` / `--border` | `#F0EEE9` / `#E5DFD3` | Subtle surfaces, 1px rules |
-| `--input` | `#D6CFC0` | Crisper control borders |
-| `--foreground` | `#1E1B18` | Primary text |
-| `--primary` | `#141210` | Primary actions |
-| `--primary-hover` / `--primary-border` | `#2A2D30` / `#0A0B0C` | Button hover and edge |
-| `--accent` | `#8A6A2F` | Active states, indicators, focus |
+| `--background` | `oklch(0.99 0 0)` | Canvas |
+| `--muted` / `--border` | `oklch(0.97 0 0)` / `oklch(0.92 0 0)` | Subtle surfaces, 1px rules |
+| `--input` | `oklch(0.94 0 0)` | Control borders |
+| `--foreground` | `oklch(0 0 0)` | Primary text |
+| `--primary` | `oklch(0 0 0)` | Primary actions |
+| `--accent` | `oklch(0.94 0 0)` | Hover surfaces, active pills |
+| `--chart-1` | `oklch(0.81 0.17 75.35)` | Profit / recovered-cash highlights |
+| `--success` / `--warning` | `oklch(0.52 0.09 155)` / `oklch(0.62 0.13 80)` | Settled / in-progress status |
 
-Typography uses exactly two families: Archivo for headings and Inter for content, with `tabular-nums` for currency and percentages.
+Typography uses exactly two families: Geist for headings and content, Geist Mono for figures, with `tabular-nums` for currency and percentages.
 
 ## Privacy
 

@@ -17,7 +17,7 @@ function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement
 function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('text-base font-medium leading-tight tracking-tight text-ink', className)}
+      className={cn('text-base font-medium leading-tight tracking-tight text-foreground', className)}
       {...props}
     />
   )

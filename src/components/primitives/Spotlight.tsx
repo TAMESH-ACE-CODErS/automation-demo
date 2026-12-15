@@ -10,7 +10,7 @@ interface SpotlightProps {
 export function Spotlight({ children, className }: SpotlightProps) {
   const x = useMotionValue(-400)
   const y = useMotionValue(-400)
-  const background = useMotionTemplate`radial-gradient(480px circle at ${x}px ${y}px, rgba(138,106,47,0.10), transparent 65%)`
+  const background = useMotionTemplate`radial-gradient(520px circle at ${x}px ${y}px, rgba(0,0,0,0.045), transparent 68%)`
 
   return (
     <div

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
+import { CursorGlow } from './components/primitives/CursorGlow'
 import { usePathname } from './lib/router'
 import { AutomationsPage } from './pages/AutomationsPage'
 import { CalculatorPage } from './pages/CalculatorPage'
@@ -45,7 +46,8 @@ export default function App() {
 
   return (
     <LedgerProvider>
-      <div id="top">
+      <div id="top" className="relative min-h-screen bg-background">
+        <CursorGlow />
         <TopBar />
         <motion.main
           key={pathname}

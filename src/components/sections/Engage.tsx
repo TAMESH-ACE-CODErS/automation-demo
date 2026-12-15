@@ -53,7 +53,7 @@ export function Engage() {
   return (
     <Section id="scope">
       <div className="max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">Work together.</h2>
+        <h2 className="text-3xl tracking-tight text-foreground md:text-4xl">Work together.</h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
           Two ways in, both scoped plainly. You talk to the engineers who design, build and deploy
           the system.
@@ -69,7 +69,7 @@ export function Engage() {
                 className="grid gap-4 border-b border-border py-6 transition-colors duration-150 hover:bg-muted/40 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-8"
               >
                 <div>
-                  <h3 className="text-lg leading-tight tracking-tight text-ink">{tier.name}</h3>
+                  <h3 className="text-lg leading-tight tracking-tight text-foreground">{tier.name}</h3>
                   <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
                     {tier.price}
                   </div>

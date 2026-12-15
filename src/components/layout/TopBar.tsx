@@ -30,8 +30,8 @@ export function TopBar() {
           onClick={() => setMenuOpen(false)}
           className="group flex min-w-0 items-center gap-2.5"
         >
-          <BrandMark className="h-5 w-5 shrink-0 text-graphite" />
-          <span className="shrink-0 font-display text-[0.95rem] tracking-tight text-ink">Relay</span>
+          <BrandMark className="h-5 w-5 shrink-0 text-foreground" />
+          <span className="shrink-0 font-display text-[0.95rem] tracking-tight text-foreground">Relay</span>
         </Link>
 
         <nav
@@ -49,7 +49,7 @@ export function TopBar() {
                 onMouseEnter={() => setHovered(anchor.to)}
                 className={cn(
                   'relative rounded-md px-2.5 py-1.5 text-sm transition-colors duration-150 active:translate-y-px',
-                  active ? 'font-medium text-ink' : 'text-foreground/60 hover:text-foreground',
+                  active ? 'font-medium text-foreground' : 'text-foreground/60 hover:text-foreground',
                 )}
               >
                 {hovered === anchor.to ? (
@@ -126,7 +126,7 @@ export function TopBar() {
                   onClick={() => setMenuOpen(false)}
                   className={cn(
                     'block border-b border-border py-2.5 text-sm last:border-b-0',
-                    pathname === anchor.to ? 'text-ink' : 'text-foreground/70',
+                    pathname === anchor.to ? 'text-foreground' : 'text-foreground/70',
                   )}
                 >
                   {anchor.label}

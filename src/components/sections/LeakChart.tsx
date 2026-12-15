@@ -35,7 +35,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
         <span className="text-sm text-foreground/70">Month {activeIndex + 1} exposure</span>
-        <span className="font-mono text-sm text-ink tabular-nums">
+        <span className="font-mono text-sm text-foreground tabular-nums">
           {formatINR(active.leaked)} leaked · {formatINR(active.recovered)} recovered
         </span>
         <span className="font-mono text-sm text-accent tabular-nums">
@@ -58,7 +58,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 y1={y}
                 x2={plot.x + plot.w}
                 y2={y}
-                stroke="#E5DFD3"
+                stroke="#EAEAEA"
                 strokeWidth="1"
               />
               <text
@@ -66,7 +66,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 y={y - 6}
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="10"
-                fill="#1E1B18"
+                fill="#525252"
                 opacity="0.45"
               >
                 {formatCompactINR(max * tick)}
@@ -107,7 +107,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
               <motion.rect
                 x={x}
                 width={barWidth}
-                fill="#8A6A2F"
+                fill="#171717"
                 initial={false}
                 animate={{
                   y: baseY - recoveredHeight,
@@ -119,7 +119,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
               <motion.rect
                 x={x}
                 width={barWidth}
-                fill="#1E1B18"
+                fill="#525252"
                 initial={false}
                 animate={{
                   y: baseY - recoveredHeight - atRiskHeight,
@@ -134,7 +134,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                   y1={baseY}
                   x2={x + barWidth + 4}
                   y2={baseY}
-                  stroke="#8A6A2F"
+                  stroke="#171717"
                   strokeWidth="1.5"
                 />
               ) : null}
@@ -144,7 +144,7 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
                 textAnchor="middle"
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="10"
-                fill="#1E1B18"
+                fill="#525252"
                 opacity={isActive ? 1 : 0.4}
               >
                 M{month.index + 1}
@@ -158,17 +158,17 @@ export function LeakChart({ leakedValue, cashSurfaced }: LeakChartProps) {
           y1={baseY}
           x2={plot.x + plot.w}
           y2={baseY}
-          stroke="#1E1B18"
+          stroke="#A3A3A3"
           opacity="0.25"
         />
       </svg>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-foreground/70">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-accent" aria-hidden="true" /> Recovered
+          <span className="h-2 w-2 bg-foreground" aria-hidden="true" /> Recovered
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-foreground/40" aria-hidden="true" /> At risk
+          <span className="h-2 w-2 bg-foreground/20" aria-hidden="true" /> At risk
         </span>
         <span>Tap or focus a month to inspect it.</span>
       </div>

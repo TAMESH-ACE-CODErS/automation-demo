@@ -2,7 +2,6 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import '@fontsource-variable/inter'
-import '@fontsource-variable/archivo'
 import './styles/index.css'
 import App from './App'
 

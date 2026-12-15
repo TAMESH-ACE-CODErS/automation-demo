@@ -66,7 +66,7 @@ export function HeroVisual() {
               key={node.id}
               d={`M${hub.x} ${hub.y} L${cx} ${cy}`}
               fill="none"
-              stroke={isActive ? '#8A6A2F' : '#E5DFD3'}
+              stroke={isActive ? '#171717' : '#E5E5E5'}
               strokeWidth={isActive ? 1.5 : 1}
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -75,13 +75,13 @@ export function HeroVisual() {
           )
         })}
 
-        <circle cx={hub.x} cy={hub.y} r="46" fill="#FAF8F3" />
+        <circle cx={hub.x} cy={hub.y} r="46" fill="#FCFCFC" />
         <motion.circle
           cx={hub.x}
           cy={hub.y}
           r="40"
           fill="none"
-          stroke="#8A6A2F"
+          stroke="#171717"
           strokeWidth="1"
           animate={reduceMotion ? undefined : { opacity: [0.35, 1, 0.35] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
@@ -92,11 +92,11 @@ export function HeroVisual() {
           width="26"
           height="26"
           fill="none"
-          stroke="#141210"
+          stroke="#0A0A0A"
           strokeWidth="1.5"
         />
-        <circle cx={hub.x} cy={hub.y} r="8" fill="none" stroke="#141210" strokeWidth="1.5" />
-        <circle cx={hub.x} cy={hub.y} r="2.5" fill="#8A6A2F" />
+        <circle cx={hub.x} cy={hub.y} r="8" fill="none" stroke="#0A0A0A" strokeWidth="1.5" />
+        <circle cx={hub.x} cy={hub.y} r="2.5" fill="#171717" />
 
         {nodes.map((node) => {
           const isActive = node.id === active
@@ -124,7 +124,7 @@ export function HeroVisual() {
                 height={box.h}
                 rx="4"
                 fill="#FFFFFF"
-                stroke={isActive ? '#8A6A2F' : '#E5DFD3'}
+                stroke={isActive ? '#171717' : '#E5E5E5'}
                 strokeWidth={isActive ? 1.5 : 1}
                 className="transition-colors duration-150"
               />
@@ -133,7 +133,7 @@ export function HeroVisual() {
                 y={node.y + 24}
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="12"
-                fill="#141210"
+                fill="#0A0A0A"
               >
                 {node.label}
               </text>
@@ -142,17 +142,17 @@ export function HeroVisual() {
                 y={node.y + 40}
                 fontFamily="Inter Variable, sans-serif"
                 fontSize="10"
-                fill="#1E1B18"
+                fill="#525252"
                 opacity="0.55"
               >
                 {node.metric}
               </text>
-              <rect x={node.x + 14} y={node.y + 50} width={box.w - 28} height="3" fill="#F0EEE9" />
+              <rect x={node.x + 14} y={node.y + 50} width={box.w - 28} height="3" fill="#F2F2F2" />
               <motion.rect
                 x={node.x + 14}
                 y={node.y + 50}
                 height="3"
-                fill={isActive ? '#8A6A2F' : '#1E1B18'}
+                fill={isActive ? '#171717' : '#A3A3A3'}
                 initial={reduceMotion ? false : { width: 0 }}
                 animate={{ width: ((box.w - 28) * node.value) / 100 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.2 }}
@@ -165,7 +165,7 @@ export function HeroVisual() {
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border px-3 py-2.5">
         <span className="text-xs text-foreground/60">{activeNode.label}</span>
-        <span className="font-mono text-xs text-ink tabular-nums">{activeNode.detail}</span>
+        <span className="font-mono text-xs text-foreground tabular-nums">{activeNode.detail}</span>
       </div>
     </div>
   )

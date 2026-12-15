@@ -100,7 +100,7 @@ function RuleRow({
               type="button"
               onClick={onExpand}
               aria-expanded={expanded}
-              className="flex items-center gap-1.5 text-left text-sm text-ink"
+              className="flex items-center gap-1.5 text-left text-sm text-foreground"
             >
               {rule.name}
               <motion.span
@@ -154,7 +154,7 @@ function RuleRow({
           onKeyDown={(event) => {
             if (event.key === 'Enter') event.currentTarget.blur()
           }}
-          className="w-16 border-b border-input bg-transparent py-0.5 text-right font-mono text-xs text-ink tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="w-16 border-b border-input bg-transparent py-0.5 text-right font-mono text-xs text-foreground tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <span className="w-16 text-right text-xs text-foreground/60">runs / mo</span>
       </div>
@@ -172,19 +172,19 @@ function RuleRow({
             <div className="ml-6 mt-3 grid grid-cols-3 gap-3 border-t border-border pt-3">
               <div>
                 <span className="text-xs text-foreground/50">Hours / mo</span>
-                <div className="mt-1 font-mono text-sm text-ink tabular-nums">
+                <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
                   {hoursSaved.toFixed(1)}
                 </div>
               </div>
               <div>
                 <span className="text-xs text-foreground/50">Runs / mo</span>
-                <div className="mt-1 font-mono text-sm text-ink tabular-nums">
+                <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
                   {config.runs}
                 </div>
               </div>
               <div>
                 <span className="text-xs text-foreground/50">Share of queue</span>
-                <div className="mt-1 font-mono text-sm text-ink tabular-nums">
+                <div className="mt-1 font-mono text-sm text-foreground tabular-nums">
                   {share.toFixed(0)}%
                 </div>
               </div>
@@ -260,7 +260,7 @@ export function Automations() {
   return (
     <Section id="automations">
       <div className="max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">
+        <h2 className="text-3xl tracking-tight text-foreground md:text-4xl">
           Automations that keep cash moving.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
@@ -301,7 +301,7 @@ export function Automations() {
         <div className="lg:col-span-5 lg:border-l lg:border-border lg:pl-8">
           <span className="text-sm text-foreground/60">Active rules</span>
           <div className="mt-1 flex items-baseline justify-between gap-3">
-            <span className="font-mono text-2xl text-ink tabular-nums">
+            <span className="font-mono text-2xl text-foreground tabular-nums">
               {activeRules.length} / 4
             </span>
             <span className="text-sm text-foreground/60">running</span>
@@ -309,7 +309,7 @@ export function Automations() {
 
           <div className="mt-6 border-t border-border pt-4">
             <span className="text-sm text-foreground/60">Queue volume</span>
-            <div className="mt-1 font-mono text-2xl text-ink tabular-nums">
+            <div className="mt-1 font-mono text-2xl text-foreground tabular-nums">
               {formatNumber(Math.round(runs))}{' '}
               <span className="text-sm text-foreground/50">runs / mo</span>
             </div>
@@ -317,7 +317,7 @@ export function Automations() {
 
           <div className="mt-6 border-t border-border pt-4">
             <span className="text-sm text-foreground/60">Hours reclaimed</span>
-            <div className="mt-1 font-mono text-2xl text-ink tabular-nums">
+            <div className="mt-1 font-mono text-2xl text-foreground tabular-nums">
               {hours.toFixed(1)} <span className="text-sm text-foreground/50">hrs / mo</span>
             </div>
           </div>

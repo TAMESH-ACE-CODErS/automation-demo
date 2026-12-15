@@ -61,7 +61,7 @@ function Control({
             onKeyDown={(event) => {
               if (event.key === 'Enter') event.currentTarget.blur()
             }}
-            className="w-20 border-b border-input bg-transparent py-0.5 text-right font-mono text-sm text-ink tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="w-20 border-b border-input bg-transparent py-0.5 text-right font-mono text-sm text-foreground tabular-nums transition-colors duration-150 hover:border-accent focus:border-ring focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           {display.endsWith('%') ? (
             <span className="text-sm text-foreground/60">%</span>
@@ -110,7 +110,7 @@ export function ImpactCalculator() {
   return (
     <Section id="roi">
       <div className="max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">
+        <h2 className="text-3xl tracking-tight text-foreground md:text-4xl">
           Profit and conversion leakage.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80 md:text-base">
@@ -163,7 +163,7 @@ export function ImpactCalculator() {
 
           <div className="mt-8 border-t border-border pt-4">
             <span className="text-sm text-foreground/70">Current leak exposure</span>
-            <div className="mt-2 font-mono text-2xl text-ink tabular-nums">
+            <div className="mt-2 font-mono text-2xl text-foreground tabular-nums">
               {formatINR(result.leakedValue)}{' '}
               <span className="text-sm text-foreground/60">/ mo</span>
             </div>
@@ -180,17 +180,17 @@ export function ImpactCalculator() {
           <div className="mt-6 grid grid-cols-1 divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="py-4 sm:pr-4">
               <span className="text-xs text-foreground/70">Cash surfaced</span>
-              <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatINR(cash)}</div>
+              <div className="mt-2 font-mono text-lg text-foreground tabular-nums">{formatINR(cash)}</div>
             </div>
             <div className="py-4 sm:px-4">
               <span className="text-xs text-foreground/70">Conversion lift</span>
-              <div className="mt-2 font-mono text-lg text-ink tabular-nums">
+              <div className="mt-2 font-mono text-lg text-foreground tabular-nums">
                 +{Math.round(lift)}%
               </div>
             </div>
             <div className="py-4 sm:pl-4">
               <span className="text-xs text-foreground/70">Hours reclaimed</span>
-              <div className="mt-2 font-mono text-lg text-ink tabular-nums">{formatHours(hours)}</div>
+              <div className="mt-2 font-mono text-lg text-foreground tabular-nums">{formatHours(hours)}</div>
             </div>
           </div>
 
@@ -205,7 +205,7 @@ export function ImpactCalculator() {
       <div className="mt-12 border-t border-border pt-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl">
-            <h3 className="text-lg tracking-tight text-ink">Where the leak sits.</h3>
+            <h3 className="text-lg tracking-tight text-foreground">Where the leak sits.</h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/70">
               The monthly exposure split across the three places it usually hides. Drag the sliders
               above and watch which line grows.
@@ -222,7 +222,7 @@ export function ImpactCalculator() {
               key={source.label}
               className="grid gap-2 border-b border-border py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_130px] md:items-center md:gap-6"
             >
-              <span className="text-sm text-ink">{source.label}</span>
+              <span className="text-sm text-foreground">{source.label}</span>
               <div className="h-1.5 w-full bg-muted">
                 <div className="h-full bg-accent" style={{ width: `${source.share * 100}%` }} />
               </div>
@@ -236,12 +236,12 @@ export function ImpactCalculator() {
         <div className="mt-6 grid gap-3 text-sm text-foreground/70 md:grid-cols-2">
           <p>
             Each 1% of leak rate adds{' '}
-            <span className="font-mono text-ink tabular-nums">{formatINR(perPointLeak)}</span> / mo
+            <span className="font-mono text-foreground tabular-nums">{formatINR(perPointLeak)}</span> / mo
             of exposure at your current volume.
           </p>
           <p>
             Each order carries{' '}
-            <span className="font-mono text-ink tabular-nums">{formatINR(perOrderLeak)}</span> of
+            <span className="font-mono text-foreground tabular-nums">{formatINR(perOrderLeak)}</span> of
             average leak. Same-day follow-up is what closes it.
           </p>
         </div>

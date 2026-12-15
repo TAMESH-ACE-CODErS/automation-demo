@@ -25,7 +25,7 @@ export function Hero() {
         <Spotlight>
           <div className="grid items-start gap-10 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-10">
             <motion.div className="lg:col-span-7" {...rise(0)}>
-              <h1 className="max-w-2xl text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.045em] text-ink">
+              <h1 className="max-w-2xl text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
                 One ledger from order to payment.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">

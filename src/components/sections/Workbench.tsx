@@ -64,7 +64,7 @@ type EditorState = { mode: 'create' } | { mode: 'edit'; id: string } | null
 function StatusBadge({ status }: { status: LedgerStatus }) {
   const meta = statusMeta[status]
   return (
-    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap text-xs', meta.text)}>
+    <span className={cn('inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium', meta.text)}>
       <span className={cn('h-1.5 w-1.5 rounded-full', meta.dot)} aria-hidden="true" />
       {meta.label}
     </span>
@@ -131,7 +131,7 @@ export function Workbench() {
   return (
     <Section id="workbench">
       <div className="mb-8 max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">The exception queue.</h2>
+        <h2 className="text-3xl tracking-tight text-foreground md:text-4xl">The exception queue.</h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
           A working slice of the operations ledger. Filter the queue, inspect a record, and resolve
           what is holding up cash or dispatch. Create, edit and delete records as the data changes.
@@ -143,7 +143,7 @@ export function Workbench() {
           {summaryCells.map((cell) => (
             <div key={cell.label} className="flex items-baseline gap-2">
               <span className="text-xs text-foreground/70">{cell.label}</span>
-              <span className="font-mono text-sm text-ink tabular-nums">
+              <span className="font-mono text-sm text-foreground tabular-nums">
                 {formatINR(cell.value)}
               </span>
             </div>
@@ -162,7 +162,7 @@ export function Workbench() {
                   onClick={() => dispatch({ type: 'SET_FILTER', filter: item.id })}
                   className={cn(
                     'relative inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[0.8rem] transition-colors duration-150',
-                    isActive ? 'text-ink' : 'text-foreground/70 hover:text-foreground',
+                    isActive ? 'text-foreground' : 'text-foreground/70 hover:text-foreground',
                   )}
                 >
                   {isActive ? (
@@ -220,13 +220,13 @@ export function Workbench() {
                       }}
                       className={cn(
                         'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                        isSelected && 'shadow-[inset_2px_0_0_#8A6A2F]',
+                        isSelected && 'shadow-[inset_2px_0_0_rgb(var(--foreground))]',
                       )}
                     >
                       <TableCell className="font-mono text-xs text-foreground/60">
                         {record.id}
                       </TableCell>
-                      <TableCell className="text-sm text-ink">{record.account}</TableCell>
+                      <TableCell className="text-sm text-foreground">{record.account}</TableCell>
                       <TableCell className="text-right font-mono text-sm text-foreground tabular-nums">
                         {formatINR(record.amount)}
                       </TableCell>
@@ -252,7 +252,7 @@ export function Workbench() {
             {editor ? (
               <div className="p-4 md:p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg tracking-tight text-ink">
+                  <h3 className="text-lg tracking-tight text-foreground">
                     {editor.mode === 'create' ? 'New record' : 'Edit record'}
                   </h3>
                   <button
@@ -366,12 +366,12 @@ export function Workbench() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0">
                     <span className="font-mono text-xs text-foreground/40">{selected.id}</span>
-                    <h3 className="mt-2 truncate text-xl tracking-tight text-ink md:text-2xl">
+                    <h3 className="mt-2 truncate text-xl tracking-tight text-foreground md:text-2xl">
                       {selected.account}
                     </h3>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-sm text-ink tabular-nums">
+                    <div className="font-mono text-sm text-foreground tabular-nums">
                       {formatINR(selected.amount)}
                     </div>
                     <div className="mt-2">
@@ -403,7 +403,7 @@ export function Workbench() {
                 )}
 
                 <div className="mt-6">
-                  <h4 className="text-sm font-medium text-ink">Line items</h4>
+                  <h4 className="text-sm font-medium text-foreground">Line items</h4>
                   <div className="mt-2 border-t border-border">
                     {selected.lineItems.map((item) => (
                       <div
@@ -414,14 +414,14 @@ export function Workbench() {
                         <span className="shrink-0 font-mono text-foreground/60 tabular-nums">
                           {item.qty} × {formatINR(item.unitPrice)}
                         </span>
-                        <span className="w-20 shrink-0 text-right font-mono text-ink tabular-nums">
+                        <span className="w-20 shrink-0 text-right font-mono text-foreground tabular-nums">
                           {formatINR(item.qty * item.unitPrice)}
                         </span>
                       </div>
                     ))}
                     <div className="flex items-center justify-between py-2.5">
                       <span className="text-xs text-foreground/60">Total</span>
-                      <span className="font-mono text-xs text-ink tabular-nums">
+                      <span className="font-mono text-xs text-foreground tabular-nums">
                         {formatINR(total)}
                       </span>
                     </div>
@@ -465,7 +465,7 @@ export function Workbench() {
                 ) : null}
 
                 <div className="mt-6 border-t border-border pt-4">
-                  <h4 className="text-sm font-medium text-ink">Activity</h4>
+                  <h4 className="text-sm font-medium text-foreground">Activity</h4>
                   <div aria-live="polite" className="mt-2 max-h-52 overflow-y-auto">
                     <AnimatePresence initial={false}>
                       {selected.activity.map((entry) => (

@@ -10,7 +10,7 @@ export function Context() {
   return (
     <Section id="context">
       <div className="max-w-4xl">
-        <p className="text-2xl leading-snug tracking-tight text-ink md:text-3xl">
+        <p className="text-2xl leading-snug tracking-tight text-foreground md:text-3xl">
           Most teams do not lose money in one dramatic place. They lose it in the handoff.
         </p>
 
@@ -38,14 +38,14 @@ export function Context() {
               key={row.source}
               className="grid gap-1.5 border-b border-border px-4 py-3.5 transition-colors duration-150 last:border-b-0 hover:bg-muted/50 md:grid-cols-[140px_minmax(0,1fr)_140px] md:items-center md:gap-4"
             >
-              <span className="text-sm text-ink">{row.source}</span>
+              <span className="text-sm text-foreground">{row.source}</span>
               <span className="text-sm leading-relaxed text-foreground/70">{row.symptom}</span>
               <span className="text-sm text-foreground md:text-right">{row.cost}</span>
             </div>
           ))}
         </div>
 
-        <p className="mt-6 text-sm font-medium text-ink">The gap is the cost.</p>
+        <p className="mt-6 text-sm font-medium text-foreground">The gap is the cost.</p>
       </div>
     </Section>
   )

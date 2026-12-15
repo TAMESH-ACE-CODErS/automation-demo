@@ -26,5 +26,5 @@ export function CountUp({ to, format, duration = 0.9 }: CountUpProps) {
     return () => controls.stop()
   }, [to, duration, reduceMotion])
 
-  return <span className="font-mono text-ink tabular-nums">{format(value)}</span>
+  return <span className="font-mono text-foreground tabular-nums">{format(value)}</span>
 }

@@ -94,7 +94,7 @@ export function Workflow() {
   return (
     <Section id="workflow">
       <div className="max-w-3xl">
-        <h2 className="text-3xl tracking-tight text-ink md:text-4xl">
+        <h2 className="text-3xl tracking-tight text-foreground md:text-4xl">
           One order, four accountable steps.
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/70 md:text-base">
@@ -127,7 +127,7 @@ export function Workflow() {
                   transition={{ duration: FAST, ease: EASE }}
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 className="text-2xl tracking-tight text-ink md:text-3xl">{stage.name}</h3>
+                    <h3 className="text-2xl tracking-tight text-foreground md:text-3xl">{stage.name}</h3>
                     <span className="font-mono text-sm text-foreground/60 tabular-nums">
                       {stageMeta[stage.id].runtime}
                     </span>
@@ -143,7 +143,7 @@ export function Workflow() {
                         transition={{ duration: 0.45, ease: EASE }}
                       />
                     </div>
-                    <span className="font-mono text-xs text-ink tabular-nums">
+                    <span className="font-mono text-xs text-foreground tabular-nums">
                       {stageMeta[stage.id].load}%
                     </span>
                   </div>
@@ -207,7 +207,7 @@ export function Workflow() {
                       <span
                         className={cn(
                           'block text-sm transition-colors duration-150',
-                          stageActive ? 'text-ink' : 'text-foreground/70 hover:text-foreground',
+                          stageActive ? 'text-foreground' : 'text-foreground/70 hover:text-foreground',
                         )}
                       >
                         {stage.name}
@@ -236,7 +236,7 @@ export function Workflow() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
                   transition={{ duration: FAST, ease: EASE }}
-                  className="mt-1 text-sm text-ink"
+                  className="mt-1 text-sm text-foreground"
                 >
                   {meta.action}
                 </motion.p>

@@ -41,8 +41,8 @@ export function Footer() {
         <div className="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
           <div className="max-w-xs">
             <Link to="/" className="group flex items-center gap-2.5">
-              <BrandMark className="h-5 w-5 text-graphite" />
-              <span className="font-display text-lg tracking-tight text-ink">Relay</span>
+              <BrandMark className="h-5 w-5 text-foreground" />
+              <span className="font-display text-lg tracking-tight text-foreground">Relay</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-foreground/60">
               One ledger from order to payment. Operations, invoices and settlement reconciled in
@@ -89,7 +89,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-5 text-sm text-foreground/60">
           <div className="flex items-center gap-2">
-            <BrandMark className="h-4 w-4 text-graphite" />
+            <BrandMark className="h-4 w-4 text-foreground" />
             <span>© 2026 Relay</span>
           </div>
           <div className="flex items-center gap-2">

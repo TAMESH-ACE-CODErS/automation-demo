@@ -59,7 +59,7 @@ export function LeakMap() {
   return (
     <div id="leak-map" className="mt-10 border-t border-border pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h3 className="text-lg tracking-tight text-ink">Where cash is stuck.</h3>
+        <h3 className="text-lg tracking-tight text-foreground">Where cash is stuck.</h3>
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-0.5 rounded-md bg-muted p-0.5 text-xs">
             {(['value', 'status'] as const).map((option) => (
@@ -70,7 +70,7 @@ export function LeakMap() {
                 onClick={() => setSort(option)}
                 className={cn(
                   'relative rounded px-2 py-1 capitalize transition-colors duration-150',
-                  sort === option ? 'text-ink' : 'text-foreground/60 hover:text-foreground',
+                  sort === option ? 'text-foreground' : 'text-foreground/60 hover:text-foreground',
                 )}
               >
                 {sort === option ? (
@@ -152,7 +152,7 @@ export function LeakMap() {
             <span className="font-mono text-xs text-foreground/60">{record.id}</span>
             <span className="min-w-0">
               <span className="flex items-baseline justify-between gap-3">
-                <span className="truncate text-sm text-ink">{record.account}</span>
+                <span className="truncate text-sm text-foreground">{record.account}</span>
                 <span className="font-mono text-xs text-foreground/70 sm:hidden">
                   {formatINR(record.amount)}
                 </span>
@@ -167,7 +167,7 @@ export function LeakMap() {
               </span>
             </span>
             <span className="hidden text-right sm:block">
-              <span className="block font-mono text-sm text-ink tabular-nums">
+              <span className="block font-mono text-sm text-foreground tabular-nums">
                 {formatINR(record.amount)}
               </span>
               <span className="block text-xs text-foreground/50">

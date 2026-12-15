@@ -30,7 +30,7 @@ export function HomePage() {
     <>
       <Hero />
       <Context />
-      <section className="border-t border-rule">
+      <section className="border-t border-border">
         <div className="mx-auto max-w-[1280px] px-5 py-12 md:px-8 md:py-16">
           <div className="divide-y divide-border">
             {modules.map((module) => (
@@ -39,7 +39,7 @@ export function HomePage() {
                 to={module.to}
                 className="group grid gap-1 py-4 transition-colors duration-150 hover:bg-muted/40 sm:grid-cols-[160px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6 sm:px-2"
               >
-                <span className="text-base text-ink">{module.title}</span>
+                <span className="text-base text-foreground">{module.title}</span>
                 <span className="max-w-xl text-sm leading-relaxed text-foreground/70">
                   {module.body}
                 </span>
